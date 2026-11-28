@@ -1,0 +1,47 @@
+{
+  "code_sha256": "045cd715a9281e8ca04415af9ff34cf5001177b8e099f8082a749a484412abb8",
+  "conditional_guarantee": "Only simultaneous valid bounds imply full-retention; observed bound violations invoke retain-all fallback",
+  "delta_eV_atom": 0.025,
+  "no_claims": [
+    "new quantum calculation",
+    "independent validation",
+    "real-world compute saving",
+    "novel scientific theorem",
+    "physical error detector"
+  ],
+  "observed_cohort": "All 103 exposed oxide pools; original split names retained for provenance only",
+  "observed_policies": "Each model top-k for k=1..22; every attainable model-relative energy-window event; every attainable union-of-model-windows event; retain-all",
+  "other_endpoints": [
+    "shortlist size",
+    "winner retention",
+    "exact synthetic oracle queries",
+    "joint interval coverage",
+    "observed bound violations",
+    "silent competitive exclusions"
+  ],
+  "primary_endpoint": "Complete retention of all candidates within delta of reference minimum",
+  "protocol_id": "erkidu-blindspot-extension-20261128-v1",
+  "seed": 20261128,
+  "status": "Frozen before first execution; no fitted parameters; all findings descriptive",
+  "synthetic_budgets": [
+    0,
+    1,
+    2,
+    4,
+    8
+  ],
+  "synthetic_policies": [
+    "hypothetical-uniform interval-boundary score",
+    "widest interval",
+    "lowest predicted energy",
+    "seeded random",
+    "retain-all zero queries"
+  ],
+  "synthetic_pools_per_scenario": 256,
+  "synthetic_scenarios": [
+    "bounded shared candidate-specific basin offsets",
+    "bounded shared curvature bias",
+    "same offset pools with intentionally misspecified disagreement-only intervals"
+  ],
+  "test_sha256": "d4c72362ea4ca691cd012815aae24f27c0cba88695b64674394ae0680fb8bd12"
+}
