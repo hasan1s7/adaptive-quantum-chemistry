@@ -1,0 +1,46 @@
+{
+  "findings": [
+    "Enumerated 921 distinct policy settings across 103 exposed oxide pools. No new validation or DFT execution.",
+    "M3GNet top-1 retains a reference minimum in 80/103 pools, but retains every 20-meV/atom competitor in only 45/103. At least one within-window candidate is retained in 103/103.",
+    "The smallest retrospectively observed complete-retention shortlist among enumerated settings contains 330/367 candidates (model_window:mace:0.152); its threshold is selected after evaluation and is not a validated deployment policy.",
+    "With valid constructed bounds, all tested query policies preserve every competitive candidate at every reported checkpoint; querying trades oracle cost for a smaller unresolved shortlist.",
+    "The shared-offset toy has exactly correct local forces and curvatures but inaccurate relative basin energies. Disagreement-only intervals can silently exclude competitive candidates; observed-bound-violation fallback does not detect every hidden failure."
+  ],
+  "observed": {
+    "candidates": 367,
+    "chemical_systems": 93,
+    "configurations": 921,
+    "delta_eV_atom": 0.02,
+    "max_pool_size": 22,
+    "pool_policy_evaluations": 94863,
+    "pools": 103
+  },
+  "synthetic": {
+    "boundary_score_assumption": "Uniform hypothetical reference value within each current interval, integrated analytically. This is a scoring model, not a calibrated conditional posterior or measured value of information.",
+    "budget_checkpoints": 15360,
+    "budgets": [
+      0,
+      1,
+      2,
+      4,
+      8
+    ],
+    "candidates_per_pool": 16,
+    "cost_units": "Exact synthetic oracle lookups; not DFT time, money, or physical calculations.",
+    "delta_eV_atom": 0.02,
+    "distinct_generated_pools": 512,
+    "misspecification_fallback": "Every policy uses the same fixed budget. If a purchased reference violates its original bound, all candidates are retained and the invalid calibration is flagged. Continuing scheduled queries provides an equal-budget comparison, not a recommended production workflow.",
+    "policy_names": {
+      "boundary": "Hypothetical uniform interval-boundary score",
+      "cheap_top": "Lowest predicted energy first",
+      "random": "Seeded random",
+      "retain_all": "Keep all, zero queries",
+      "widest": "Widest remaining interval"
+    },
+    "policy_paths": 3072,
+    "scenario_pools": 768,
+    "scenarios": 3,
+    "seed": 20261128,
+    "synthetic_oracle_queries": 24576
+  }
+}
