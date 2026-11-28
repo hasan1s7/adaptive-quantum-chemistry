@@ -1,0 +1,49 @@
+{
+  "amendment": "Root review restored inherited historical oxide endpoint delta=20 meV/atom (the initial 25 meV came from a separate toy example). The translation-invariance test also detected floating-point width-tie instability: score/width comparison keys are rounded to 12 decimals. Added acceptable-candidate presence as a secondary descriptive metric to distinguish threshold-success from exact-minimum retention. No seed, pool count, policy definition or data fitting changed; initial 25-meV output retained as superseded sensitivity material. Final v3 instrumentation separately reports unqueried retained candidates and total unique queries if the shortlist is subsequently reference-verified, preventing double counting already queried candidates. No result-driven acquisition changes.",
+  "code_sha256": "2ce1542250a0766e64e832b7874dde916fec5f015425d7add0d379c8a503ca3d",
+  "conditional_guarantee": "Only simultaneous valid bounds imply full-retention; observed bound violations invoke retain-all fallback",
+  "delta_eV_atom": 0.02,
+  "no_claims": [
+    "new quantum calculation",
+    "independent validation",
+    "real-world compute saving",
+    "novel scientific theorem",
+    "physical error detector"
+  ],
+  "observed_cohort": "All 103 exposed oxide pools; original split names retained for provenance only",
+  "observed_policies": "Each model top-k for k=1..22; every attainable model-relative energy-window event; every attainable union-of-model-windows event; retain-all",
+  "other_endpoints": [
+    "shortlist size",
+    "winner retention",
+    "exact synthetic oracle queries",
+    "joint interval coverage",
+    "observed bound violations",
+    "silent competitive exclusions"
+  ],
+  "previous_protocol_sha256": "1aca45241efcaf404d3d06c11a9f93852c9ab24d46aec02d6edb861498e39aa2",
+  "primary_endpoint": "Complete retention of all candidates within delta of reference minimum",
+  "protocol_id": "erkidu-blindspot-extension-20261128-v3",
+  "seed": 20261128,
+  "status": "v3 adds queried-versus-unqueried shortlist cost accounting after v2 results; v1 and v2 provenance retained; algorithms, seed and 20-meV endpoint unchanged; no fitted parameters; descriptive analysis.",
+  "synthetic_budgets": [
+    0,
+    1,
+    2,
+    4,
+    8
+  ],
+  "synthetic_policies": [
+    "hypothetical-uniform interval-boundary score",
+    "widest interval",
+    "lowest predicted energy",
+    "seeded random",
+    "retain-all zero queries"
+  ],
+  "synthetic_pools_per_scenario": 256,
+  "synthetic_scenarios": [
+    "bounded shared candidate-specific basin offsets",
+    "bounded shared curvature bias",
+    "same offset pools with intentionally misspecified disagreement-only intervals"
+  ],
+  "test_sha256": "d4c72362ea4ca691cd012815aae24f27c0cba88695b64674394ae0680fb8bd12"
+}
