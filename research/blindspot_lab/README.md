@@ -13,6 +13,18 @@ python -m unittest discover -s research/blindspot_lab -p test_research.py -v
 
 The evidence directory must contain `pools.json`, `references_private.json`, `cohort_summary.json`, and `preparation_seal.json`. The script checks the three input-content hashes against the recovered seal before evaluation. The default seed, pool count, endpoint and current source hash must match the protocol. A deliberate new experiment requires an explicitly amended protocol; do not edit a result and call it a rerun.
 
+## Exact result archives
+
+The complete final dataset is stored as `results/dashboard_results.json.gz`. The initial 25-meV sensitivity output is stored separately as `results_25meV_superseded/dashboard_results.json.gz`. Gzip is lossless: `archive_manifest.json` records both compressed and uncompressed hashes and sizes. These archives preserve the exact original JSON bytes; no scientific output changed for publication. The CLI continues to write ordinary `dashboard_results.json` with the same uncompressed hash.
+
+To inspect the saved final result from the repository root without changing the archive:
+
+```bash
+python -c "import gzip,pathlib; pathlib.Path('/tmp/erkidu-dashboard-results.json').write_bytes(gzip.decompress(pathlib.Path('research/blindspot_lab/results/dashboard_results.json.gz').read_bytes()))"
+```
+
+Then open `/tmp/erkidu-dashboard-results.json`, or load it with a JSON reader. Use the uncompressed SHA-256 in the manifest when comparing a reproduced result.
+
 ## 1. What was executed on archived chemical data
 
 The audit uses 103 exposed oxide pools, 367 candidates and 93 chemical-system groups. It preserves the historical pool labels: train 35, calibration 28, test 30, and lithium shift 10. Those labels describe provenance. They do not make this new analysis an untouched evaluation.

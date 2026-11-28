@@ -1,0 +1,21 @@
+{
+  "format": "gzip",
+  "compression_is_lossless": true,
+  "result_content_unchanged": true,
+  "archives": [
+    {
+      "path": "results/dashboard_results.json.gz",
+      "compressed_bytes": 77045,
+      "compressed_sha256": "9400c8fde1a3ed290f025b4b9d9aaf8caa0fb016fc4dbee51887ca687f9cf482",
+      "uncompressed_bytes": 3479007,
+      "uncompressed_sha256": "2062065eb6e360ac007b78c75f410a5314ceadbed5604049bf86446669390192"
+    },
+    {
+      "path": "results_25meV_superseded/dashboard_results.json.gz",
+      "compressed_bytes": 73897,
+      "compressed_sha256": "8dadd5ef384598caebe168ab9a3804da34c2ccea360a50ad81038acc4a46002b",
+      "uncompressed_bytes": 2956113,
+      "uncompressed_sha256": "00b0b10ffc01ad41a8bfc367149f4c80335272f028532876e8fe85d5af28c6e9"
+    }
+  ]
+}
