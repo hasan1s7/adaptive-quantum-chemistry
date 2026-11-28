@@ -1,0 +1,10 @@
+{
+  "aggregate_accounting_checks": "All 63 scenario-policy-budget rows passed exact-budget, no-double-count and maximum-16 unique query checks.",
+  "no_fresh_dft": true,
+  "protocol_sha256": "ec0577f787722ab128f1bbea1cce972b96a80206d18e0e99a607be72e8a0c15f",
+  "result_sha256": "2062065eb6e360ac007b78c75f410a5314ceadbed5604049bf86446669390192",
+  "source_sha256": "2ce1542250a0766e64e832b7874dde916fec5f015425d7add0d379c8a503ca3d",
+  "test_command": "python -m unittest -v test_research.py",
+  "tests_passed": 7,
+  "valid_bound_complete_retention": "All covered-scenario checkpoints preserve the complete reference set."
+}
