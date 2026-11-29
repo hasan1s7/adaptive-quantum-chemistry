@@ -1,0 +1,35 @@
+{
+  "analysis_id": "budget_guard_terminal_verification_2026_11_29_v2",
+  "evidence_kind": "diagnostic",
+  "status": "Separate staged-work accounting audit added after seeing v1 preterminal results; preserves v1 and does not refit acquisition policies.",
+  "parent_protocol_sha256": "0f031d5d6b736a046772d4dfed6c77d2f6eb00a0df94d5e1373b04e4ae8f6263",
+  "frozen_inputs_sha256": "ce1c20c706050fc31ef4b8246d814dc55aa439314aae6bc906711004ae2d9d06",
+  "seed": 20261128,
+  "pools_per_mechanism": 256,
+  "delta": 0.02,
+  "budgets": [
+    0,
+    1,
+    2,
+    4,
+    8
+  ],
+  "policies": [
+    "boundary",
+    "widest",
+    "cheap_top",
+    "random",
+    "union_cost"
+  ],
+  "terminal_rule": "Commit the preterminal retained set R. Query every as-yet-unqueried member of R in index order. Check each observed label against its original interval. On any original-bound breach (acquisition or terminal), query all remaining pool candidates, charge n total unique lookups, and retain all. Otherwise keep the committed R. Do not query omitted candidates without an observed breach.",
+  "no_acquisition_comparator": "Identical terminal procedure starting from initial robust set, with Q empty.",
+  "comparability": "Acquisition budgets remain frozen maxima and terminal finishing queries are charged separately. Full retained-set correctness is evaluated only after the described stage.",
+  "tests": [
+    "Terminal in-bound observation cannot reveal an unqueried omitted competitive label",
+    "Terminal out-of-bound observation triggers full fallback and n unique calls",
+    "Previously acquired labels counted once",
+    "Valid-bound terminal cost equals Q union committed R"
+  ],
+  "fresh_dft_jobs": 0,
+  "created_utc": "2026-11-29T12:43:31.184358+00:00"
+}

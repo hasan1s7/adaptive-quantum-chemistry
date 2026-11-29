@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+tmp/
+inputs/
+reproduced/
+paper/rendered/
+paper/*.log
+paper/*.aux
+paper/*.out
+paper/figures/*.png
+paper/figures/*.svg
+literature/source_refs.json
+quantum/JOURNAL.json
+quantum/dense_verification_replay.json
+synthetic/THEORY_JOURNAL.json
+synthetic/patch_before.json

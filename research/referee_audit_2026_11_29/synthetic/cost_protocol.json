@@ -1,0 +1,45 @@
+{
+  "analysis_id": "budget_guard_replay_2026_11_29_v1",
+  "evidence_kind": "diagnostic",
+  "status": "New diagnostic specified after exposure to archived results; not a modification to the frozen v3 experiment or independent validation.",
+  "fixed_source_sha256": "2ce1542250a0766e64e832b7874dde916fec5f015425d7add0d379c8a503ca3d",
+  "seed": 20261128,
+  "pools_per_generated_mechanism": 256,
+  "delta": 0.02,
+  "budgets": [
+    0,
+    1,
+    2,
+    4,
+    8
+  ],
+  "scenarios": [
+    "bounded_offset",
+    "bounded_curvature",
+    "misspecified_offset"
+  ],
+  "reuse": "Same generator, RNG streams, model scores, error supports and 512 distinct generated pools; third scenario reuses offset pools.",
+  "policies": [
+    "boundary",
+    "widest",
+    "cheap_top",
+    "random",
+    "union_cost"
+  ],
+  "guard": "Only acquire unqueried candidates in the current robust retained set. Stop acquisitions on observed bound violation and retain all. Stop when no unqueried retained candidate remains. Budgets are maxima.",
+  "boundary": "Original fixed uniform-survivor score and tie breakers, restricted to guarded candidate domain.",
+  "union_cost": "New diagnostic score: expected unique verification calls after one query under the same hypothetical uniform interval assumption. Stop when no query has strictly positive predicted reduction at tolerance 1e-12.",
+  "reference_access": "Policy receives only centers, current bounds, acquired labels and budget; all other reference labels restricted to evaluator/oracle.",
+  "primary_outcome": "Total unique reference lookups Q union R, with complete retention and interval coverage reported alongside.",
+  "comparators": "Same frozen archived unguarded aggregates; guarded cheap_top, guarded widest, guarded random and zero-acquisition interval screen. No retrospective operating point promotion.",
+  "planned_tests": [
+    "Guard cost at every checkpoint <= initial robust shortlist size in valid scenarios",
+    "True competitive set retained in valid scenarios",
+    "Per-pool paired boundary minus cheap_top cost",
+    "Counterexample invalid hidden bound with all observed bounds passing",
+    "Graph closure equals unanimity dominance for complete ensemble-max edge construction",
+    "Nonfinite/negative certificate tolerance rejected"
+  ],
+  "fresh_DFT": false,
+  "created_utc": "2026-11-29T12:41:03.605084+00:00"
+}

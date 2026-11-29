@@ -1,0 +1,236 @@
+{
+  "evidence_kind": "diagnostic",
+  "process": "Internal computational/code and manuscript checks; not journal peer review or author approval.",
+  "quantum_review": {
+    "evidence_kind": "diagnostic",
+    "source_manuscript_sha256": "5d92fca3f1db6f577ee61a93ea8a2526891df28c882efcb1705838ae6f10bcb6",
+    "table5_exact_set_equality_checks": [
+      {
+        "panel": "H2O2_sto3g",
+        "delta_hartree": 0.001,
+        "method": "PBE",
+        "same_exact_ids_as_graph_and_union": true
+      },
+      {
+        "panel": "H2O2_sto3g",
+        "delta_hartree": 0.001,
+        "method": "PBE0",
+        "same_exact_ids_as_graph_and_union": true
+      },
+      {
+        "panel": "H2O2_sto3g",
+        "delta_hartree": 0.001,
+        "method": "B3LYP",
+        "same_exact_ids_as_graph_and_union": true
+      },
+      {
+        "panel": "H2_ccpvdz",
+        "delta_hartree": 0.001,
+        "method": "PBE",
+        "same_exact_ids_as_graph_and_union": true
+      },
+      {
+        "panel": "H2_ccpvdz",
+        "delta_hartree": 0.001,
+        "method": "PBE0",
+        "same_exact_ids_as_graph_and_union": true
+      },
+      {
+        "panel": "H2_ccpvdz",
+        "delta_hartree": 0.001,
+        "method": "B3LYP",
+        "same_exact_ids_as_graph_and_union": true
+      },
+      {
+        "panel": "H2_sto3g",
+        "delta_hartree": 0.001,
+        "method": "PBE",
+        "same_exact_ids_as_graph_and_union": true
+      },
+      {
+        "panel": "H2_sto3g",
+        "delta_hartree": 0.001,
+        "method": "PBE0",
+        "same_exact_ids_as_graph_and_union": true
+      },
+      {
+        "panel": "H2_sto3g",
+        "delta_hartree": 0.001,
+        "method": "B3LYP",
+        "same_exact_ids_as_graph_and_union": true
+      },
+      {
+        "panel": "H4_sto3g",
+        "delta_hartree": 0.001,
+        "method": "PBE",
+        "same_exact_ids_as_graph_and_union": true
+      },
+      {
+        "panel": "H4_sto3g",
+        "delta_hartree": 0.001,
+        "method": "PBE0",
+        "same_exact_ids_as_graph_and_union": true
+      },
+      {
+        "panel": "H4_sto3g",
+        "delta_hartree": 0.001,
+        "method": "B3LYP",
+        "same_exact_ids_as_graph_and_union": true
+      },
+      {
+        "panel": "H2O2_sto3g",
+        "delta_hartree": 0.005,
+        "method": "PBE",
+        "same_exact_ids_as_graph_and_union": true
+      },
+      {
+        "panel": "H2O2_sto3g",
+        "delta_hartree": 0.005,
+        "method": "PBE0",
+        "same_exact_ids_as_graph_and_union": true
+      },
+      {
+        "panel": "H2O2_sto3g",
+        "delta_hartree": 0.005,
+        "method": "B3LYP",
+        "same_exact_ids_as_graph_and_union": true
+      },
+      {
+        "panel": "H2_ccpvdz",
+        "delta_hartree": 0.005,
+        "method": "PBE",
+        "same_exact_ids_as_graph_and_union": true
+      },
+      {
+        "panel": "H2_ccpvdz",
+        "delta_hartree": 0.005,
+        "method": "PBE0",
+        "same_exact_ids_as_graph_and_union": true
+      },
+      {
+        "panel": "H2_ccpvdz",
+        "delta_hartree": 0.005,
+        "method": "B3LYP",
+        "same_exact_ids_as_graph_and_union": true
+      },
+      {
+        "panel": "H2_sto3g",
+        "delta_hartree": 0.005,
+        "method": "PBE",
+        "same_exact_ids_as_graph_and_union": true
+      },
+      {
+        "panel": "H2_sto3g",
+        "delta_hartree": 0.005,
+        "method": "PBE0",
+        "same_exact_ids_as_graph_and_union": true
+      },
+      {
+        "panel": "H2_sto3g",
+        "delta_hartree": 0.005,
+        "method": "B3LYP",
+        "same_exact_ids_as_graph_and_union": true
+      },
+      {
+        "panel": "H4_sto3g",
+        "delta_hartree": 0.005,
+        "method": "PBE",
+        "same_exact_ids_as_graph_and_union": true
+      },
+      {
+        "panel": "H4_sto3g",
+        "delta_hartree": 0.005,
+        "method": "PBE0",
+        "same_exact_ids_as_graph_and_union": true
+      },
+      {
+        "panel": "H4_sto3g",
+        "delta_hartree": 0.005,
+        "method": "B3LYP",
+        "same_exact_ids_as_graph_and_union": true
+      }
+    ],
+    "all_24_passed": true,
+    "quantum_number_review": "passed",
+    "minimal_basis_qualifications": "passed",
+    "orbital_vs_nuclear_scope": "passed",
+    "pair_independence_warning": "passed",
+    "prose_issues": [
+      "H2/H4-only denominator is 120, not full-archive172; all58 instabilities occur inH2/H4.",
+      "Exhaustive reanchoring ensures some envelope miss for every anchor; it does not preserve the numerical0/90 headline for every anchor."
+    ]
+  },
+  "literature_review": {
+    "review_type": "read-only references, novelty and physical-scope audit",
+    "date": "2026-11-29",
+    "checks": {
+      "reference_numbering": "References 1 through 16 are contiguous and map consistently to their in-text citations.",
+      "novelty": "No first-discovery or priority overclaim found. Related work includes the close Kurban overlap with its unresolved online-date qualification.",
+      "force_completion": "No claim of a completed physical force diagnostic found. Section 8 explicitly states that nuclear forces and Hessians are absent and the separate protocol remains unrecovered.",
+      "scope_limits": "Finite basis, singlet sector, rigid geometries, shared exported integrals, exposed evaluation data, dependent pairs, historical timings and synthetic lookup costs are disclosed.",
+      "additional_experiments": "None performed."
+    },
+    "required_fixes": [
+      {
+        "id": "F1",
+        "location": "Section 8 opening paragraph and final proposed-force paragraph imported from literature/manuscript_sections.json",
+        "issue": "An energy difference obtained by integrating a conservative force has no undetermined additive constant. Only absolute energies require an energy anchor. The current phrasing also overstates the minimum extra information needed for the proposed relative-energy test.",
+        "replace": "For a conservative differentiable potential, forces known along a connecting path determine the energy difference by line integration, up to the relevant reference constant [8].",
+        "with": "For a conservative differentiable potential, forces known along a connecting path determine the energy difference by line integration; an energy anchor is needed only to recover absolute energies [8].",
+        "second_replace": "Forces along a connecting path, together with one energy anchor and an appropriate bound on integrated force error, can constrain a relative energy [8].",
+        "second_with": "A bound on force error along a connecting path induces a bound on the relative energy by integration; an energy anchor is needed only for absolute energy values [8]."
+      },
+      {
+        "id": "F2",
+        "location": "Abstract and Conclusion",
+        "issue": "The exhaustive-anchor result is existential at each anchor: every anchor leaves at least one envelope miss. The headline 0\u00b0\u201390\u00b0 discrepancy and its grid sensitivity are separate fixed-pair findings. Avoid wording that implies the same headline contrast or error magnitude survives every choice of anchor.",
+        "replace": "The peroxide discrepancy survives all anchor choices and the archived finer-grid check; 67 of its 78 pair differences lie outside the envelope despite passing electronic orbital-stability checks.",
+        "with": "Every possible peroxide anchor leaves at least one envelope miss, and the original 0\u00b0\u201390\u00b0 discrepancy survives the archived finer-grid check; 67 of 78 peroxide pair differences lie outside the envelope despite passing electronic orbital-stability checks.",
+        "second_replace": "Exhaustive anchors and the archived finer-grid check leave that discrepancy intact.",
+        "second_with": "Every peroxide anchor leaves at least one envelope miss, while the archived finer-grid check preserves the original pair discrepancy."
+      },
+      {
+        "id": "F3",
+        "location": "Section 3.3, strict-inclusion example",
+        "issue": "The three displayed vectors represent three candidates across two models, but are called model score vectors. State their orientation and the zero tolerance explicitly so the example unambiguously establishes strict inclusion.",
+        "replace": "Inclusion can be strict: for model score vectors (0,2), (2,0), and (1.5,1.5), the third candidate wins no model but is not unanimously dominated.",
+        "with": "Inclusion can be strict: at \u03b4 = 0, three candidates with two-model score vectors (0,2), (2,0), and (1.5,1.5) leave the third candidate outside both model-minimum windows, yet no candidate unanimously dominates it."
+      },
+      {
+        "id": "F4",
+        "location": "Section 3.2, sentence introducing the graph retention formula",
+        "issue": "Reference 13 supports classical difference-constraint reasoning, rather than directly stating this manuscript's competitive-retention formula. Attribute the machinery and identify the displayed formula as its application.",
+        "replace": "If d(i,j) is its shortest-path upper bound, the exact robust set is [13]",
+        "with": "If d(i,j) is its shortest-path upper bound, applying classical difference-constraint consistency [13] gives the following exact robust set for this screening problem:"
+      },
+      {
+        "id": "F5",
+        "location": "Reference 9",
+        "issue": "The entry claims retrieval of official CI and SCF documentation but links only to the 2020 PySCF article. Supply the actual documentation addresses for reproducible inspection of the FCI and internal/external stability qualifications.",
+        "replace": "Official CI and SCF documentation retrieved 29 November 2026.",
+        "with": "Official CI documentation (https://pyscf.org/user/ci.html) and SCF stability documentation (https://pyscf.org/pyscf_api_docs/pyscf.scf.html), retrieved 29 November 2026.",
+        "format_note": "The two addresses can be explicit ReportLab hyperlink spans in the existing reference entry; no renumbering is needed."
+      }
+    ]
+  },
+  "disposition": "All required manuscript fixes incorporated before final PDF generation.",
+  "theory_review": {
+    "passed": [
+      "rectangle and graph proofs",
+      "complete-graph unanimity reduction",
+      "cost guard",
+      "terminal equality",
+      "finite-jet polynomial"
+    ],
+    "corrected": [
+      "budget-eight cost comparison: 5.4765625 versus 5.4921875",
+      "candidate/model-vector orientation",
+      "relative-energy integral needs no additive constant"
+    ]
+  },
+  "visual_review": {
+    "pages_01_10": "Individually rendered and inspected by separate review task; no clipping or layout defects.",
+    "pages_11_20": "Individually rendered and inspected by root; running matter stamped after vector backgrounds; content, tables, figures and equations legible."
+  },
+  "portable_runner_review": "No blocker found for the offline archive layout; dependencies, extraction and four-output comparisons checked."
+}

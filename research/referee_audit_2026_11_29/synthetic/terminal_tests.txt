@@ -1,0 +1,8 @@
+test_hidden_omitted_label_not_queried_without_breach (test_terminal.TerminalTests.test_hidden_omitted_label_not_queried_without_breach) ... ok
+test_preacquired_is_counted_once (test_terminal.TerminalTests.test_preacquired_is_counted_once) ... ok
+test_terminal_breach_forces_all_and_charges_every_input (test_terminal.TerminalTests.test_terminal_breach_forces_all_and_charges_every_input) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

@@ -1,0 +1,29 @@
+{
+  "analysis_id": "erkidu-referee-audit-2026-11-29-v1",
+  "evidence_kind": "diagnostic",
+  "status": "Adversarial development analysis of previously exposed, frozen data. This is not the missing overnight preregistration or independent validation.",
+  "source_commits": {
+    "quantum": "c4d7ec90c22e04b5c090dbbc3cc5dd954e966cd8",
+    "oxide": "16bd708bacd656ce3b04a763818db46dfddffbc5",
+    "synthetic": "ab79921423cf7cf73455b0f240bac69c14c3d097"
+  },
+  "operating_points": {
+    "oxide_delta_eV_atom": 0.020,
+    "quantum_delta_hartree": [0.0, 0.001, 0.005],
+    "synthetic_budgets": [0, 1, 2, 4, 8],
+    "tolerance_oxide": 1e-12,
+    "tolerance_quantum": 1e-10
+  },
+  "questions": [
+    "Does complete ensemble-max difference-bound closure equal a simple unanimous dominance rule on all frozen pools?",
+    "How do single-model windows, top-k, mean/median windows, union windows and graph screening compare at unchanged scientific tolerances?",
+    "Does the common quantum relative-energy error survive every possible within-panel anchor?",
+    "Do cost-safe acquisitions improve on predicted-energy ordering when all purchased and terminal verification calls are charged?",
+    "Do existing observed energies or orbital-stability flags actually supply the separately registered force diagnostic?"
+  ],
+  "policies": ["per-model top 1 and top 2", "per-model energy window", "mean energy window", "median of model-minimum-centered scores window", "union of per-model windows", "unanimous dominance", "complete ensemble-max difference graph", "retain all"],
+  "reference_access": "All screens receive only candidate IDs and predictions. References enter evaluation after sets are fixed. Synthetic policies may read only purchased reference values.",
+  "cost_scope": "Observed retained counts are workload proxies. Synthetic union-of-query-and-retained-set cost is an exact lookup count in that simulation. Archived measured electronic-structure wall times are reported separately.",
+  "interpretation": "No fresh DFT, inference, force measurements, basis extension or new molecule-level independent sample. The strongest hindsight comparator is explicitly an exposed-data diagnostic, not a deployable rule.",
+  "original_stage": "Blocked: docs/overnight_2026_11_28/WORK_ORDER.md, JOURNAL.json, COMPETITIVE_PROTOCOL.json and PROTOCOL_SEAL.json are absent from the requested unavailable workspace and requested research branch is absent in the connected repository. Do not recreate those frozen files."
+}

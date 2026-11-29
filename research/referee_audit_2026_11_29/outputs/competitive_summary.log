@@ -1,0 +1,679 @@
+{
+  "oxide": {
+    "MACE_top1": {
+      "pools": 103,
+      "candidates": 367,
+      "retained": 103,
+      "competitive": 204,
+      "competitive_retained": 101,
+      "any_success_pools": 101,
+      "exact_minimum_pools": 85,
+      "complete_retention_pools": 45,
+      "groups_with_miss": 53
+    },
+    "MACE_top2": {
+      "pools": 103,
+      "candidates": 367,
+      "retained": 206,
+      "competitive": 204,
+      "competitive_retained": 157,
+      "any_success_pools": 102,
+      "exact_minimum_pools": 98,
+      "complete_retention_pools": 89,
+      "groups_with_miss": 14
+    },
+    "MACE_window": {
+      "pools": 103,
+      "candidates": 367,
+      "retained": 202,
+      "competitive": 204,
+      "competitive_retained": 190,
+      "any_success_pools": 102,
+      "exact_minimum_pools": 99,
+      "complete_retention_pools": 91,
+      "groups_with_miss": 11
+    },
+    "CHGNet_top1": {
+      "pools": 103,
+      "candidates": 367,
+      "retained": 103,
+      "competitive": 204,
+      "competitive_retained": 102,
+      "any_success_pools": 102,
+      "exact_minimum_pools": 80,
+      "complete_retention_pools": 45,
+      "groups_with_miss": 53
+    },
+    "CHGNet_top2": {
+      "pools": 103,
+      "candidates": 367,
+      "retained": 206,
+      "competitive": 204,
+      "competitive_retained": 157,
+      "any_success_pools": 102,
+      "exact_minimum_pools": 97,
+      "complete_retention_pools": 88,
+      "groups_with_miss": 15
+    },
+    "CHGNet_window": {
+      "pools": 103,
+      "candidates": 367,
+      "retained": 200,
+      "competitive": 204,
+      "competitive_retained": 189,
+      "any_success_pools": 102,
+      "exact_minimum_pools": 99,
+      "complete_retention_pools": 92,
+      "groups_with_miss": 11
+    },
+    "M3GNet_top1": {
+      "pools": 103,
+      "candidates": 367,
+      "retained": 103,
+      "competitive": 204,
+      "competitive_retained": 103,
+      "any_success_pools": 103,
+      "exact_minimum_pools": 80,
+      "complete_retention_pools": 45,
+      "groups_with_miss": 53
+    },
+    "M3GNet_top2": {
+      "pools": 103,
+      "candidates": 367,
+      "retained": 206,
+      "competitive": 204,
+      "competitive_retained": 156,
+      "any_success_pools": 103,
+      "exact_minimum_pools": 94,
+      "complete_retention_pools": 86,
+      "groups_with_miss": 17
+    },
+    "M3GNet_window": {
+      "pools": 103,
+      "candidates": 367,
+      "retained": 214,
+      "competitive": 204,
+      "competitive_retained": 191,
+      "any_success_pools": 103,
+      "exact_minimum_pools": 100,
+      "complete_retention_pools": 90,
+      "groups_with_miss": 12
+    },
+    "mean_window": {
+      "pools": 103,
+      "candidates": 367,
+      "retained": 209,
+      "competitive": 204,
+      "competitive_retained": 190,
+      "any_success_pools": 102,
+      "exact_minimum_pools": 99,
+      "complete_retention_pools": 91,
+      "groups_with_miss": 11
+    },
+    "median_centered_window": {
+      "pools": 103,
+      "candidates": 367,
+      "retained": 205,
+      "competitive": 204,
+      "competitive_retained": 190,
+      "any_success_pools": 102,
+      "exact_minimum_pools": 99,
+      "complete_retention_pools": 91,
+      "groups_with_miss": 11
+    },
+    "union_window": {
+      "pools": 103,
+      "candidates": 367,
+      "retained": 223,
+      "competitive": 204,
+      "competitive_retained": 196,
+      "any_success_pools": 103,
+      "exact_minimum_pools": 100,
+      "complete_retention_pools": 95,
+      "groups_with_miss": 8
+    },
+    "unanimous_dominance": {
+      "pools": 103,
+      "candidates": 367,
+      "retained": 224,
+      "competitive": 204,
+      "competitive_retained": 196,
+      "any_success_pools": 103,
+      "exact_minimum_pools": 100,
+      "complete_retention_pools": 95,
+      "groups_with_miss": 8
+    },
+    "difference_graph": {
+      "pools": 103,
+      "candidates": 367,
+      "retained": 224,
+      "competitive": 204,
+      "competitive_retained": 196,
+      "any_success_pools": 103,
+      "exact_minimum_pools": 100,
+      "complete_retention_pools": 95,
+      "groups_with_miss": 8
+    },
+    "full": {
+      "pools": 103,
+      "candidates": 367,
+      "retained": 367,
+      "competitive": 204,
+      "competitive_retained": 204,
+      "any_success_pools": 103,
+      "exact_minimum_pools": 103,
+      "complete_retention_pools": 103,
+      "groups_with_miss": 0
+    }
+  },
+  "quantum": {
+    "0.0": {
+      "PBE_top1": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 4,
+        "competitive": 4,
+        "competitive_retained": 2,
+        "any_success_pools": 2,
+        "exact_minimum_pools": 2,
+        "complete_retention_pools": 2,
+        "groups_with_miss": 2
+      },
+      "PBE_top2": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 8,
+        "competitive": 4,
+        "competitive_retained": 3,
+        "any_success_pools": 3,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "PBE_window": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 4,
+        "competitive": 4,
+        "competitive_retained": 2,
+        "any_success_pools": 2,
+        "exact_minimum_pools": 2,
+        "complete_retention_pools": 2,
+        "groups_with_miss": 2
+      },
+      "PBE0_top1": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 4,
+        "competitive": 4,
+        "competitive_retained": 2,
+        "any_success_pools": 2,
+        "exact_minimum_pools": 2,
+        "complete_retention_pools": 2,
+        "groups_with_miss": 2
+      },
+      "PBE0_top2": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 8,
+        "competitive": 4,
+        "competitive_retained": 3,
+        "any_success_pools": 3,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "PBE0_window": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 4,
+        "competitive": 4,
+        "competitive_retained": 2,
+        "any_success_pools": 2,
+        "exact_minimum_pools": 2,
+        "complete_retention_pools": 2,
+        "groups_with_miss": 2
+      },
+      "B3LYP_top1": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 4,
+        "competitive": 4,
+        "competitive_retained": 2,
+        "any_success_pools": 2,
+        "exact_minimum_pools": 2,
+        "complete_retention_pools": 2,
+        "groups_with_miss": 2
+      },
+      "B3LYP_top2": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 8,
+        "competitive": 4,
+        "competitive_retained": 3,
+        "any_success_pools": 3,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "B3LYP_window": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 4,
+        "competitive": 4,
+        "competitive_retained": 2,
+        "any_success_pools": 2,
+        "exact_minimum_pools": 2,
+        "complete_retention_pools": 2,
+        "groups_with_miss": 2
+      },
+      "mean_window": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 4,
+        "competitive": 4,
+        "competitive_retained": 2,
+        "any_success_pools": 2,
+        "exact_minimum_pools": 2,
+        "complete_retention_pools": 2,
+        "groups_with_miss": 2
+      },
+      "median_centered_window": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 4,
+        "competitive": 4,
+        "competitive_retained": 2,
+        "any_success_pools": 2,
+        "exact_minimum_pools": 2,
+        "complete_retention_pools": 2,
+        "groups_with_miss": 2
+      },
+      "union_window": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 5,
+        "competitive": 4,
+        "competitive_retained": 2,
+        "any_success_pools": 2,
+        "exact_minimum_pools": 2,
+        "complete_retention_pools": 2,
+        "groups_with_miss": 2
+      },
+      "unanimous_dominance": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 5,
+        "competitive": 4,
+        "competitive_retained": 2,
+        "any_success_pools": 2,
+        "exact_minimum_pools": 2,
+        "complete_retention_pools": 2,
+        "groups_with_miss": 2
+      },
+      "difference_graph": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 5,
+        "competitive": 4,
+        "competitive_retained": 2,
+        "any_success_pools": 2,
+        "exact_minimum_pools": 2,
+        "complete_retention_pools": 2,
+        "groups_with_miss": 2
+      },
+      "full": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 43,
+        "competitive": 4,
+        "competitive_retained": 4,
+        "any_success_pools": 4,
+        "exact_minimum_pools": 4,
+        "complete_retention_pools": 4,
+        "groups_with_miss": 0
+      }
+    },
+    "0.001": {
+      "PBE_top1": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 4,
+        "competitive": 9,
+        "competitive_retained": 3,
+        "any_success_pools": 3,
+        "exact_minimum_pools": 2,
+        "complete_retention_pools": 2,
+        "groups_with_miss": 2
+      },
+      "PBE_top2": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 8,
+        "competitive": 9,
+        "competitive_retained": 5,
+        "any_success_pools": 4,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "PBE_window": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 9,
+        "competitive": 9,
+        "competitive_retained": 8,
+        "any_success_pools": 3,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "PBE0_top1": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 4,
+        "competitive": 9,
+        "competitive_retained": 3,
+        "any_success_pools": 3,
+        "exact_minimum_pools": 2,
+        "complete_retention_pools": 2,
+        "groups_with_miss": 2
+      },
+      "PBE0_top2": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 8,
+        "competitive": 9,
+        "competitive_retained": 5,
+        "any_success_pools": 4,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "PBE0_window": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 9,
+        "competitive": 9,
+        "competitive_retained": 8,
+        "any_success_pools": 3,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "B3LYP_top1": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 4,
+        "competitive": 9,
+        "competitive_retained": 3,
+        "any_success_pools": 3,
+        "exact_minimum_pools": 2,
+        "complete_retention_pools": 2,
+        "groups_with_miss": 2
+      },
+      "B3LYP_top2": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 8,
+        "competitive": 9,
+        "competitive_retained": 5,
+        "any_success_pools": 4,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "B3LYP_window": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 9,
+        "competitive": 9,
+        "competitive_retained": 8,
+        "any_success_pools": 3,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "mean_window": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 9,
+        "competitive": 9,
+        "competitive_retained": 8,
+        "any_success_pools": 3,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "median_centered_window": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 9,
+        "competitive": 9,
+        "competitive_retained": 8,
+        "any_success_pools": 3,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "union_window": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 9,
+        "competitive": 9,
+        "competitive_retained": 8,
+        "any_success_pools": 3,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "unanimous_dominance": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 9,
+        "competitive": 9,
+        "competitive_retained": 8,
+        "any_success_pools": 3,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "difference_graph": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 9,
+        "competitive": 9,
+        "competitive_retained": 8,
+        "any_success_pools": 3,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "full": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 43,
+        "competitive": 9,
+        "competitive_retained": 9,
+        "any_success_pools": 4,
+        "exact_minimum_pools": 4,
+        "complete_retention_pools": 4,
+        "groups_with_miss": 0
+      }
+    },
+    "0.005": {
+      "PBE_top1": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 4,
+        "competitive": 12,
+        "competitive_retained": 4,
+        "any_success_pools": 4,
+        "exact_minimum_pools": 2,
+        "complete_retention_pools": 2,
+        "groups_with_miss": 2
+      },
+      "PBE_top2": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 8,
+        "competitive": 12,
+        "competitive_retained": 6,
+        "any_success_pools": 4,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "PBE_window": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 11,
+        "competitive": 12,
+        "competitive_retained": 11,
+        "any_success_pools": 4,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "PBE0_top1": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 4,
+        "competitive": 12,
+        "competitive_retained": 4,
+        "any_success_pools": 4,
+        "exact_minimum_pools": 2,
+        "complete_retention_pools": 2,
+        "groups_with_miss": 2
+      },
+      "PBE0_top2": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 8,
+        "competitive": 12,
+        "competitive_retained": 6,
+        "any_success_pools": 4,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "PBE0_window": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 11,
+        "competitive": 12,
+        "competitive_retained": 11,
+        "any_success_pools": 4,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "B3LYP_top1": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 4,
+        "competitive": 12,
+        "competitive_retained": 4,
+        "any_success_pools": 4,
+        "exact_minimum_pools": 2,
+        "complete_retention_pools": 2,
+        "groups_with_miss": 2
+      },
+      "B3LYP_top2": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 8,
+        "competitive": 12,
+        "competitive_retained": 6,
+        "any_success_pools": 4,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "B3LYP_window": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 11,
+        "competitive": 12,
+        "competitive_retained": 11,
+        "any_success_pools": 4,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "mean_window": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 11,
+        "competitive": 12,
+        "competitive_retained": 11,
+        "any_success_pools": 4,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "median_centered_window": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 11,
+        "competitive": 12,
+        "competitive_retained": 11,
+        "any_success_pools": 4,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "union_window": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 11,
+        "competitive": 12,
+        "competitive_retained": 11,
+        "any_success_pools": 4,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "unanimous_dominance": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 11,
+        "competitive": 12,
+        "competitive_retained": 11,
+        "any_success_pools": 4,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "difference_graph": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 11,
+        "competitive": 12,
+        "competitive_retained": 11,
+        "any_success_pools": 4,
+        "exact_minimum_pools": 3,
+        "complete_retention_pools": 3,
+        "groups_with_miss": 1
+      },
+      "full": {
+        "pools": 4,
+        "candidates": 43,
+        "retained": 43,
+        "competitive": 12,
+        "competitive_retained": 12,
+        "any_success_pools": 4,
+        "exact_minimum_pools": 4,
+        "complete_retention_pools": 4,
+        "groups_with_miss": 0
+      }
+    }
+  },
+  "equivalence_checks": 115,
+  "cost": {
+    "three_dft_workflow_seconds": 122.15870614000096,
+    "complete_rhf_fci_reference_workflow_seconds_including_retries_and_diagnostics": 21.3404489119996,
+    "ratio": 5.72428005820027,
+    "interpretation": "Archived measured components, not new timing or a universal scaling claim. Surrogate workflows alone exceed full reference workflows on these tiny panels."
+  }
+}

@@ -1,0 +1,12 @@
+test_boundary_ties_are_retained (test_competitive_audit.CompetitiveAuditTests.test_boundary_ties_are_retained) ... ok
+test_graph_can_retain_nonwinner_from_every_model (test_competitive_audit.CompetitiveAuditTests.test_graph_can_retain_nonwinner_from_every_model) ... ok
+test_invalid_numbers_and_dimensions_fail_closed (test_competitive_audit.CompetitiveAuditTests.test_invalid_numbers_and_dimensions_fail_closed) ... ok
+test_model_specific_offsets_leave_every_policy_unchanged (test_competitive_audit.CompetitiveAuditTests.test_model_specific_offsets_leave_every_policy_unchanged) ... ok
+test_model_union_can_miss_reference_minimum (test_competitive_audit.CompetitiveAuditTests.test_model_union_can_miss_reference_minimum) ... ok
+test_references_cannot_change_policy_actions (test_competitive_audit.CompetitiveAuditTests.test_references_cannot_change_policy_actions) ... ok
+test_unanimous_wrong_models_are_not_a_physical_certificate (test_competitive_audit.CompetitiveAuditTests.test_unanimous_wrong_models_are_not_a_physical_certificate) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK

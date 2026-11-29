@@ -1,0 +1,118 @@
+{
+  "analysis_id": "erkidu-referee-audit-2026-11-29-v1",
+  "date": "2026-11-29",
+  "status": "Completed adversarial development audit and revised working paper; original overnight stage remains unrecoverable.",
+  "branch": "research/erkidu-referee-audit-2026-11-29",
+  "parent_commit": "c4d7ec90c22e04b5c090dbbc3cc5dd954e966cd8",
+  "authorization": "Continue chemistry research with Hasan and Ahmad Alsheikh; dedicated research branch only after metadata audit. No paid compute, deployment, messages to people, new DFT or changes to the frozen cohort.",
+  "recovery_blocker": {
+    "missing_branch": "erkidu/overnight-competitive-sets",
+    "missing_files": [
+      "docs/overnight_2026_11_28/WORK_ORDER.md",
+      "docs/overnight_2026_11_28/JOURNAL.json",
+      "docs/overnight_2026_11_28/COMPETITIVE_PROTOCOL.json",
+      "docs/overnight_2026_11_28/PROTOCOL_SEAL.json"
+    ],
+    "consequence": "The exact next original stage and separately preregistered physical force protocol cannot be reconstructed. No replacement original protocol or force result invented."
+  },
+  "before_execution": "Checked the unavailable requested workspace, connected branches, existing artifacts and running processes. Recovered public outputs before choosing this distinct adversarial audit. No running chemistry experiment was duplicated.",
+  "outcomes": [
+    {
+      "kind": "executed replay",
+      "name": "pinned evidence recovery",
+      "result": "All historical archive parts and complete hashes pass; all four oxide preparation seals match."
+    },
+    {
+      "kind": "theory",
+      "name": "initial complete-graph reduction",
+      "result": "Ensemble-max bounds satisfy triangle inequality; graph retention equals direct unanimous dominance; union windows are a subset."
+    },
+    {
+      "kind": "diagnostic",
+      "name": "competitive retention",
+      "result": {
+        "policy_pool_rows": 1725,
+        "frozen_pool_operating_points": 115,
+        "graph_unanimity_equalities": 115,
+        "oxide_union_retained": 223,
+        "oxide_graph_retained": 224,
+        "competitive_hits_both": 196,
+        "competitive_total": 204,
+        "complete_pools_both": 95,
+        "oxide_pools": 103,
+        "exact_minimum_pools_both": 100
+      }
+    },
+    {
+      "kind": "executed replay",
+      "name": "quantum raw-data and dense operator check",
+      "result": "145 file hashes, 172 SCF log energies, 215 derived rows, three shared-integral dense solves; all pass. No new physical calculation."
+    },
+    {
+      "kind": "diagnostic",
+      "name": "anchor and grid challenge",
+      "result": "22/213 dependent pairwise envelopes include FCI; peroxide 11/78. Every available anchor leaves a miss. Original peroxide contrast survives archived grid refinement; basis extension absent."
+    },
+    {
+      "kind": "diagnostic",
+      "name": "guarded acquisition",
+      "result": "Boundary score loses to predicted-energy order by 16 offset and 24 curvature lookups across 256 pools at maximum budget four, with equal complete retention. One-step total-cost score saves only two offset lookups at four and four at eight; developmental only."
+    },
+    {
+      "kind": "diagnostic",
+      "name": "terminal reversal",
+      "result": "All policies/budgets equal zero acquisition after terminal verification and fallback in all 256 misspecified pools. 6400 exact equalities; 253/256 complete; mean cost 15.828125. Silent failures: 104,203,212."
+    },
+    {
+      "kind": "theory",
+      "name": "cost guard and finite force observations",
+      "result": "Nested valid sets with queries in the initial retained set bound unique verification work. A confining polynomial family has identical forces/curvatures at two fixed local minima but adjustable relative energies."
+    },
+    {
+      "kind": "proposed",
+      "name": "physical force-blindspot diagnostic",
+      "result": "Blocked pending recovery of the original separate protocol and compatible force data. Electronic orbital stability is not nuclear-force evidence."
+    }
+  ],
+  "code_fix": {
+    "file": "research/certificates/relative_energy_certificate.py",
+    "change": "Reject nonfinite and negative numerical tolerances before graph inference.",
+    "before_sha256": "afc58637b469b811fd5104df04a1135e625b5f228d3fbf5bc7d690ff0b2bea41",
+    "after_sha256": "efb5e6dcb83fafb7f6cadd63ef9b7ba5bc5caf6c331dc784507fd55866e882a9",
+    "impact": "NaN can no longer falsely exclude the sole candidate; finite-default archived outputs unchanged."
+  },
+  "nested_commands": "outputs/REPRODUCTION_JOURNAL.json (path normalization declared); exact raw paths in companion execution_logs/REPRODUCTION_JOURNAL_RAW.json",
+  "validation": {
+    "python": "3.12.14",
+    "new_unit_tests": 24,
+    "all_new_tests_pass": true,
+    "graph_lp_comparisons": 832,
+    "explicit_possible_energy_witnesses": 351,
+    "terminal_equalities": 6400,
+    "all_four_scientific_outputs_identical": true,
+    "fresh_dft_jobs": 0,
+    "completion_utc": "2026-11-29T12:52:07.134508+00:00"
+  },
+  "document_build_notes": [
+    "Initial PDF builder lacked svglib; installed in an isolated document environment.",
+    "Matplotlib equation syntax and display sizing corrected; no numerical data changed.",
+    "Scientific reviewers corrected budget-eight comparison, instability denominator, reanchoring wording, force-integral wording, vector orientation and source attribution.",
+    "Alternative XeLaTeX build failed because the installed executable lacked xelatex.fmt and fontspec. Canonical ReportLab PDF built successfully; TeX supplied as an editable, unvalidated alternative.",
+    "Every page was rendered and inspected; chart legends and table spacing corrected."
+  ],
+  "publication_plan": {
+    "target": "Dedicated research branch only; reviewed essentials listed by METADATA_PRIVACY_AUDIT.json.",
+    "main_or_pages_changes": false,
+    "deployment": false,
+    "messages_to_people": false,
+    "commit_identity": "Reuse existing public Hasan GitHub noreply identity; no additional attribution.",
+    "receipt": "Companion RELEASE.json records the resulting commit after publication."
+  },
+  "next_admissible_stage": "Recover original force preregistration and untouched compatible groups; otherwise name and freeze a distinct new physical study before evaluation. Exposed cohorts remain development; no fresh operating points chosen here.",
+  "exact_outer_python_invocations_from_checkout": [
+    "python research/referee_audit_2026_11_29/prepare_inputs.py --out inputs --git-dir .",
+    "python research/referee_audit_2026_11_29/reproduce_audit.py --out reproduced_final",
+    "../.paper-venv/bin/python research/referee_audit_2026_11_29/build_paper.py"
+  ],
+  "log_redirections": "The full replay stdout/stderr are retained in the integration journal. Output redirection destinations are not scientific inputs."
+}

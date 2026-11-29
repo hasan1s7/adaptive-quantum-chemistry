@@ -1,0 +1,12 @@
+test_boundary_ties_are_included (test_quantum_audit.PairDiagnosticTests.test_boundary_ties_are_included) ... ok
+test_endpoint_swap_preserves_coverage_width_and_miss (test_quantum_audit.PairDiagnosticTests.test_endpoint_swap_preserves_coverage_width_and_miss) ... ok
+test_geometry_check_detects_changed_distance (test_quantum_audit.PairDiagnosticTests.test_geometry_check_detects_changed_distance) ... ok
+test_offsets_do_not_change_energy_difference_evidence (test_quantum_audit.PairDiagnosticTests.test_offsets_do_not_change_energy_difference_evidence) ... ok
+test_shared_anchor_only_imposes_zero_at_itself (test_quantum_audit.PairDiagnosticTests.test_shared_anchor_only_imposes_zero_at_itself) ... ok
+test_unit_factor_does_not_change_coverage (test_quantum_audit.PairDiagnosticTests.test_unit_factor_does_not_change_coverage) ... ok
+test_zero_spread_can_have_nonzero_common_error (test_quantum_audit.PairDiagnosticTests.test_zero_spread_can_have_nonzero_common_error) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK

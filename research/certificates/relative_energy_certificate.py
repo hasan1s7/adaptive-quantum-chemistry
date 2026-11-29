@@ -41,6 +41,11 @@ class DifferenceBounds:
                 raise ValueError('Edges require valid node indices and finite weights')
 
     def closure(self, numerical_tolerance=1e-10):
+        # NaN makes both the feasibility and retention comparisons false; without
+        # this check even a feasible one-candidate graph can exclude its only
+        # candidate. Numerical uncertainty must never silently become a proof.
+        if not math.isfinite(numerical_tolerance) or numerical_tolerance < 0:
+            raise ValueError('Numerical tolerance must be finite and nonnegative')
         self._validate()
         n = self.node_count
         distances = [[math.inf] * n for _ in range(n)]

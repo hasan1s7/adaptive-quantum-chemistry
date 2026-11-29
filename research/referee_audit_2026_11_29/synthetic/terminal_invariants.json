@@ -1,0 +1,108 @@
+{
+  "evidence_kind": "diagnostic",
+  "terminal_output_compressed_sha256": "5ad4e94e1022fffe72f67f2b78aa47e594db8d41f85391c2a0dd81a8ce82eccc",
+  "misspecified_per_pool_terminal_equality_assertions": 6400,
+  "all_match_zero_acquisition_retained_set_cost_and_success": true,
+  "silent_failure_pool_count": 3,
+  "silent_failure_traces": [
+    {
+      "scenario": "misspecified_offset",
+      "pool": 104,
+      "policy": "cheap_top",
+      "budget": 0,
+      "preterminal_full_retention": false,
+      "preterminal_work_count": 2,
+      "terminal_full_retention": false,
+      "terminal_total_unique_work": 2,
+      "fallback": false,
+      "terminal_additional_fallback": false,
+      "missed_candidate_indices": [
+        14
+      ],
+      "trace": {
+        "retained": [
+          0,
+          8
+        ],
+        "fallback": false,
+        "observed_breach_indices": [],
+        "acquired": [],
+        "terminal_queries": [
+          0,
+          8
+        ],
+        "fallback_queries": [],
+        "total_unique_queries": 2,
+        "all_queried": [
+          0,
+          8
+        ]
+      }
+    },
+    {
+      "scenario": "misspecified_offset",
+      "pool": 203,
+      "policy": "cheap_top",
+      "budget": 0,
+      "preterminal_full_retention": false,
+      "preterminal_work_count": 1,
+      "terminal_full_retention": false,
+      "terminal_total_unique_work": 1,
+      "fallback": false,
+      "terminal_additional_fallback": false,
+      "missed_candidate_indices": [
+        3,
+        13
+      ],
+      "trace": {
+        "retained": [
+          5
+        ],
+        "fallback": false,
+        "observed_breach_indices": [],
+        "acquired": [],
+        "terminal_queries": [
+          5
+        ],
+        "fallback_queries": [],
+        "total_unique_queries": 1,
+        "all_queried": [
+          5
+        ]
+      }
+    },
+    {
+      "scenario": "misspecified_offset",
+      "pool": 212,
+      "policy": "cheap_top",
+      "budget": 0,
+      "preterminal_full_retention": false,
+      "preterminal_work_count": 1,
+      "terminal_full_retention": false,
+      "terminal_total_unique_work": 1,
+      "fallback": false,
+      "terminal_additional_fallback": false,
+      "missed_candidate_indices": [
+        7,
+        15
+      ],
+      "trace": {
+        "retained": [
+          0
+        ],
+        "fallback": false,
+        "observed_breach_indices": [],
+        "acquired": [],
+        "terminal_queries": [
+          0
+        ],
+        "fallback_queries": [],
+        "total_unique_queries": 1,
+        "all_queried": [
+          0
+        ]
+      }
+    }
+  ],
+  "fresh_dft_jobs": 0
+}

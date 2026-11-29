@@ -1,0 +1,13 @@
+{
+  "evidence_kind": "diagnostic",
+  "checks": {
+    "model_offset_invariance_and_exact_triangle_cases": 360,
+    "strict_graph_union_example_passed": true,
+    "reference_perturbation_does_not_change_selections": true,
+    "trace_accounting_rows": 1725,
+    "row_and_condition_denominators_correct": true,
+    "all_partition_and_tolerance_aggregates_match_traces": true
+  },
+  "all_passed": true,
+  "scope": "No DFT rerun; targeted invariances and trace accounting, not independent predictive validation."
+}

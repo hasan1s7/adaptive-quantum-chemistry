@@ -1,0 +1,112 @@
+[
+  {
+    "type": "heading",
+    "level": 1,
+    "text": "Introduction"
+  },
+  {
+    "type": "paragraph",
+    "text": "A structure-screening calculation often ends with an irreversible scientific decision: an input is removed from further consideration. The relevant error is then an omitted competitive candidate, which can be obscured by average energy accuracy or by success at finding one acceptable minimum. We study the decision to preserve every input whose compatible reference energy lies within a fixed tolerance of its pool minimum. Its value depends on the downstream objective. Retaining every initial structure is useful when competing inputs matter individually; discovering distinct final phases additionally requires a structural equivalence criterion. These endpoints must be specified before comparing screening methods."
+  },
+  {
+    "type": "paragraph",
+    "text": "An ensemble appears attractive because disagreement can identify calculations for which approximations diverge. Agreement has a weaker interpretation. Several approximations can share an error, and their range then understates their collective displacement from the reference. Systematic softening in universal interatomic potentials and overconfidence in neural-network ensembles already provide empirical evidence of this problem [1,2]. The practical question is what additional evidence justifies an exclusion, and whether buying that evidence costs less than applying a simpler conservative screen. A mathematical certificate answers the first question only when its supplied bounds contain the relevant reference differences."
+  },
+  {
+    "type": "paragraph",
+    "text": "We examine that distinction through an adversarial audit of recovered Erkidu research artifacts. The evidence comprises archived oxide screening data, finite-basis electronic-structure calculations, and constructed acquisition simulations. The audit preserves the existing cohorts and operating points and treats all exposed data as development evidence. It checks whether a graph-based certificate improves the decision, whether agreement-derived bounds cover archived references, and whether adaptive purchases reduce total reference work. These questions can overturn an apparent advantage without requiring new electronic-structure calculations."
+  },
+  {
+    "type": "paragraph",
+    "text": "The resulting evidence favors a narrower conclusion than a general adaptive-screening claim. Across 115 frozen pool–operating-point screens, the graph result equals a cheap unanimous-dominance rule. In the oxide cohort, the graph retains 224 inputs and preserves 196 of 204 competitive inputs in 95 of 103 complete pools; the three-model window union achieves the same retention counts with 223 inputs. The archived quantum comparisons expose common errors outside the raw functional envelope. In valid-bound synthetic settings, a guard against unnecessary acquisition improves accounting, but the boundary policy still incurs more reference lookups than guarded predicted-energy ordering at the reported budget. The paper therefore evaluates the conditions under which certification is informative and the circumstances in which adaptation fails to earn its cost."
+  },
+  {
+    "type": "heading",
+    "level": 1,
+    "text": "Related work and scope of the contribution"
+  },
+  {
+    "type": "paragraph",
+    "text": "Atomistic acquisition based on uncertainty is established. FLARE uses a Gaussian-process model to decide when a molecular-dynamics trajectory requires a first-principles observation [4]. Bayesian functional ensembles also predate this study: BEEF-vdW couples functional development with an ensemble-based error estimate [3]. A calibrated ensemble of that kind has a statistical construction that differs from taking the range of three selected approximations. Our diagnostic concerns whether the latter range can serve as a bound for a particular decision. It neither evaluates BEEF nor establishes that calibrated ensemble uncertainty is universally unreliable."
+  },
+  {
+    "type": "paragraph",
+    "text": "Recent work makes the shared-error motivation more specific. Deng and colleagues document systematic potential-energy-surface softening in M3GNet, CHGNet and MACE-MP-0 [1]. Kahle and Zipoli evaluate neural-network ensembles against out-of-distribution errors and find substantial calibration limitations [2]. Perez and colleagues develop misspecification-aware uncertainty quantification for interatomic potentials [10]. Ho, Ortner and Wang study flexible uncertainty calibration, including force-error detection and active-learning applications [11]. These studies require a new method to be compared with error-aware alternatives; agreement failure alone does not establish a novel reliability framework."
+  },
+  {
+    "type": "paragraph",
+    "text": "A particularly close publisher-listed work is Kurban and Kurban’s <i>Materials foundation models fail together: Correlated errors and collective blind spots</i> [12]. Its accessible text analyzes common errors across WBM potential predictions, agreement-based safeguards and threshold-aware alternatives. The listed issue is January 2027; the exact online publication date was not verified during this audit, although the publisher record was retrievable on 29 November 2026. We identify that overlap explicitly and make no priority claim for the shared-error mechanism or for showing that disagreement can miss it."
+  },
+  {
+    "type": "paragraph",
+    "text": "The decision objective also has precedents. Matbench Discovery evaluates crystal-stability screening in a discovery workflow and explains why regression performance need not identify the best screening method [5]. Mason and colleagues formulate the problem of finding all options within a tolerance of the best in stochastic bandits [6]. Their repeated noisy observations differ from our recorded, nearly deterministic reference lookups. Nevertheless, the distinction between finding one good candidate and preserving every near-optimal candidate is established. Our input-retention objective also differs from convex-hull stability across compositions and from identifying distinct relaxed basins."
+  },
+  {
+    "type": "paragraph",
+    "text": "The certificate machinery draws on established mathematical tools. Systems of pairwise difference bounds admit graph representations and consistency reasoning, as developed in constraint-network work [13]. Conformal prediction offers coverage under exchangeability and certain explicitly modeled distribution shifts [7]; it does not certify arbitrary chemical extrapolation. Conservative force learning connects forces and potential energies through integration [8]. Our contribution is the reproducible examination of how these ingredients interact in the recovered experiments: valid algebra, inadequate uncertainty bounds, and acquisition policies whose smaller shortlists may require more total work. Neither graph propagation nor force-to-energy integration is presented as a new physical principle."
+  },
+  {
+    "type": "heading",
+    "level": 1,
+    "text": "Evidence, provenance and limitations"
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "What was recovered and what was executed"
+  },
+  {
+    "type": "paragraph",
+    "text": "The supplement records source revisions, input hashes, commands and output traces for the recovered research. The oxide data contain 367 candidate inputs in 103 pools and 93 chemical-system groups. The quantum archive contains 215 method–geometry records representing 43 cases at 33 distinct coordinates. These are archived observations. The current work executes replays, consistency checks and additional development diagnostics on those artifacts; it performs no fresh DFT or FCI calculation. Recomputing a summary from raw energies checks the summary and its provenance, while independent recomputation of the electronic Hamiltonian would test a different part of the evidence chain."
+  },
+  {
+    "type": "paragraph",
+    "text": "Outcomes are assigned one of four evidence labels. <b>Executed replay</b> denotes a reproducible calculation on recovered observations. <b>Diagnostic</b> denotes development analysis, adversarial inspection or a constructed simulation. <b>Theory</b> denotes a statement proved under explicit mathematical assumptions. <b>Proposed</b> denotes an experiment or method that remains unexecuted. A synthetic reference lookup has the cost unit of a simulated observation; it cannot establish seconds, core-hours or currency saved by a chemical workflow. Historical partition names are retained for provenance, while every exposed evaluation pool is treated as development data for subsequent modifications."
+  },
+  {
+    "type": "paragraph",
+    "text": "The original overnight branch, its frozen work order and journal, and the separately preregistered physical force diagnostic remain unavailable. Their exact unresolved stage therefore cannot be inferred from this recovery. The present audit has its own identity and does not reconstruct a missing preregistration after seeing outcomes. Newly developed guards or selectors must be evaluated on untouched groups before they support an independent performance claim. The recovered data support a concrete audit of these implementations, rather than a population estimate for chemical screening generally."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "Interpretation of the quantum and screening evidence"
+  },
+  {
+    "type": "paragraph",
+    "text": "FCI denotes a reference for the specified finite-basis Hamiltonian and symmetry sector, subject to numerical convergence [9]. It does not remove basis incompleteness or establish experimental accuracy. Among 213 eligible within-case quantum pair comparisons, 22 archived FCI differences lie within the envelope of the three DFT differences. The peroxide subset contains 11 covered comparisons out of 78, leaving 67 outside. The reported torsional example has a functional span of approximately 0.143 kcal/mol while the nearest of the three relative-energy predictions differs from FCI by approximately 0.618 kcal/mol. This demonstrates failure of that raw envelope as a reference bound for the recorded comparison."
+  },
+  {
+    "type": "paragraph",
+    "text": "Several checks narrow the interpretation without making it universal. The archived denser-grid comparison leaves the envelope failure intact, and the recorded orbital-stability checks pass at all 13 peroxide torsion geometries. The audit considers all 43 available reference-anchor choices, while the central comparison uses pairwise differences to avoid dependence on a common energy zero. Orbital stability is a local property of the chosen approximate solution, and numerical-grid stability addresses quadrature. Neither converts an approximate functional into an accurate reference or demonstrates that the observed discrepancy will persist in a substantially larger orbital basis."
+  },
+  {
+    "type": "paragraph",
+    "text": "The graph comparison supplies a separate limitation: stronger-looking certificate machinery need not improve this screen. Its equality to unanimous dominance at the frozen points makes the cheap rule a mandatory comparator. Likewise, the oxide union’s equal accuracy with one fewer retained input prevents a claim of improvement from graph propagation in that replay. For acquisition, cost must include both purchased observations and unqueried members of the final shortlist, with each unique reference counted once. At four allowed purchases, the guarded boundary policy averages 5.5742 versus 5.5117 lookups for guarded energy ordering in the valid-offset scenario, and 3.1992 versus 3.1055 in the valid-curvature scenario. These development losses are small but decisive against claiming an observed advantage there."
+  },
+  {
+    "type": "paragraph",
+    "text": "Finally, the recovered quantum records contain energy information, not the matched-geometry force or Hessian labels required for the separate physical diagnostic. An energy-envelope failure cannot be relabeled a measured force failure. Common softening is one literature-supported motivation [1], while this audit does not identify it as the cause of a specific oxide or peroxide discrepancy. Pairwise comparisons also share geometries and methods, so their counts are dependent observations; treating 213 pairs as 213 independent chemical tests would overstate the evidence."
+  },
+  {
+    "type": "heading",
+    "level": 1,
+    "text": "Proposed validation of the force blind spot"
+  },
+  {
+    "type": "paragraph",
+    "text": "The first requirement is recovery of the original force preregistration and its compatible data. If those artifacts cannot be recovered, a new study should be registered separately before examining new labels. Its scientific target should be explicit: detect a decision-changing energy or force error that a specified cheap rule would miss, at lower total reference cost than a conservative alternative. A detector’s average correlation with force error is insufficient if its errors occur precisely where exclusion or stopping decisions are made."
+  },
+  {
+    "type": "paragraph",
+    "text": "A usable record needs fixed coordinates, species and atom order, coordinate and force units, reference method and basis, electronic state, convergence diagnostics and model versions. Splits should keep displaced geometries from one parent structure together and hold out chemical groups where the intended claim concerns transfer. Reference forces must be evaluated at the same geometries as surrogate forces. Relaxed endpoint energies answer a different question. Any access to an energy anchor must be charged to the observation policy unless that anchor is part of the permitted initial information."
+  },
+  {
+    "type": "paragraph",
+    "text": "A focused test would compare disagreement with permitted cheap alternatives such as predicted-energy margin, force magnitude and displacement, as well as conservative fallback. Freeze the error thresholds, group assignments, allowed budgets and stopping rule before exposing evaluation references. Report missed decision-changing errors, coverage of the supplied bounds, final retention and the cost of all successful and failed reference attempts. Pair policy outcomes within groups. An adaptive method earns support only through an improvement at matched risk; reducing a shortlist while increasing the union of purchased and retained references is not a cost improvement."
+  },
+  {
+    "type": "paragraph",
+    "text": "The theory suggests a sharper hypothesis about what information is missing. Forces along a connecting path, together with an appropriate bound on integrated force error, can constrain a relative energy [8]. An energy anchor is needed only to recover absolute energies. Matching forces and curvatures at finitely many isolated geometries leaves unsampled regions unconstrained. A useful experiment would therefore test whether selected connecting-path observations tighten valid energy-difference bounds more efficiently than directly purchasing the competing energies. This remains a proposal. It should be abandoned or narrowed if the bounds lose coverage, if the path cost exceeds direct verification, or if a simple energy-ordered policy performs as well."
+  }
+]

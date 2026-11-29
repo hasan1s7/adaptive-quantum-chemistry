@@ -1,0 +1,1012 @@
+[
+  {
+    "type": "title",
+    "text": "When agreement cannot certify<br/>an energy decision"
+  },
+  {
+    "type": "subtitle",
+    "text": "An adversarial audit of competitive-set retention and reference cost"
+  },
+  {
+    "type": "authors",
+    "text": "Hasan Laith · Ahmad Alsheikh<br/>Erkidu — Adaptive Quantum Chemistry<br/>Working manuscript for author review · Version 0.3 · 29 November 2026"
+  },
+  {
+    "type": "heading",
+    "level": 1,
+    "text": "Abstract"
+  },
+  {
+    "type": "paragraph",
+    "text": "Candidate screening has two separable requirements: preserve the scientifically relevant set and reduce the total work needed to verify the decision. We audit both using recovered, version-pinned evidence: 367 oxide inputs in 103 composition pools; 215 electronic-structure records on 43 geometry–basis cases; and 512 previously generated synthetic pools. On the oxide data, a union of three model windows retains 196 of 204 competitive inputs, whereas a complete graph of ensemble-derived difference bounds retains one extra noncompetitive input without rescuing a miss. We prove that this initial graph is exactly equivalent to a cheap unanimous-dominance screen. An independent quantum-data audit finds that only 22 of 213 within-panel FCI energy differences lie inside the three-functional envelope. Peroxide envelope failures persist under every available anchor choice; 67 of its 78 pair differences lie outside the envelope despite passing electronic orbital-stability checks. The original 0°–90° discrepancy survives the archived finer-grid check. In acquisition simulations with valid bounds, removing unnecessary queries improves total work, but the adaptive boundary score still costs more than predicted-energy ordering at matched complete retention. Under misspecified bounds, completing verification and charging fallback makes every tested acquisition policy identical to zero acquisition on all 256 scenario pools; three silent failures remain. The results establish neither a new physical mechanism nor adaptive computational savings. They identify redundant screening machinery, a reproducible shared-error example, and a concrete distinction between conditional certificates, tested assumptions and complete workflow cost."
+  },
+  {
+    "type": "paragraph",
+    "text": "<b>Evidence labels.</b> <i>Executed replay</i> denotes recomputation from archived observations or supplied Hamiltonian integrals. <i>Diagnostic</i> denotes new analysis of exposed data or constructed simulations. <i>Theory</i> denotes a conditional mathematical statement. <i>Proposed</i> denotes work not executed. Every empirical result below belongs to one of the first two classes; this revision performs no fresh DFT or force calculation."
+  },
+  {
+    "type": "heading",
+    "level": 1,
+    "text": "1. Introduction"
+  },
+  {
+    "type": "paragraph",
+    "text": "A structure-screening calculation often ends with an irreversible scientific decision: an input is removed from further consideration. The relevant error is then an omitted competitive candidate, which can be obscured by average energy accuracy or by success at finding one acceptable minimum. We study the decision to preserve every input whose compatible reference energy lies within a fixed tolerance of its pool minimum. Its value depends on the downstream objective. Retaining every initial structure is useful when competing inputs matter individually; discovering distinct final phases additionally requires a structural equivalence criterion. These endpoints must be specified before comparing screening methods."
+  },
+  {
+    "type": "paragraph",
+    "text": "An ensemble appears attractive because disagreement can identify calculations for which approximations diverge. Agreement has a weaker interpretation. Several approximations can share an error, and their range then understates their collective displacement from the reference. Systematic softening in universal interatomic potentials and overconfidence in neural-network ensembles already provide empirical evidence of this problem [1,2]. The practical question is what additional evidence justifies an exclusion, and whether buying that evidence costs less than applying a simpler conservative screen. A mathematical certificate answers the first question only when its supplied bounds contain the relevant reference differences."
+  },
+  {
+    "type": "paragraph",
+    "text": "We examine that distinction through an adversarial audit of recovered Erkidu research artifacts. The evidence comprises archived oxide screening data, finite-basis electronic-structure calculations, and constructed acquisition simulations. The audit preserves the existing cohorts and operating points and treats all exposed data as development evidence. It checks whether a graph-based certificate improves the decision, whether agreement-derived bounds cover archived references, and whether adaptive purchases reduce total reference work. These questions can overturn an apparent advantage without requiring new electronic-structure calculations."
+  },
+  {
+    "type": "paragraph",
+    "text": "The resulting evidence favors a narrower conclusion than a general adaptive-screening claim. Across 115 frozen pool–operating-point screens, the graph result equals a cheap unanimous-dominance rule. In the oxide cohort, the graph retains 224 inputs and preserves 196 of 204 competitive inputs in 95 of 103 complete pools; the three-model window union achieves the same retention counts with 223 inputs. The archived quantum comparisons expose common errors outside the raw functional envelope. In valid-bound synthetic settings, a guard against unnecessary acquisition improves accounting, but the boundary policy still incurs more reference lookups than guarded predicted-energy ordering at the reported budget. The paper therefore evaluates the conditions under which certification is informative and the circumstances in which adaptation fails to earn its cost."
+  },
+  {
+    "type": "heading",
+    "level": 1,
+    "text": "2. Prior work and the claim being tested"
+  },
+  {
+    "type": "paragraph",
+    "text": "Atomistic acquisition based on uncertainty is established. FLARE uses a Gaussian-process model to decide when a molecular-dynamics trajectory requires a first-principles observation [4]. Bayesian functional ensembles also predate this study: BEEF-vdW couples functional development with an ensemble-based error estimate [3]. A calibrated ensemble of that kind has a statistical construction that differs from taking the range of three selected approximations. Our diagnostic concerns whether the latter range can serve as a bound for a particular decision. It neither evaluates BEEF nor establishes that calibrated ensemble uncertainty is universally unreliable."
+  },
+  {
+    "type": "paragraph",
+    "text": "Recent work makes the shared-error motivation more specific. Deng and colleagues document systematic potential-energy-surface softening in M3GNet, CHGNet and MACE-MP-0 [1]. Kahle and Zipoli evaluate neural-network ensembles against out-of-distribution errors and find substantial calibration limitations [2]. Perez and colleagues develop misspecification-aware uncertainty quantification for interatomic potentials [10]. Ho, Ortner and Wang study flexible uncertainty calibration, including force-error detection and active-learning applications [11]. These studies require a new method to be compared with error-aware alternatives; agreement failure alone does not establish a novel reliability framework."
+  },
+  {
+    "type": "paragraph",
+    "text": "A particularly close publisher-listed work is Kurban and Kurban’s <i>Materials foundation models fail together: Correlated errors and collective blind spots</i> [12]. Its accessible text analyzes common errors across WBM potential predictions, agreement-based safeguards and threshold-aware alternatives. The listed issue is January 2027; the exact online publication date was not verified during this audit, although the publisher record was retrievable on 29 November 2026. We identify that overlap explicitly and make no priority claim for the shared-error mechanism or for showing that disagreement can miss it."
+  },
+  {
+    "type": "paragraph",
+    "text": "The decision objective also has precedents. Matbench Discovery evaluates crystal-stability screening in a discovery workflow and explains why regression performance need not identify the best screening method [5]. Mason and colleagues formulate the problem of finding all options within a tolerance of the best in stochastic bandits [6]. Their repeated noisy observations differ from our recorded, nearly deterministic reference lookups. Nevertheless, the distinction between finding one good candidate and preserving every near-optimal candidate is established. Our input-retention objective also differs from convex-hull stability across compositions and from identifying distinct relaxed basins."
+  },
+  {
+    "type": "paragraph",
+    "text": "The certificate machinery draws on established mathematical tools. Systems of pairwise difference bounds admit graph representations and consistency reasoning, as developed in constraint-network work [13]. Conformal prediction offers coverage under exchangeability and certain explicitly modeled distribution shifts [7]; it does not certify arbitrary chemical extrapolation. Conservative force learning connects forces and potential energies through integration [8]. Our contribution is the reproducible examination of how these ingredients interact in the recovered experiments: valid algebra, inadequate uncertainty bounds, and acquisition policies whose smaller shortlists may require more total work. Neither graph propagation nor force-to-energy integration is presented as a new physical principle."
+  },
+  {
+    "type": "paragraph",
+    "text": "The narrow claim tested here is operational: does the proposed reliability machinery remove more eventual reference work than a simpler admissible policy, while preserving the same competitive-set endpoint? A failure of raw model agreement is motivation to ask that question, not evidence that an additional algorithm solves it. The strongest comparisons therefore include an algebraic reduction of the initial graph, an anchor attack on the quantum result, and a complete verification stage capable of overturning a favorable intermediate acquisition result."
+  },
+  {
+    "type": "heading",
+    "level": 1,
+    "text": "3. Decision problem and conditional certificates"
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "3.1 The target is a set of inputs"
+  },
+  {
+    "type": "paragraph",
+    "text": "<b>Theory.</b> Let a fixed pool contain n inputs with compatible reference labels E₁,…,Eₙ, and choose a scientific tolerance δ ≥ 0 before evaluation. A candidate is competitive if its reference energy is within δ of the pool minimum:"
+  },
+  {
+    "type": "equation",
+    "math": "T_\\delta(E)=\\{i:E_i\\leq\\min_j E_j+\\delta\\}.",
+    "width": 410,
+    "maxheight": 36
+  },
+  {
+    "type": "paragraph",
+    "text": "For a retained set R, we separately report whether at least one competitive input survives, whether a recorded minimum survives, whether every competitive input survives, and the fraction of competitive inputs retained. These are different scientific endpoints. The complete-retention loss is the indicator that Tδ(E) is not a subset of R. A common additive shift of every reference energy, or an independent additive shift of all predictions from one model, cannot change these decisions. Candidate-dependent shared errors can."
+  },
+  {
+    "type": "paragraph",
+    "text": "The oxide endpoint counts initial inputs, even when several inputs relax to the same final structure. The molecular endpoint counts sampled fixed geometries. Neither endpoint establishes distinct-phase discovery, an equilibrium population, an unsampled minimum, or a finite-temperature free energy. Comparing each method with its own minimum is a screening operation, not proof that the methods were evaluated on the same geometry in the oxide archive."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "3.2 Safe elimination requires a valid simultaneous feasible set"
+  },
+  {
+    "type": "paragraph",
+    "text": "<b>Theory, conditional proposition.</b> Suppose all reference energies simultaneously lie in finite intervals [Lᵢ,Uᵢ]. The smallest set that preserves every δ-competitive input for every vector in this rectangular feasible set is"
+  },
+  {
+    "type": "equation",
+    "math": "R^*_\\delta=\\{i:L_i\\leq\\min_j U_j+\\delta\\}.",
+    "width": 420,
+    "maxheight": 36
+  },
+  {
+    "type": "paragraph",
+    "text": "<i>Proof.</i> If Lᵢ exceeds minⱼUⱼ + δ, then every allowed Eᵢ exceeds the true pool minimum by more than δ. Conversely, set Eᵢ = Lᵢ and every other Eⱼ = Uⱼ. If the displayed inequality holds, this allowed vector makes i competitive. Hence each retained candidate is necessary for uniform safety over the specified rectangle. Boundary ties are retained. This proof does not supply valid chemical intervals; it only states what valid intervals would permit."
+  },
+  {
+    "type": "paragraph",
+    "text": "For correlated bounds, an edge u→v of weight w asserts Eᵥ−Eᵤ ≤ w. A nonempty difference-constraint system has no negative cycle. If d(i,j) is its shortest-path upper bound, applying classical difference-constraint consistency [13] gives the following exact robust set for this screening problem:"
+  },
+  {
+    "type": "equation",
+    "math": "R_\\delta(\\mathcal{C})=\\{i:\\min_{j\\in I}d(i,j)\\geq-\\delta\\},",
+    "width": 450,
+    "maxheight": 36
+  },
+  {
+    "type": "paragraph",
+    "text": "where I contains physical candidates and excludes any auxiliary energy-zero node. Necessity follows because a path with weight below −δ certifies that another candidate is lower. For sufficiency, add edges j→i of weight δ for every physical candidate j. Any new simple cycle contains at most one added edge, so its weight is at least δ + d(i,j), which is nonnegative. The augmented system is feasible and supplies a possible-energy witness making i competitive. This is an application of classical difference constraints, not a new shortest-path algorithm."
+  },
+  {
+    "type": "paragraph",
+    "text": "If an initial feasible set contains the true vector with probability at least 1−α and subsequent observations add only valid constraints, this same initial coverage event guarantees retention at every query time. Adaptive query choice does not repair an invalid initial set. A negative cycle after observation must trigger a stated failure or fallback; it cannot be interpreted as successful elimination of every candidate. The implementation uses explicit finite numerical tolerances and inclusive boundary handling."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "3.3 Why the initial ensemble graph adds no information"
+  },
+  {
+    "type": "paragraph",
+    "text": "<b>Theory, audit lemma.</b> Consider the exact construction used in the archived electronic study: a complete graph with a directed bound equal to the largest predicted difference across M methods,"
+  },
+  {
+    "type": "equation",
+    "math": "w_{uv}=\\max_m\\bigl[f_m(v)-f_m(u)\\bigr].",
+    "width": 420,
+    "maxheight": 36
+  },
+  {
+    "type": "paragraph",
+    "text": "For every intermediate k, the maximum of a sum is no larger than the sum of maxima. Therefore wᵤᵥ ≤ wᵤₖ + wₖᵥ. Every direct edge is already a shortest path; closure cannot tighten it. The graph excludes i exactly when some candidate j beats i by more than δ under every model. A direct unanimous-dominance test thus produces exactly the same set in O(Mn²) comparisons, without a cubic closure step. This equivalence applies to the initial complete ensemble-max graph; sparse graphs or additional valid observations can behave differently."
+  },
+  {
+    "type": "paragraph",
+    "text": "The union of individual model windows is always a subset of this graph set. If i lies within δ of one model’s minimum, no competitor can beat it by more than δ under that model, and so unanimity cannot exclude it. Inclusion can be strict. At δ = 0, two models with prediction vectors (0, 2, 1.5) and (2, 0, 1.5) select the first and second candidates, respectively. Their window union excludes the third candidate, but neither competitor unanimously dominates it, so the graph retains all three. Graph retention can therefore cost more than the union without improving observed recall. Whether it does so on the data is an empirical question answered below."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "3.4 What a first reference can identify"
+  },
+  {
+    "type": "paragraph",
+    "text": "<b>Theory.</b> A feasible set containing only relative-energy constraints is translation invariant. Intersecting it with one exact absolute observation Eₐ = y changes the arbitrary energy zero but cannot change which candidates may be competitive. Every previously feasible relative configuration can be shifted to satisfy that single observation. A claimed reduction after the first absolute reference must therefore rely on additional absolute-energy assumptions, such as the synthetic intervals used later. This distinction prevents transferring the synthetic acquisition benefit to the unanchored quantum graph without justification."
+  },
+  {
+    "type": "heading",
+    "level": 1,
+    "text": "4. Data recovery and audit design"
+  },
+  {
+    "type": "paragraph",
+    "text": "<b>Executed replay.</b> The current public source was recovered at commit c4d7ec90c22e04b5c090dbbc3cc5dd954e966cd8. Its split download assets reconstructed a 719,827-byte, 12-page methods paper and a 1,464,276-byte reproduction archive. Every part and each concatenated asset passed the published SHA-256 checks. The original requested overnight branch and its four control files remain unavailable; this revision is a separate referee audit, not a reconstruction of that missing preregistration [14–16]."
+  },
+  {
+    "type": "table",
+    "caption": "<b>Table 1.</b> Evidence sources and preserved operating points.",
+    "rows": [
+      [
+        "Source",
+        "Scope",
+        "Fixed operating point",
+        "Evidence in this revision"
+      ],
+      [
+        "Oxide archive",
+        "367 inputs; 103 pools; 93 chemical-system groups",
+        "δ = 0.020 eV/atom",
+        "Executed replay and diagnostic screens"
+      ],
+      [
+        "Electronic structure",
+        "43 geometry–basis cases; 33 distinct geometries; 215 method records",
+        "δ = 0, 0.001, 0.005 Hartree; original anchors retained",
+        "Executed replay and anchor/grid diagnostics"
+      ],
+      [
+        "Constructed acquisitions",
+        "256 offset pools + 256 curvature pools; 16 inputs per pool",
+        "δ = 0.020; budgets 0, 1, 2, 4, 8; seed 20261128",
+        "Diagnostic simulation; offset pools reused for misspecification"
+      ],
+      [
+        "Physical force study",
+        "Original separate protocol and force labels unrecovered",
+        "No substitute operating point invented",
+        "Proposed / blocked pending recovery"
+      ]
+    ],
+    "widths": [
+      1.0,
+      1.9,
+      1.8,
+      1.7
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "4.1 Archived oxide replay"
+  },
+  {
+    "type": "paragraph",
+    "text": "The oxide input preparation is pinned to commit 16bd708bacd656ce3b04a763818db46dfddffbc5. Four recovered input files match their recorded preparation seals. The model columns are published MACE-MP-0, CHGNet and M3GNet predictions; reference labels are compatible recorded relaxed endpoint energies. Model relaxations and reference relaxations need not reach the same geometry. The split roster is unchanged: 35 historical training pools, 28 calibration pools, 30 test pools and 10 lithium-shift pools. Every partition is now exposed development evidence."
+  },
+  {
+    "type": "paragraph",
+    "text": "A single reference-free function receives IDs and predictions and returns 15 deterministic screens: each model’s top one, top two and δ-window; a mean-score window; a median-centered window; the union; unanimous dominance; the equivalent graph; and full retention. For the median rule, subtract each model’s own minimum, take each candidate’s median across those centered scores, and retain candidates within δ of the smallest candidate median. This preserves model-offset invariance. References enter only a subsequent evaluator. The result has 1,545 oxide policy–pool rows and complete per-pool omission traces."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "4.2 Matched-geometry electronic structure"
+  },
+  {
+    "type": "paragraph",
+    "text": "The archived primary calculation compares RHF, restricted PBE, PBE0 and B3LYP with spin-singlet FCI on identical coordinates and orbital bases. H₂ is scanned at ten distances in both STO-3G and cc-pVDZ; H₄ is scanned over ten rectangular widths at fixed height 1.2 Å in STO-3G; H₂O₂ is scanned at 13 rigid torsions from 0° to 180° in 15° steps in STO-3G. Peroxide O–O and O–H distances are 1.45 and 0.97 Å, with H–O–O angle 100°. All systems are neutral. No geometry is optimized in this scan."
+  },
+  {
+    "type": "paragraph",
+    "text": "The Hamiltonians are nonrelativistic and clamped-nuclei, with no frozen core or pseudopotential. FCI is a reference within the specified finite basis and singlet sector, subject to numerical convergence [9]. The original environment records PySCF 2.15.1, LibXC 7.1.2 and two CPU threads. The primary DFT integration grid is level 4. Six preselected cases have level-5 checks, and nine separate unrestricted sensitivity records are retained. The original anchors are H₂ at 0.74 Å in each basis, H₄ width 0.8 Å, and H₂O₂ torsion 90°. Feasibility work preceded the original freeze, so this is a documented development study, not external preregistration."
+  },
+  {
+    "type": "paragraph",
+    "text": "The independent audit checks the 145-file study manifest; coordinate constraints; original and resolved solver flags; selected energies in SCF text logs; all derived relative energies; and the three exported Hamiltonian fixtures. An exhaustive diagnostic then replaces each panel’s anchor in turn and enumerates every unordered within-panel geometry pair. These transformations add no independent molecular observations. Original anchors remain the primary reported contrasts. Level-5 peroxide endpoints permit a targeted check of whether the headline difference is explained by the archived grid refinement."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "4.3 Constructed acquisition and complete verification"
+  },
+  {
+    "type": "paragraph",
+    "text": "The synthetic generator is recovered at commit ab79921423cf7cf73455b0f240bac69c14c3d097 and matches its frozen source and test hashes. The 512 distinct pools are reused without altering their labels, scores or bounded-error supports. A third scenario applies intentionally narrow disagreement-based intervals to the same offset pools. This gives 768 scenario–pool combinations, not 768 independent generated pools. Original algorithms, scores and outputs remain preserved."
+  },
+  {
+    "type": "paragraph",
+    "text": "The new query-domain guard chooses only unqueried members of the current robust retained set and interprets the budget as a maximum. It compares the archived hypothetical-uniform boundary score, widest interval, predicted-energy order, seeded random selection, and a new one-step score for total unique reference work. Hypothetical-uniform values are a scoring assumption, not a calibrated chemical posterior. Oracle access is restricted to purchased labels. Full labels are used only by the evaluator to score safety and verify the supplied bounds."
+  },
+  {
+    "type": "paragraph",
+    "text": "A separately versioned terminal audit commits the stopping-time shortlist, verifies each still-unqueried retained input against its original interval, and falls back to evaluating all 16 candidates when an observed label violates a bound. It never inspects an omitted input unless a detected violation invokes fallback. This stage is essential: hypothetical Q∪R accounting is correct only if no additional verification-triggered recovery is needed. The added terminal audit changes the endpoint and cost accounting, not the seeds, pools, thresholds or acquisition fit."
+  },
+  {
+    "type": "heading",
+    "level": 1,
+    "text": "5. Quantum results: a surviving shared-error example"
+  },
+  {
+    "type": "paragraph",
+    "text": "<b>Executed replay.</b> All 145 archived file hashes pass, all 172 selected restricted SCF energies are found in their original logs, and all 215 derived energy/error rows recompute from the stored absolute energies. The 13 originally nonconverged peroxide FCI records remain visible. Each documented retry converges with the same physical Hamiltonian; the maximum energy change is 5.68434 × 10<super>−14</super> Hartree and the largest resolved FCI residual is 8.65823 × 10<super>−10</super> Hartree. Independent determinant assembly and dense diagonalization reproduce three H₂/H₄ exported-integral references within 4.44089 × 10<super>−15</super> Hartree. This checks solver/operator conventions on shared integrals, not independent integral generation or the peroxide FCI solver."
+  },
+  {
+    "type": "paragraph",
+    "text": "<b>Diagnostic.</b> At the original 0°–90° peroxide contrast, the FCI difference is 7.79555654 kcal/mol. The DFT values range from 8.41310446 to 8.55566435 kcal/mol. Their span is 0.14255989 kcal/mol, while the nearest DFT value differs from FCI by 0.61754792 kcal/mol. The discrepancy is about 4.33 times the three-functional span. All three DFT solutions pass both internal and external orbital-stability checks at the two endpoints. The comparison concerns a rigid minimal-basis scan; it is not an experimental torsional barrier."
+  },
+  {
+    "type": "figure",
+    "name": "figure1_peroxide",
+    "caption": "<b>Figure 1.</b> Peroxide relative-energy curves and the original 0°–90° contrast, reconstructed from archived absolute energies. The shaded interval is the uncalibrated range of three DFT values. It is not a confidence or prediction interval. Lines connect sampled fixed geometries and do not represent a relaxed torsional pathway."
+  },
+  {
+    "type": "table",
+    "caption": "<b>Table 2.</b> Original peroxide contrast and archived integration-grid sensitivity, kcal/mol.",
+    "rows": [
+      [
+        "Quantity",
+        "Level 4",
+        "Level 5"
+      ],
+      [
+        "FCI relative reference",
+        "7.795556538",
+        "7.795556538"
+      ],
+      [
+        "PBE",
+        "8.555664350",
+        "8.555642373"
+      ],
+      [
+        "PBE0",
+        "8.413104462",
+        "8.413089108"
+      ],
+      [
+        "B3LYP",
+        "8.460096396",
+        "8.460055903"
+      ],
+      [
+        "Three-functional span",
+        "0.142559889",
+        "0.142553266"
+      ],
+      [
+        "Nearest-envelope error",
+        "0.617547923",
+        "0.617532569"
+      ]
+    ],
+    "widths": [
+      2.3,
+      1.5,
+      1.5
+    ]
+  },
+  {
+    "type": "paragraph",
+    "text": "The largest change in an individual DFT contrast between the archived grids is 4.04933 × 10<super>−5</super> kcal/mol. That is far smaller than the shared discrepancy and does not explain it. A single refinement is a sensitivity check, not proof of complete quadrature convergence. The more serious remaining alternative explanation is basis dependence: no larger-basis peroxide calculation is available in this cohort."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "5.1 Exhaustive anchor attack"
+  },
+  {
+    "type": "paragraph",
+    "text": "<b>Diagnostic.</b> The original anchors yield reference inclusion at 6 of 39 nonanchor points. Exhaustive reanchoring finds at least one miss for every one of the 43 possible anchors across the four panels. Pairwise enumeration includes the FCI difference in only 22 of 213 unordered pairs. In peroxide alone, only 11 of 78 pairs are covered. All 13 peroxide geometries have passing DFT internal and external orbital checks, so all 67 missed pair differences remain after requiring those diagnostics at both endpoints."
+  },
+  {
+    "type": "table",
+    "caption": "<b>Table 3.</b> FCI inclusion in the three-functional difference envelope. Pair counts are dependent.",
+    "rows": [
+      [
+        "Panel",
+        "Original anchor",
+        "All unordered pairs",
+        "Best anchor inclusion",
+        "Anchors with a miss"
+      ],
+      [
+        "H₂ / STO-3G",
+        "0 / 9",
+        "0 / 45",
+        "0 / 9",
+        "10 / 10"
+      ],
+      [
+        "H₂ / cc-pVDZ",
+        "3 / 9",
+        "11 / 45",
+        "5 / 9",
+        "10 / 10"
+      ],
+      [
+        "H₄ / STO-3G",
+        "0 / 9",
+        "0 / 45",
+        "0 / 9",
+        "10 / 10"
+      ],
+      [
+        "H₂O₂ / STO-3G",
+        "3 / 12",
+        "11 / 78",
+        "4 / 12",
+        "13 / 13"
+      ]
+    ],
+    "widths": [
+      1.7,
+      1.2,
+      1.4,
+      1.4,
+      1.4
+    ]
+  },
+  {
+    "type": "figure",
+    "name": "figure2_pairs",
+    "caption": "<b>Figure 2.</b> Exhaustive within-panel energy-difference audit. A: peroxide distance outside the DFT envelope; diagonal self-comparisons are omitted. B: reference inclusion across all four panels. The 213 pair differences are algebraically dependent contrasts of 43 geometry–basis cases and must not be used as an independent sample size."
+  },
+  {
+    "type": "paragraph",
+    "text": "The exhaustive search also identifies a smaller-spread peroxide pair: 0°–120° has span 0.02965022 and nearest reference error 0.69527737 kcal/mol. This is a post hoc selected example and remains supplementary; selecting it does not strengthen an independent performance claim. Across the full archive, 58 of 172 restricted SCF records have external instabilities; all 58 occur in the H₂/H₄ panels. Their large errors cannot be read as clean evidence about otherwise stable restricted solutions. Peroxide supplies the better controlled illustration, but still only within STO-3G."
+  },
+  {
+    "type": "heading",
+    "level": 1,
+    "text": "6. Competitive retention and the cheap-screen challenge"
+  },
+  {
+    "type": "paragraph",
+    "text": "<b>Executed replay and diagnostic.</b> The oxide audit exactly reproduces the earlier distinction between finding one good candidate and preserving every competitive input. M3GNet top one retains an input within 20 meV/atom of the reference minimum in all 103 pools, retains an exact recorded minimum in 80 pools, and preserves every competitive input in only 45. The three-model window union retains 223 inputs, including 196 of 204 competitive inputs, with complete retention in 95 pools. Three pools lose the recorded minimum; eight lose at least one competitive input."
+  },
+  {
+    "type": "table",
+    "caption": "<b>Table 4.</b> Frozen oxide endpoint at δ = 0.020 eV/atom. Retained counts are workload proxies.",
+    "rows": [
+      [
+        "Policy",
+        "Retained / 367",
+        "Competitive / 204",
+        "Any / 103",
+        "All / 103"
+      ],
+      [
+        "M3GNet top one",
+        103,
+        103,
+        103,
+        45
+      ],
+      [
+        "MACE top two",
+        206,
+        157,
+        102,
+        89
+      ],
+      [
+        "CHGNet top two",
+        206,
+        157,
+        102,
+        88
+      ],
+      [
+        "M3GNet top two",
+        206,
+        156,
+        103,
+        86
+      ],
+      [
+        "MACE window",
+        202,
+        190,
+        102,
+        91
+      ],
+      [
+        "CHGNet window",
+        200,
+        189,
+        102,
+        92
+      ],
+      [
+        "M3GNet window",
+        214,
+        191,
+        103,
+        90
+      ],
+      [
+        "Mean window",
+        209,
+        190,
+        102,
+        91
+      ],
+      [
+        "Median-centered window",
+        205,
+        190,
+        102,
+        91
+      ],
+      [
+        "Window union",
+        223,
+        196,
+        103,
+        95
+      ],
+      [
+        "Graph = unanimous dominance",
+        224,
+        196,
+        103,
+        95
+      ],
+      [
+        "Retain all",
+        367,
+        204,
+        103,
+        103
+      ]
+    ],
+    "widths": [
+      2.6,
+      1,
+      1.1,
+      1,
+      1
+    ]
+  },
+  {
+    "type": "paragraph",
+    "text": "The graph and the direct unanimous-dominance rule agree on all 103 oxide pools and all 12 molecular panel–tolerance combinations. Shortest-path closure changes no bound: the maximum absolute change is exactly zero in the recorded arithmetic. On oxides, the graph retains 224 inputs, with the same 196 competitive inputs and the same 95 complete pools as the union. Its sole addition is noncompetitive wbm-1-37037 in Ge1O2. Thus the graph adds one retained input and rescues none on this exposed cohort. A general graph certificate can still explain a deletion; this particular ensemble construction adds no screening information beyond the cheap rule."
+  },
+  {
+    "type": "figure",
+    "name": "figure3_oxide",
+    "caption": "<b>Figure 3.</b> Retained-input count and complete-retention count on the same exposed oxide pools. The graph preserves exactly the same competitive inputs as the union while retaining one more input. These counts do not measure new DFT work or wall-time savings."
+  },
+  {
+    "type": "paragraph",
+    "text": "At equal scientific tolerance, CHGNet’s window uses 200 retained inputs and completes 92 pools, while the union uses 223 and completes 95. This is a retention–workload tradeoff, not a matched-risk speedup. At zero observed complete-retention loss, only retain-all among these 15 fixed screens succeeds on every oxide pool. A retrospectively widened window from the earlier 921-setting sensitivity sweep cannot be promoted as a prospectively validated rule; its evaluation labels are exposed."
+  },
+  {
+    "type": "table",
+    "caption": "<b>Table 5.</b> Initial molecular graph screens at the three preserved tolerances.",
+    "rows": [
+      [
+        "δ (Hartree)",
+        "Retained / 43",
+        "Competitive retained",
+        "Complete panels / 4",
+        "Failure location"
+      ],
+      [
+        "0",
+        "5",
+        "2 / 4",
+        "2",
+        "H₄ and peroxide minima omitted"
+      ],
+      [
+        "0.001",
+        "9",
+        "8 / 9",
+        "3",
+        "H₄ recorded minimum omitted"
+      ],
+      [
+        "0.005",
+        "11",
+        "11 / 12",
+        "3",
+        "H₄ recorded minimum omitted"
+      ]
+    ],
+    "widths": [
+      1.1,
+      1.1,
+      1.5,
+      1.3,
+      2.2
+    ]
+  },
+  {
+    "type": "paragraph",
+    "text": "At 0.001 and 0.005 Hartree, each individual DFT window returns the same molecular retained sets as the union and the graph. At zero tolerance, the union and graph retain an extra peroxide geometry without recovering the FCI minimum. These are comparisons within four panels from three molecular species. They establish no molecular-family risk guarantee and do not validate the use of raw three-functional spans as simultaneous chemical bounds."
+  },
+  {
+    "type": "heading",
+    "level": 1,
+    "text": "7. Acquisition cost: the complete workflow reverses the story"
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "7.1 Count acquired labels and unfinished verification once"
+  },
+  {
+    "type": "paragraph",
+    "text": "<b>Theory.</b> If Q is the set of already purchased successful reference lookups and R is the final committed shortlist, the number of unique reference lookups required to verify that shortlist is"
+  },
+  {
+    "type": "equation",
+    "math": "C_{\\rm verify}=|Q\\cup R|=|Q|+|R\\setminus Q|.",
+    "width": 440,
+    "maxheight": 36
+  },
+  {
+    "type": "paragraph",
+    "text": "Counting only the size of R omits references purchased and then discarded. Adding |Q| + |R| double-counts already measured retained inputs. Failed solves, retries, unequal calculation costs and policy overhead need additional accounting. If terminal verification can trigger further work, the expression is a projection conditional on no such recovery, rather than the completed workflow cost."
+  },
+  {
+    "type": "paragraph",
+    "text": "<b>Theory, cost-guard proposition.</b> Let the feasible sets remain valid and nested as exact observations accumulate. Their robust retained sets are then nested: Rₜ ⊆ R₀. If every query is selected from R₀, Qₜ ∪ Rₜ is a subset of R₀, so the total unique verification count never exceeds |R₀|. Restricting queries to the current Rₜ is a sufficient implementable rule. The same statement holds for fixed nonnegative per-input costs, by summing those costs over the subset. It does not bound solver retries, selector overhead, or a later fallback after an invalid premise."
+  },
+  {
+    "type": "paragraph",
+    "text": "With independent absolute intervals, querying an already excluded input cannot improve screening while the bounds are valid. Its lower bound exceeds the best current upper bound plus δ; an in-interval observation cannot lower that best upper bound. The retained set is unchanged and the query is wasted for this endpoint. With correlated constraints, an excluded candidate might still inform others, so this no-information statement must not be generalized to every graph. A deliberately diagnostic probe also has a different purpose: detecting a false uncertainty assumption."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "7.2 Valid-bound simulations: a simpler acquisition order wins"
+  },
+  {
+    "type": "paragraph",
+    "text": "<b>Diagnostic simulation.</b> The frozen shared-curvature example originally appeared to show that four boundary acquisitions reduced the mean shortlist from 3.49219 to 2.13281 while raising total verification work to 4.17188. The cost guard reveals that this increase is avoidable under valid bounds: the policy had been obliged to continue spending a fixed budget. Treating the budget as a maximum and querying only currently retained inputs lowers its complete-work count to 3.19922. The stronger comparison is then against the guarded cheap ordering, which needs only 3.10547 calls at identical complete retention."
+  },
+  {
+    "type": "table",
+    "caption": "<b>Table 6.</b> Mean total unique reference lookups at maximum acquisition budget four. Both valid scenarios preserve every competitive input in 256/256 pools.",
+    "rows": [
+      [
+        "Policy",
+        "Shared-offset bounds",
+        "Shared-curvature bounds"
+      ],
+      [
+        "No acquisition; verify initial set",
+        "6.94140625",
+        "3.49218750"
+      ],
+      [
+        "Archived fixed-budget boundary",
+        "5.63281250",
+        "4.17187500"
+      ],
+      [
+        "Archived fixed-budget energy order",
+        "5.76953125",
+        "4.21484375"
+      ],
+      [
+        "Guarded boundary",
+        "5.57421875",
+        "3.19921875"
+      ],
+      [
+        "Guarded predicted-energy order",
+        "5.51171875",
+        "3.10546875"
+      ],
+      [
+        "Guarded one-step total-cost score",
+        "5.50390625",
+        "3.10546875"
+      ]
+    ],
+    "widths": [
+      3.2,
+      1.7,
+      1.7
+    ]
+  },
+  {
+    "type": "paragraph",
+    "text": "The boundary rule spends 16 extra calls across the 256 offset pools and 24 extra calls across the 256 curvature pools compared with guarded predicted-energy ordering. On curvature it is never better: 23 pools cost more and 233 tie. The new one-step total-cost score improves the offset mean by only 0.0078125 calls relative to cheap ordering, or two calls across the entire cohort, and ties on curvature. Four offset pools improve and three worsen. At maximum budget eight, the cost score uses 5.4765625 mean calls versus 5.4921875 for cheap ordering, a difference of four calls across 256 pools. These remain small exposed-development results rather than evidence of a general acquisition advantage."
+  },
+  {
+    "type": "paragraph",
+    "text": "The parameter-free one-step score accounts for the paid query and every still-unqueried retained candidate under a hypothetical uniform value inside the queried interval. It stops unless that hypothetical expected total work decreases. This aligns the score with the stated accounting unit, but its hypothetical distribution is not learned or calibrated. The comparison shows that a more directly aligned objective need not produce a material improvement over a simple energy order."
+  },
+  {
+    "type": "figure",
+    "name": "figure4_cost",
+    "caption": "<b>Figure 4.</b> Complete-work cost across every preserved budget in the valid-bound scenarios. All curves have complete retention in every pool. Acquisition budgets are maxima and can be underused. Outcomes use the same frozen pools; they are constructed lookup experiments, not measured quantum acceleration."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "7.3 Terminal verification erases an apparent misspecification benefit"
+  },
+  {
+    "type": "paragraph",
+    "text": "<b>Diagnostic simulation.</b> Intentionally narrow disagreement-only intervals fail the simultaneous-coverage assumption. At the stopping stage alone, the one-step cost score appears very cheap: 5.57031 projected calls, but only 91/256 pools preserve their competitive set. The guarded boundary and cheap ordering have already discovered many violations and invoked fallback. Comparing these stopping-time quantities would mix different amounts of completed verification."
+  },
+  {
+    "type": "paragraph",
+    "text": "After the committed shortlist is actually checked, the cost-score result rises to 253/256 complete pools and 15.828125 calls, exactly matching the other policies. A zero-acquisition baseline, which simply verifies the initial shortlist and invokes the same fallback, reaches the identical result. All five policies at all five budgets have exactly the same final retained set, complete-retention outcome and total unique work as that baseline in every one of the 256 misspecified scenario pools. The 6,400 per-pool equality checks are explicit assertions in the supplementary trace audit."
+  },
+  {
+    "type": "table",
+    "caption": "<b>Table 7.</b> Misspecified intervals: before and after the full verification stage. Acquisition arms use maximum budget four.",
+    "rows": [
+      [
+        "Policy",
+        "Complete at stop",
+        "Complete after verification",
+        "Projected work",
+        "Actual terminal work"
+      ],
+      [
+        "No acquisition",
+        "46 / 256",
+        "253 / 256",
+        "2.12890625",
+        "15.828125"
+      ],
+      [
+        "Guarded boundary",
+        "253 / 256",
+        "253 / 256",
+        "15.828125",
+        "15.828125"
+      ],
+      [
+        "Guarded energy order",
+        "253 / 256",
+        "253 / 256",
+        "15.828125",
+        "15.828125"
+      ],
+      [
+        "One-step total-cost score",
+        "91 / 256",
+        "253 / 256",
+        "5.5703125",
+        "15.828125"
+      ],
+      [
+        "Verify every input",
+        "256 / 256",
+        "256 / 256",
+        "16",
+        "16"
+      ]
+    ],
+    "widths": [
+      2.0,
+      1.2,
+      1.55,
+      1.35,
+      1.35
+    ]
+  },
+  {
+    "type": "figure",
+    "name": "figure5_terminal",
+    "caption": "<b>Figure 5.</b> Terminal verification changes both the safety and cost comparison under misspecified bounds. Intermediate differences disappear after verification and fallback. Every acquisition policy matches zero acquisition on the final per-pool outcomes. The remaining three failures are silent: no inspected retained label violates its interval."
+  },
+  {
+    "type": "paragraph",
+    "text": "In 253 pools, a bound violation triggers full evaluation of all 16 candidates. The remaining three pools cost only two, one and one lookups, respectively, yet omit five competitive candidates in total. Pool 104 retains indices [0,8] and misses [14]; pool 203 retains [5] and misses [3,13]; pool 212 retains [0] and misses [7,15]. Every inspected value is compatible with its asserted interval. The final cost is therefore (253 × 16 + 2 + 1 + 1)/256 = 15.828125. Full verification costs 16 and has zero loss. Saving 0.171875 mean calls at three failed pools is not a comparison at equal risk."
+  },
+  {
+    "type": "paragraph",
+    "text": "This exposes a general observation limitation. If an omitted input has never been measured and the uncertainty model places no trustworthy restriction on its true energy, one can construct a second reference vector that agrees on every purchased label but makes that omitted input the minimum. The observed transcript cannot distinguish the two worlds. Checking every retained label can detect some model failures; it cannot, by itself, certify unobserved exclusions. In this scenario the acquisition stage merely changes when the same detectable failures are found. That exact equality is an empirical property of these frozen pools, not a theorem for all misspecified models."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "7.4 The archived quantum timings reverse the presumed cost hierarchy"
+  },
+  {
+    "type": "paragraph",
+    "text": "<b>Executed replay.</b> In the measured tiny-system run, the three DFT workflows take 122.158706 seconds in total, including their recorded initialization, convergence and stability work. The full RHF–FCI reference workflows, including original failed FCI solves, retries and FCI diagnostics, take 21.340449 seconds. The DFT work alone is 5.72428 times the complete reference work. Even perfect free selection after those three workflows cannot make that particular pipeline cheaper than complete reference evaluation on this archive. The whole original and retry runs total 192.401266 seconds, a broader scope that also includes sensitivities and overhead."
+  },
+  {
+    "type": "paragraph",
+    "text": "These are archived wall times for small finite-basis systems on one host and a fixed run order. They are not general complexity statements about FCI versus DFT, and they exclude installation, feasibility, manuscript work and this audit. They do show why the word “cheap” must be measured for the actual workload. The molecular study is useful as an error diagnostic; it does not supply an economically favorable acquisition demonstration."
+  },
+  {
+    "type": "heading",
+    "level": 1,
+    "text": "8. Forces, energy offsets and the unresolved physical diagnostic"
+  },
+  {
+    "type": "paragraph",
+    "text": "<b>Theory.</b> For a conservative differentiable potential, forces known along a connecting path determine the energy difference by line integration [8]. A common additive energy constant remains undetermined, but cancels from the difference. Force agreement at finitely many selected geometries does not provide that path information. The distinction matters here because the recovered electronic study contains energies and electronic orbital-stability diagnostics, but no nuclear force arrays or nuclear Hessians."
+  },
+  {
+    "type": "equation",
+    "math": "E(B)-E(A)=-\\int_{\\gamma:A\\to B}\\mathbf{F}(\\mathbf{r})\\cdot d\\mathbf{r}.",
+    "width": 450,
+    "maxheight": 36
+  },
+  {
+    "type": "paragraph",
+    "text": "An exact finite-jet example makes the missing information explicit. Let V₀(x) = (x²−1)² + κ(x²−1)⁴ with κ &gt; 0, and add b times the polynomial p(x) below. The degree-eight positive leading term keeps the potential confining for every finite b. At the two fixed local minima x = ±1, the perturbation has zero first and second derivatives, so forces and curvatures agree with V₀. The energy difference between these minima nevertheless changes by 2b; other stationary points may exist."
+  },
+  {
+    "type": "equation",
+    "math": "p(x)=\\frac{15x}{8}-\\frac{5x^3}{4}+\\frac{3x^5}{8},\\qquad V_b=V_0+bp.",
+    "width": 450,
+    "maxheight": 36
+  },
+  {
+    "type": "paragraph",
+    "text": "The identities are p(±1) = ±1, p′(±1) = 0 and p″(±1) = 0. Three identical surrogate models V₀ have zero cross-model disagreement for every b. This is a constructed mathematical potential and a statement about finite observations, not a claim that every Vᵦ is an electronic Born–Oppenheimer surface. The recovered smooth plateau construction supplies a related C∞ example whose derivatives agree throughout disconnected neighborhoods; analyticity and connected observations require separate qualifications."
+  },
+  {
+    "type": "paragraph",
+    "text": "<b>Required correction.</b> Passing an SCF stability test means the electronic solution passes the specified orbital-rotation checks. It does not mean nuclear forces are correct, a geometry is mechanically stable, or the exchange-correlation functional is accurate. The separately requested force-blindspot diagnostic cannot be declared complete from the 215 energy records. Its original work order, protocol and sealed labels have not been recovered. No numerical force outcome is substituted for them."
+  },
+  {
+    "type": "paragraph",
+    "text": "The first requirement is recovery of the original force preregistration and its compatible data. If those artifacts cannot be recovered, a new study should be registered separately before examining new labels. Its scientific target should be explicit: detect a decision-changing energy or force error that a specified cheap rule would miss, at lower total reference cost than a conservative alternative. A detector’s average correlation with force error is insufficient if its errors occur precisely where exclusion or stopping decisions are made."
+  },
+  {
+    "type": "paragraph",
+    "text": "A usable record needs fixed coordinates, species and atom order, coordinate and force units, reference method and basis, electronic state, convergence diagnostics and model versions. Splits should keep displaced geometries from one parent structure together and hold out chemical groups where the intended claim concerns transfer. Reference forces must be evaluated at the same geometries as surrogate forces. Relaxed endpoint energies answer a different question. Any access to an energy anchor must be charged to the observation policy unless that anchor is part of the permitted initial information."
+  },
+  {
+    "type": "paragraph",
+    "text": "A focused test would compare disagreement with permitted cheap alternatives such as predicted-energy margin, force magnitude and displacement, as well as conservative fallback. Freeze the error thresholds, group assignments, allowed budgets and stopping rule before exposing evaluation references. Report missed decision-changing errors, coverage of the supplied bounds, final retention and the cost of all successful and failed reference attempts. Pair policy outcomes within groups. An adaptive method earns support only through an improvement at matched risk; reducing a shortlist while increasing the union of purchased and retained references is not a cost improvement."
+  },
+  {
+    "type": "paragraph",
+    "text": "The theory suggests a sharper hypothesis about what information is missing. Forces along a connecting path, together with an appropriate bound on integrated force error, can constrain a relative energy [8]. An energy anchor is needed only to recover absolute energies. Matching forces and curvatures at finitely many isolated geometries leaves unsampled regions unconstrained. A useful experiment would therefore test whether selected connecting-path observations tighten valid energy-difference bounds more efficiently than directly purchasing the competing energies. This remains a proposal. It should be abandoned or narrowed if the bounds lose coverage, if the path cost exceeds direct verification, or if a simple energy-ordered policy performs as well."
+  },
+  {
+    "type": "heading",
+    "level": 1,
+    "text": "9. Scientific interpretation and limitations"
+  },
+  {
+    "type": "paragraph",
+    "text": "The strongest supported result is a conjunction of three narrower findings. First, the common relative-energy discrepancy is real within the archived finite Hamiltonians and survives two concrete numerical or representational attacks. Second, the initial graph derived from complete model-wise pair differences is algebraically redundant with a much cheaper screen. Third, acquisition must be compared after the whole verification-and-fallback workflow has run. Each finding removes an attractive but unsupported inference from the earlier research narrative."
+  },
+  {
+    "type": "paragraph",
+    "text": "The current evidence does not select a broadly superior uncertainty model. Raw model envelopes fail, but calibrated ensemble methods have a different statistical construction [2,3,10,11]. The observation that three methods agree closely at one pair does not identify which shared approximation causes their error. Peroxide remains limited to a minimal basis and rigid coordinates, while the dissociation panels include restricted solutions with external instabilities. The independent dense checks share the original integral exports. None of these facts is repaired by counting more dependent pairs."
+  },
+  {
+    "type": "paragraph",
+    "text": "The oxide result is conditional on a particular prepared cohort and 20 meV/atom endpoint. The historical test and shift labels are visible and serve only as provenance. A pooled proportion from 103 composition pools cannot be relabeled independent generalization across chemistry: 93 chemical-system groups contain dependence, and prior analysis has already influenced the research question. Candidate input recall also differs from phase or basin recall. A scientifically useful application must establish which of these objects the downstream decision actually requires."
+  },
+  {
+    "type": "paragraph",
+    "text": "The synthetic comparison fixes the observation mechanism, error support and unit lookup cost. It is valuable precisely because the policy and the accounting can be falsified without spending new quantum-compute resources. It supplies no measured industrial speedup. The cost guard ensures a conditional nonincrease relative to verifying an initial robust set; it does not guarantee that the set is valid, nor that policy overhead is negligible. The complete terminal audit demonstrates that a late fallback can remove an apparent advantage of early stopping."
+  },
+  {
+    "type": "paragraph",
+    "text": "The next admissible scientific gate is therefore specific. Recover the original separately registered force protocol and use its untouched parent-structure groups, matched coordinates, reference definitions and operating points. If that protocol cannot be recovered, a new study must have a distinct identity and its own freeze before evaluation. Any claim of acquisition benefit must beat fixed windows, direct unanimous dominance, predicted-energy order, and zero acquisition followed by full declared verification at the same complete-retention requirement. The comparison must charge model evaluation, unsuccessful reference attempts, retries, terminal verification, fallback and policy overhead. A simpler policy that matches safety at lower cost defeats the added acquisition method, even if that method produces a shorter intermediate shortlist."
+  },
+  {
+    "type": "heading",
+    "level": 1,
+    "text": "10. Conclusion"
+  },
+  {
+    "type": "paragraph",
+    "text": "The revised paper supports an auditable negative result rather than a general adaptive-acceleration claim. A stable-orbital, matched-geometry peroxide example shows that a narrow three-functional range can miss a finite-basis reference by much more than its own width. Some envelope failures persist under every available anchor choice, and the original 0°–90° contrast survives the archived finer-grid check. The proposed complete ensemble graph is exactly a unanimous-dominance screen, and its oxide output costs one extra retained input without rescuing a competitor. A query guard corrects avoidable acquisition waste; the boundary score still loses to simple energy ordering under valid bounds. Under deliberately wrong bounds, all tested policies become identical to zero acquisition after full verification and fallback, with three silent omissions remaining. The next research contribution must supply defensible new information or calibrated assumptions that change this complete decision–cost comparison."
+  },
+  {
+    "type": "heading",
+    "level": 1,
+    "text": "Data, code and author review"
+  },
+  {
+    "type": "paragraph",
+    "text": "The release contains the revised manuscript source, deterministic audit code, original and amended analysis protocols, complete outcome traces, primary-source review, software regression tests, and a provenance journal. Historical physics data are pinned to the commits in references [14–16]. The original frozen cohort files are unchanged. The certificate API now rejects nonfinite or negative numerical tolerances; a NaN tolerance previously caused a false self-exclusion in a one-candidate graph. The saved physical and replay results used finite default tolerances and are unaffected by that fix."
+  },
+  {
+    "type": "paragraph",
+    "text": "Hasan Laith and Ahmad Alsheikh are the requested author line for this working draft. Author contributions, affiliations, funding and competing-interest statements must be completed by the authors before submission; this document asserts none of those details. The manuscript is not submitted or peer reviewed. It preserves distinctions among executed replay, development diagnostic, theory and proposed work, and makes no priority claim for shared error, active learning, all-near-optimal identification or difference constraints."
+  },
+  {
+    "type": "heading",
+    "level": 1,
+    "text": "Appendix A. Reproducibility and reviewer checks"
+  },
+  {
+    "type": "paragraph",
+    "text": "The companion package includes the pinned oxide inputs, the exact recovered electronic-study reproduction archive, the frozen synthetic source and generated inputs, and all revised audit scripts. Source digests and expected-input checks prevent silently replacing a cohort. The quantum audit requires the complete historical study directory because it verifies raw log and manifest consistency. The synthetic terminal audit consumes the recorded first-stage replay, rather than choosing a new seed or refitting a score."
+  },
+  {
+    "type": "code",
+    "text": "# From the extracted checkpoint root; no quantum backend is needed.\npython reproduce_audit.py --verify-only\npython reproduce_audit.py --out reproduced\npython research/referee_audit_2026_11_29/build_paper.py\n# Editable TeX is also supplied; canonical PDF uses ReportLab.\n# Complete traces are gzip-compressed JSON with SHA-256 manifests."
+  },
+  {
+    "type": "paragraph",
+    "text": "Verification includes exact source hashes, input rosters, label/prediction separation, model-offset invariance, strict boundary behavior, graph–unanimity equivalence, cost-accounting/fallback logic, and the hidden-excluded-label counterexample. The general graph certificate is additionally checked against independent linear-program feasibility and explicit witnesses. New tests address scientific invariants and the NaN-tolerance failure; passing them establishes implementation behavior, not chemical coverage of asserted bounds. Every executable command and its result is recorded in the checkpoint journal."
+  },
+  {
+    "type": "table",
+    "caption": "<b>Table A1.</b> Recovered parent artifacts. Complete digests are provided in machine-readable manifests.",
+    "rows": [
+      [
+        "Artifact",
+        "Bytes",
+        "SHA-256 prefix",
+        "Use"
+      ],
+      [
+        "Previous 12-page manuscript",
+        "719,827",
+        "45eecdfe8b2022da",
+        "Historical source only"
+      ],
+      [
+        "Original full reproduction archive",
+        "1,464,276",
+        "3b885c39e2c14e75",
+        "Raw observations, logs and protocols"
+      ],
+      [
+        "Resolved electronic-study JSON",
+        "Recorded in manifest",
+        "3779bf115393f317",
+        "Quantum and screening input"
+      ],
+      [
+        "Frozen synthetic generator",
+        "21,703",
+        "2ce1542250a0766e",
+        "Exact original simulation source"
+      ]
+    ],
+    "widths": [
+      2.0,
+      1.0,
+      1.6,
+      2.0
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 1,
+    "text": "Appendix B. Interpretation of uncertainty and certification"
+  },
+  {
+    "type": "paragraph",
+    "text": "A simultaneous bound covers the whole pool vector on one event. Marginal candidate coverage does not imply complete-pool coverage, and a raw committee range has no nominal coverage level. Group-level calibration using maximum residual scores can target a joint event under a justified exchangeability model; weighted conformal procedures address specified covariate-shift assumptions [7]. Neither construction supplies distribution-free extrapolation to arbitrary new chemistry. Reusing exposed evaluation groups for method selection changes their role to development evidence."
+  },
+  {
+    "type": "paragraph",
+    "text": "The exact robust set preserves every competitive candidate for every energy vector permitted by the uncertainty set. It can therefore be conservative even when the supplied set is valid. A witness energy vector returned for a retained candidate is a logical possibility, not a predicted or measured reference label. A deletion path demonstrates a logical consequence of stated inequalities; it does not prove that those inequalities hold in the physical system. The two responsibilities—valid premises and sound inference—are evaluated separately throughout this audit."
+  },
+  {
+    "type": "paragraph",
+    "text": "Full retention without any screening has zero omission risk for a fixed finite input set, but its actual verification burden depends on the downstream task. The terminal workflow here explicitly assumes every retained input is eventually reference-checked. A setting that only needs one acceptable candidate would require a different utility, stopping rule and comparator. Changing that endpoint after observing failures is not an improvement of the same scientific decision."
+  },
+  {
+    "type": "heading",
+    "level": 1,
+    "text": "References"
+  },
+  {
+    "type": "small",
+    "text": "[1] Deng, B. et al. Systematic softening in universal machine learning interatomic potentials. <i>npj Computational Materials</i> 11, 9 (2025). <link href=\"https://doi.org/10.1038/s41524-024-01500-6\" color=\"#326b91\">Source</link>."
+  },
+  {
+    "type": "small",
+    "text": "[2] Kahle, L. and Zipoli, F. Quality of uncertainty estimates from neural network potential ensembles. <i>Physical Review E</i> 105, 015311 (2022). <link href=\"https://doi.org/10.1103/PhysRevE.105.015311\" color=\"#326b91\">Source</link>."
+  },
+  {
+    "type": "small",
+    "text": "[3] Wellendorff, J. et al. Density functionals for surface science: Exchange-correlation model development with Bayesian error estimation. <i>Physical Review B</i> 85, 235149 (2012). <link href=\"https://doi.org/10.1103/PhysRevB.85.235149\" color=\"#326b91\">Source</link>."
+  },
+  {
+    "type": "small",
+    "text": "[4] Vandermause, J. et al. On-the-fly active learning of interpretable Bayesian force fields for atomistic rare events. <i>npj Computational Materials</i> 6, 20 (2020). <link href=\"https://doi.org/10.1038/s41524-020-0283-z\" color=\"#326b91\">Source</link>."
+  },
+  {
+    "type": "small",
+    "text": "[5] Riebesell, J. et al. A framework to evaluate machine learning crystal stability predictions. <i>Nature Machine Intelligence</i> 7, 836–847 (2025). Corrected 2 September 2025, correction DOI 10.1038/s42256-025-01117-4. <link href=\"https://doi.org/10.1038/s42256-025-01055-1\" color=\"#326b91\">Source</link>."
+  },
+  {
+    "type": "small",
+    "text": "[6] Mason, B., Jain, L., Tripathy, A. and Nowak, R. Finding All ε-Good Arms in Stochastic Bandits. <i>Advances in Neural Information Processing Systems</i> 33 (2020). <link href=\"https://proceedings.neurips.cc/paper/2020/hash/edf0320adc8658b25ca26be5351b6c4a-Abstract.html\" color=\"#326b91\">Source</link>."
+  },
+  {
+    "type": "small",
+    "text": "[7] Tibshirani, R. J., Barber, R. F., Candès, E. J. and Ramdas, A. Conformal Prediction Under Covariate Shift. <i>Advances in Neural Information Processing Systems</i> 32 (2019). <link href=\"https://arxiv.org/abs/1904.06019\" color=\"#326b91\">Source</link>."
+  },
+  {
+    "type": "small",
+    "text": "[8] Chmiela, S. et al. Machine learning of accurate energy-conserving molecular force fields. <i>Science Advances</i> 3, e1603015 (2017). <link href=\"https://doi.org/10.1126/sciadv.1603015\" color=\"#326b91\">Source</link>."
+  },
+  {
+    "type": "small",
+    "text": "[9] Sun, Q. et al. Recent developments in the PySCF program package. <i>Journal of Chemical Physics</i> 153, 024109 (2020). Official <link href=\"https://pyscf.org/user/ci.html\" color=\"#326b91\">CI documentation</link> and <link href=\"https://pyscf.org/pyscf_api_docs/pyscf.scf.html\" color=\"#326b91\">SCF stability documentation</link>, retrieved 29 November 2026. <link href=\"https://doi.org/10.1063/5.0006074\" color=\"#326b91\">Source</link>."
+  },
+  {
+    "type": "small",
+    "text": "[10] Perez, D., Subramanyam, A. P. A., Maliyov, I. and Swinburne, T. D. Uncertainty quantification for misspecified machine learned interatomic potentials. <i>npj Computational Materials</i> 11, 263 (2025). <link href=\"https://doi.org/10.1038/s41524-025-01758-4\" color=\"#326b91\">Source</link>."
+  },
+  {
+    "type": "small",
+    "text": "[11] Ho, C. H., Ortner, C. and Wang, Y. Flexible uncertainty calibration for machine-learned interatomic potentials. <i>npj Computational Materials</i> 12, 225 (2026). <link href=\"https://doi.org/10.1038/s41524-026-02080-3\" color=\"#326b91\">Source</link>."
+  },
+  {
+    "type": "small",
+    "text": "[12] Kurban, H. and Kurban, M. Materials foundation models fail together: Correlated errors and collective blind spots. <i>Computational Materials Science</i> 276, 115153. Publisher-listed January 2027 issue, retrieved 29 November 2026; exact online publication date unverified. <link href=\"https://doi.org/10.1016/j.commatsci.2026.115153\" color=\"#326b91\">Source</link>."
+  },
+  {
+    "type": "small",
+    "text": "[13] Dechter, R., Meiri, I. and Pearl, J. Temporal constraint networks. <i>Artificial Intelligence</i> 49(1–3), 61–95 (1991). <link href=\"https://doi.org/10.1016/0004-3702(91)90006-6\" color=\"#326b91\">Source</link>."
+  },
+  {
+    "type": "small",
+    "text": "[14] Erkidu repository. Matched-geometry electronic structure, certificates and reproduction assets. Pinned commit c4d7ec90c22e04b5c090dbbc3cc5dd954e966cd8. <link href=\"https://github.com/hasan1s7/adaptive-quantum-chemistry/tree/c4d7ec90c22e04b5c090dbbc3cc5dd954e966cd8\" color=\"#326b91\">Source</link>."
+  },
+  {
+    "type": "small",
+    "text": "[15] Erkidu repository. Prepared oxide decision-engine cohort and protocol. Pinned commit 16bd708bacd656ce3b04a763818db46dfddffbc5. <link href=\"https://github.com/hasan1s7/adaptive-quantum-chemistry/tree/16bd708bacd656ce3b04a763818db46dfddffbc5/results/decision_engine/oxide_prepared\" color=\"#326b91\">Source</link>."
+  },
+  {
+    "type": "small",
+    "text": "[16] Erkidu repository. Frozen constructed acquisition experiment. Pinned commit ab79921423cf7cf73455b0f240bac69c14c3d097. <link href=\"https://github.com/hasan1s7/adaptive-quantum-chemistry/tree/ab79921423cf7cf73455b0f240bac69c14c3d097/research/blindspot_lab\" color=\"#326b91\">Source</link>."
+  }
+]

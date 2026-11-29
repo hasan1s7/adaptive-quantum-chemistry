@@ -1,0 +1,269 @@
+{
+  "evidence_kind": "diagnostic",
+  "status": "passed",
+  "scope": "Only listed research essentials and the certificate fix; no main, Pages or deployment change.",
+  "approved_author_metadata": [
+    "Hasan Laith",
+    "Ahmad Alsheikh"
+  ],
+  "commit_identity": "Existing public repository identity Hasan, with GitHub noreply address; no new contact address.",
+  "excluded_unnecessary_metadata": [
+    "literature/source_refs.json",
+    "quantum/JOURNAL.json",
+    "quantum/dense_verification_replay.json",
+    "synthetic/THEORY_JOURNAL.json",
+    "synthetic/patch_before.json"
+  ],
+  "exclusions_explanation": "Original execution paths and internal retrieval IDs are omitted from public research files. Historical public inputs are recovered by pinned commit or supplied in the private companion download.",
+  "findings": [],
+  "reviewed_false_positives": [
+    {
+      "path": "research/certificates/independent_dense_ed.py",
+      "kind": "email",
+      "reason": "Reviewed Python matrix-multiplication expression, not an email address."
+    }
+  ],
+  "paper": {
+    "pages": 20,
+    "sha256": "27dbad80cdfd0109b56ad1e0e80d82af72ab25e384ac541c32235b994852615e",
+    "metadata": {
+      "/Producer": "ReportLab and pypdf",
+      "/Title": "When agreement cannot certify an energy decision",
+      "/Author": "Hasan Laith; Ahmad Alsheikh",
+      "/Subject": "Erkidu working manuscript: adversarial audit of competitive-set retention and reference cost",
+      "/Creator": "ReportLab manuscript builder"
+    },
+    "attachments": 0
+  },
+  "reviewed_files": {
+    "research/referee_audit_2026_11_29/.gitignore": {
+      "sha256": "596807b3db4d286afac72b18f619b03f293135b1cf0404d876fc3e4cff02ea2c",
+      "bytes": 282
+    },
+    "research/referee_audit_2026_11_29/JOURNAL.json": {
+      "sha256": "871b32c3f42c64de07c5f4eb2b922dbc7878ed4b36762e068c2f96222a181ae2",
+      "bytes": 6861
+    },
+    "research/referee_audit_2026_11_29/README.md": {
+      "sha256": "f709edf60df7de9b8ca7fd6e6ee4ee91c1c3323263ea179016709912e5f520b3",
+      "bytes": 7221
+    },
+    "research/referee_audit_2026_11_29/analysis_protocol.json": {
+      "sha256": "4b3b2c3c855825235cca879a8b739d2fa684f21dab6742db1981eaec3707abc3",
+      "bytes": 2506
+    },
+    "research/referee_audit_2026_11_29/audit_competitive_sets.py": {
+      "sha256": "f8735b9238ed57b065793ad7d1ac753baf12830b45e90861421193c61ec5bb02",
+      "bytes": 11788
+    },
+    "research/referee_audit_2026_11_29/build_paper.py": {
+      "sha256": "ca20c79e715eb2102baae3a36fd08a2c44f96c6c0f8c11ace696f0341d8a167e",
+      "bytes": 19352
+    },
+    "research/referee_audit_2026_11_29/literature/PRIMARY_SOURCE_REVIEW.md": {
+      "sha256": "c41ad8a761473d2b4d4e682dbd6d3c64e8875fee3941eea43339e05b54a8424e",
+      "bytes": 15878
+    },
+    "research/referee_audit_2026_11_29/literature/manuscript_sections.json": {
+      "sha256": "79e48254a45f1a63b94e7167286b1ba2c037a71b2571f9bd3b41ee6f7d3d6a0e",
+      "bytes": 15407
+    },
+    "research/referee_audit_2026_11_29/literature/references.bib": {
+      "sha256": "73af99d449f06cca401442951942a517a850303ba39aec5fb648072d8d0cda51",
+      "bytes": 4623
+    },
+    "research/referee_audit_2026_11_29/manuscript_content.py": {
+      "sha256": "09577d02bd65bdefd48b4069d3f2732c6ae8c31218156afdb5bca210bf393a2a",
+      "bytes": 50753
+    },
+    "research/referee_audit_2026_11_29/outputs/REPRODUCTION_JOURNAL.json": {
+      "sha256": "29f8af0d52d09ed24163273155ee1a1b0716a5571dd5a27c3600e589c99e4e24",
+      "bytes": 50975
+    },
+    "research/referee_audit_2026_11_29/outputs/competitive_audit.json": {
+      "sha256": "9fee63330890c09c5dbfe855d2c7113e2e712478ac82816c74f70215d13fc449",
+      "bytes": 1077036
+    },
+    "research/referee_audit_2026_11_29/outputs/competitive_summary.log": {
+      "sha256": "7baa5b090e97476f7e99bc39e27dbc4173fe52075c189707350401135fc74c68",
+      "bytes": 18286
+    },
+    "research/referee_audit_2026_11_29/outputs/competitive_tests.log": {
+      "sha256": "97998dc0c705564804bdfa6d16f20d899ac6f35fe8ac68eb622f1b2ca8ee8564",
+      "bytes": 1144
+    },
+    "research/referee_audit_2026_11_29/paper/Erkidu_Adversarial_Research_Paper.pdf": {
+      "sha256": "27dbad80cdfd0109b56ad1e0e80d82af72ab25e384ac541c32235b994852615e",
+      "bytes": 1725330
+    },
+    "research/referee_audit_2026_11_29/paper/Erkidu_Adversarial_Research_Paper.tex": {
+      "sha256": "a577527ed5e098b87af55310f7f9ca79f9c06448d0e08762e4597b279f4f8667",
+      "bytes": 59323
+    },
+    "research/referee_audit_2026_11_29/paper/figures/figure1_peroxide.pdf": {
+      "sha256": "6271b00dd27972e14f9870fdefa3fc3f4a135ecf14af8b46f73c1a744aa3df64",
+      "bytes": 27832
+    },
+    "research/referee_audit_2026_11_29/paper/figures/figure2_pairs.pdf": {
+      "sha256": "1bc2e33259fb6fa17e95c1185309fcef286338062ec8aa59682c2e24df4978df",
+      "bytes": 29983
+    },
+    "research/referee_audit_2026_11_29/paper/figures/figure3_oxide.pdf": {
+      "sha256": "092e8385bcd238566fc3dd896158784140ebdc2569006b28582278b07292d7cc",
+      "bytes": 24801
+    },
+    "research/referee_audit_2026_11_29/paper/figures/figure4_cost.pdf": {
+      "sha256": "71834773561371610e20e24e8880a051fa4848e58f4bce837e94a420f995f462",
+      "bytes": 25410
+    },
+    "research/referee_audit_2026_11_29/paper/figures/figure5_terminal.pdf": {
+      "sha256": "fd06dd2f6be695ed788f24abc57913ce948d5fcbb3025cf6020a1084bb8f29ae",
+      "bytes": 24444
+    },
+    "research/referee_audit_2026_11_29/paper/manuscript_content.json": {
+      "sha256": "e66338603ea97d5809168c93510b53402d7a7290135b9319cad4c98161a3642b",
+      "bytes": 68175
+    },
+    "research/referee_audit_2026_11_29/prepare_inputs.py": {
+      "sha256": "a6259bdaec705e91a7e80ba58b4e9fe2c0b6fa26b53960e0cc1b1732015ef292",
+      "bytes": 4045
+    },
+    "research/referee_audit_2026_11_29/quantum/COMPETITIVE_CODE_REVIEW.md": {
+      "sha256": "e19567de1c55f213984385a1e020177be0c952eddb9e173405f22af800bbba4b",
+      "bytes": 5081
+    },
+    "research/referee_audit_2026_11_29/quantum/REFEREE_REPORT.md": {
+      "sha256": "022f1fcac3a18eb3bbcb42516ee373927fe3a898b6755db2f7e5142c20aaaea4",
+      "bytes": 9784
+    },
+    "research/referee_audit_2026_11_29/quantum/analysis_protocol.json": {
+      "sha256": "110c141d3246d03bf239d7c6e49c19eab94d208b81294c03ed5e69959592c5f6",
+      "bytes": 1841
+    },
+    "research/referee_audit_2026_11_29/quantum/audit_quantum.py": {
+      "sha256": "db4eadf35ef74cc8c3e4a99083a636aac4050fb1ab9cbed0ae87264be29c86ed",
+      "bytes": 15329
+    },
+    "research/referee_audit_2026_11_29/quantum/competitive_code_review.json": {
+      "sha256": "2717ff433b455fd7dbbeded973ba9e748b416cff4c45d62f2f669f851bd26c45",
+      "bytes": 509
+    },
+    "research/referee_audit_2026_11_29/quantum/quantum_audit_results.json": {
+      "sha256": "f62b135903ca6b6565b4dd1abec4d14cb99351cf062381d7fc48683ea20065de",
+      "bytes": 568689
+    },
+    "research/referee_audit_2026_11_29/quantum/review_competitive_code.py": {
+      "sha256": "2e14370fd7b53df4472311732f58e1dff09890b5c086cf246a3ef5f9b813e147",
+      "bytes": 4370
+    },
+    "research/referee_audit_2026_11_29/quantum/test_quantum_audit.py": {
+      "sha256": "fd2e4ec1d3f0a5d23411e270aee68802446f40ebeb416d89740271469eaddfb4",
+      "bytes": 2849
+    },
+    "research/referee_audit_2026_11_29/quantum/tests_stdout.txt": {
+      "sha256": "839a8b51cba1c53bf49a85e090768521507562a0db89c297718a8f5a68c3e1ff",
+      "bytes": 1074
+    },
+    "research/referee_audit_2026_11_29/release_checkpoint.py": {
+      "sha256": "6e29f86c650c8febf8ae4093e71da8cbf148239d6b03e38d44baebd9e9b651ad",
+      "bytes": 8641
+    },
+    "research/referee_audit_2026_11_29/reproduce_audit.py": {
+      "sha256": "ab8bb5f86e09f7bd8c78d98a093c84f29d1d46d8e8da76f9ba92ea89a5f9d9af",
+      "bytes": 5330
+    },
+    "research/referee_audit_2026_11_29/requirements-audit.txt": {
+      "sha256": "f86235145ab2061902fa9400876432058f470ec09a9896ecd9a7a69156aa6417",
+      "bytes": 106
+    },
+    "research/referee_audit_2026_11_29/reviews/MANUSCRIPT_REVIEW.json": {
+      "sha256": "18e2c15e09fb7e7a243f0d7c0db20a07c3aa4ef734ca20e1bc7b0b833ef8781e",
+      "bytes": 10991
+    },
+    "research/referee_audit_2026_11_29/synthetic/REFEREE_REPORT.md": {
+      "sha256": "9ea99b1d0d1d965e3e4ac76833683552d65f8182cf4633f59d83f54d48296d62",
+      "bytes": 15863
+    },
+    "research/referee_audit_2026_11_29/synthetic/cost_protocol.json": {
+      "sha256": "0f031d5d6b736a046772d4dfed6c77d2f6eb00a0df94d5e1373b04e4ae8f6263",
+      "bytes": 2369
+    },
+    "research/referee_audit_2026_11_29/synthetic/frozen_synthetic_inputs.json.gz": {
+      "sha256": "cea50158a7e758f8741c540c8fe5eb957b45ade027701a85322dd0b85a4b9c92",
+      "bytes": 341944
+    },
+    "research/referee_audit_2026_11_29/synthetic/guarded_replay.py": {
+      "sha256": "855ec8ff12048c8bd384ad214f30a27e9794d2d71824c6a69dab9173ec51acd6",
+      "bytes": 9780
+    },
+    "research/referee_audit_2026_11_29/synthetic/guarded_replay_results.json.gz": {
+      "sha256": "b03e749b3bb74bfde170d328cb4a64ffb5181b999c3f9dd242ac8982e2841658",
+      "bytes": 117682
+    },
+    "research/referee_audit_2026_11_29/synthetic/guarded_summary.json": {
+      "sha256": "dbb880d8b91408a01f03bae3a1f429f6f8c40237b4782c2479ab7fa90ee2728d",
+      "bytes": 116766
+    },
+    "research/referee_audit_2026_11_29/synthetic/input_verification.json": {
+      "sha256": "48d4bd5cafb4549e826ae5d31cec38b63022ef5913e2a1bcf53c6bf1d237d100",
+      "bytes": 1368
+    },
+    "research/referee_audit_2026_11_29/synthetic/terminal_audit.py": {
+      "sha256": "03e236e224fa5433e0dbd3f9a8607b5eb5386f0ddd0d868474cb41d6b8ee4498",
+      "bytes": 7733
+    },
+    "research/referee_audit_2026_11_29/synthetic/terminal_invariants.json": {
+      "sha256": "5a0b6c2c984f80f373c39771b12c783401f36cfdb58f764029190dd758123641",
+      "bytes": 2617
+    },
+    "research/referee_audit_2026_11_29/synthetic/terminal_protocol.json": {
+      "sha256": "0d249d4d3c015a1bf51d38db2d47278233f0267a891f6c7933748bd137c2f7c6",
+      "bytes": 1749
+    },
+    "research/referee_audit_2026_11_29/synthetic/terminal_replay_results.json.gz": {
+      "sha256": "5ad4e94e1022fffe72f67f2b78aa47e594db8d41f85391c2a0dd81a8ce82eccc",
+      "bytes": 246094
+    },
+    "research/referee_audit_2026_11_29/synthetic/terminal_summary.json": {
+      "sha256": "8c539ef7ac43394c29e17fcda42bb8b3eb09b2afafcbb48adcdfad76d79fdaf0",
+      "bytes": 52211
+    },
+    "research/referee_audit_2026_11_29/synthetic/terminal_tests.txt": {
+      "sha256": "110e06b51f9c97182f4a950b90b6d2b22d5da9f3939a7b5d6e368b6421f3004f",
+      "bytes": 493
+    },
+    "research/referee_audit_2026_11_29/synthetic/test_referee_theory.py": {
+      "sha256": "8f911bc0563d2c739f4fc0b16228b581ee7273917e3f411dba5bb613dc4eaf2f",
+      "bytes": 4502
+    },
+    "research/referee_audit_2026_11_29/synthetic/test_terminal.py": {
+      "sha256": "b653a50c91bb898a7f60a4c16fc382006f1f9a715e8afb0496569f5a39161774",
+      "bytes": 1602
+    },
+    "research/referee_audit_2026_11_29/synthetic/tests.txt": {
+      "sha256": "5836e167d2eb62885a3b37e1ea5e313758360bf80e551e0f320925807e4dd1e8",
+      "bytes": 1150
+    },
+    "research/referee_audit_2026_11_29/synthetic/verify_terminal_invariants.py": {
+      "sha256": "413d34ac5faf5a16f0d4cac65cd5a80bf80fcefef378f9f953ccdffcf433be44",
+      "bytes": 1506
+    },
+    "research/referee_audit_2026_11_29/test_competitive_audit.py": {
+      "sha256": "7816ecf1458bb3faf045effcbaa5a3b4825e6d8f06f9cde8aac0cedec3b8e210",
+      "bytes": 3260
+    },
+    "research/certificates/relative_energy_certificate.py": {
+      "sha256": "efb5e6dcb83fafb7f6cadd63ef9b7ba5bc5caf6c331dc784507fd55866e882a9",
+      "bytes": 7220
+    },
+    "research/certificates/test_relative_energy_certificate.py": {
+      "sha256": "82d5bb64f8cabec0ab43663ad787f86a2c960c7fab1d6623536cc9fe8b8c83f0",
+      "bytes": 5525
+    },
+    "research/certificates/independent_dense_ed.py": {
+      "sha256": "3b4274762cf00b9b1e47bd73814ceddbd89dc6dbb43878deeab34630e81e781b",
+      "bytes": 7307
+    }
+  },
+  "limits": "Pattern scan supplements manual scientific and metadata review; it is not a universal secret detector."
+}

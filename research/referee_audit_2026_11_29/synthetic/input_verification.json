@@ -1,0 +1,38 @@
+{
+  "evidence_kind": "executed replay",
+  "source_sha256": "2ce1542250a0766e64e832b7874dde916fec5f015425d7add0d379c8a503ca3d",
+  "generated_inputs_sha256": "ce1c20c706050fc31ef4b8246d814dc55aa439314aae6bc906711004ae2d9d06",
+  "distinct_pools": 512,
+  "checks": [
+    {
+      "scenario": "bounded_offset",
+      "all_four_saved_full_cohort_generator_aggregates_exactly_equal": true,
+      "values": {
+        "mean_absolute_energy_error": 0.02429718614863552,
+        "mean_ensemble_spread": 0.0008587605892072024,
+        "mean_absolute_force_error": 0.0,
+        "mean_absolute_curvature_error": 0.0
+      }
+    },
+    {
+      "scenario": "bounded_curvature",
+      "all_four_saved_full_cohort_generator_aggregates_exactly_equal": true,
+      "values": {
+        "mean_absolute_energy_error": 0.006877856332856111,
+        "mean_ensemble_spread": 0.0008610205361689608,
+        "mean_absolute_force_error": 0.02183522519517661,
+        "mean_absolute_curvature_error": 0.03970125189057131
+      }
+    },
+    {
+      "scenario": "misspecified_offset",
+      "all_four_saved_full_cohort_generator_aggregates_exactly_equal": true,
+      "values": {
+        "mean_absolute_energy_error": 0.02429718614863552,
+        "mean_ensemble_spread": 0.0008587605892072024,
+        "mean_absolute_force_error": 0.0,
+        "mean_absolute_curvature_error": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "analysis_id": "erkidu-independent-quantum-and-anchor-audit-2026-11-29",
+  "evidence_kind": "diagnostic",
+  "scope": "Independent numerical audit and exhaustive development reanalysis of already exposed, fixed electronic-structure outputs; no new quantum calculations",
+  "source_commit": "c4d7ec90c22e04b5c090dbbc3cc5dd954e966cd8",
+  "reproduction_package_sha256": "3b885c39e2c14e75f9af75d440c84d589e2d40dc84dd3cbc0420a8fa3db73beb",
+  "methods": ["PBE", "PBE0", "B3LYP"],
+  "energy_source": "Resolved absolute electronic_structure_results.json records; original records retained and compared",
+  "original_anchors_unchanged": true,
+  "anchor_sensitivity": "Enumerate each of the existing geometries as an alternative anchor and every other geometry as a target; report all rather than selecting a favorable anchor",
+  "pairwise_diagnostic": "For every unordered geometry pair in a panel, compare the FCI difference to the minimum and maximum of the three DFT differences",
+  "numerical_tolerance_hartree": 1e-10,
+  "stability_stratum": "Both pair endpoints have checked true internal and external orbital stability for all three DFT methods",
+  "headlines": "Reproduce the original 90-degree peroxide anchor; assess every anchor's coverage, width, nearest-envelope error, and error-to-width ratio without changing the original scientific operating points",
+  "statistics": "Descriptive finite-grid counts only; no independent confidence interval, population guarantee, or acquisition-cost advantage",
+  "force_scope": "Inspect available outputs for actual nuclear forces; do not infer force accuracy from electronic orbital stability",
+  "validation": "Hash original source/protocol/raw outputs; independently recompute derived energies, counts, retries, numerical gates and selected dense-Hamiltonian fixtures",
+  "no_new_dft": true
+}
