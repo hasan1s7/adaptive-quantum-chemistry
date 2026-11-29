@@ -1,237 +1,183 @@
 (() => {
   'use strict';
-  const $ = id => document.getElementById(id);
-  const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const numeric = (value, digits=1) => Number.isFinite(Number(value)) ? Number(value).toFixed(digits) : '—';
-  const percent = (value, digits=1) => `${numeric(Number(value)*100,digits)}%`;
-  const safeURL = value => {try {const u=new URL(value,location.href);return ['https:','http:'].includes(u.protocol)?u.href:'#';}catch{return '#';}};
-  const download = (name,text,type) => {const blob=new Blob([text],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-  const fallback = {queryBudget:2,cases:[{id:'toy-shared-offset',title:'Shared offset · constructed example',kind:'constructed',description:'A deliberately constructed four-input counterexample. Three identical model rankings omit two competitive inputs.',decisionTolerance:20,modelUnit:'meV/atom',referenceUnit:'eV/atom',candidates:[{id:'A',label:'Candidate A',models:{MACE:0,CHGNet:0,M3GNet:0},reference:-5},{id:'B',label:'Candidate B',models:{MACE:55,CHGNet:55,M3GNet:55},reference:-4.988},{id:'C',label:'Candidate C',models:{MACE:60,CHGNet:60,M3GNet:60},reference:-4.980},{id:'D',label:'Candidate D',models:{MACE:80,CHGNet:80,M3GNet:80},reference:-4.920}]}]};
-  const lab=window.ERKIDU_LAB_DATA?.cases?.length ? window.ERKIDU_LAB_DATA : fallback;
-  const budget=Number(lab.queryBudget)||2;
-  const cases=lab.cases;
-  const history=[];
-  let session;
-  const isObserved = c => c.kind==='observed development';
-  function cheapWinner(c) {return [...c.candidates].sort((a,b)=>Number(a.models.M3GNet)-Number(b.models.M3GNet)||String(a.id).localeCompare(String(b.id)))[0].id;}
-  function caseTitle(c){if(c.id==='O2Sn1')return 'Tin oxide · SnO₂';if(c.id==='Hf1O4Ti1')return 'Hafnium–titanium oxide';return c.title||c.id;}
-  function event(type,details={}) {session.events.push({type,elapsedMilliseconds:Math.round(performance.now()-session.startedPerf),...details});}
-  function startCase(index) {
-    if(session && !session.finished && session.events.length>1)history.push(snapshot(false));
-    const c=cases[index];
-    session={index,caseId:c.id,startedAt:new Date().toISOString(),startedPerf:performance.now(),queried:new Set(),retained:new Set([cheapWinner(c)]),nominee:cheapWinner(c),finished:false,events:[],result:null};
-    event('case_started',{initialNominee:session.nominee,initialRetained:[...session.retained]});
-    $('case-select').value=String(index);
-    $('challenge-message').textContent='Choose a nominee and a retained set. The reference answers stay hidden until queried or evaluated.';
-    $('challenge-message').setAttribute('role','status');
-    $('challenge-message').classList.remove('caution');
-    $('challenge-result').hidden=true;
-    renderChallenge();
-  }
-  function computeScore(c,s) {
-    const min=Math.min(...c.candidates.map(d=>Number(d.reference)));
-    const tolerance=Number(c.decisionTolerance??c.tolerance??20);
-    const competitive=c.candidates.filter(d=>(Number(d.reference)-min)*1000<=tolerance+1e-8).map(d=>d.id);
-    const missed=competitive.filter(id=>!s.retained.has(id));
-    return {toleranceMeVAtom:tolerance,competitiveIds:competitive,retainedCompetitive:competitive.length-missed.length,competitiveCount:competitive.length,missedCompetitiveIds:missed,completeRetention:missed.length===0,winnerSuccess:competitive.includes(s.nominee),nominee:s.nominee,referenceMinimum:min,referenceQueries:s.queried.size,retainedInputs:s.retained.size,totalInputs:c.candidates.length};
-  }
-  function snapshot(includeEvaluation=true) {
-    const c=cases[session.index];
-    return {schema:'erkidu.blindspot.session.v1',caseId:c.id,evidenceKind:c.kind,sourceCommit:lab.sourceCommit||null,source:c.source||null,startedAt:session.startedAt,finished:session.finished,queryBudget:budget,queriedIds:[...session.queried],retainedIds:[...session.retained],nominee:session.nominee,events:session.events.map(e=>({...e})),candidateEvidence:c.candidates.map(d=>({id:d.id,modelGapsMeVAtom:{...d.models},referenceEnergyEVAtom:session.queried.has(d.id)||(session.finished&&includeEvaluation)?d.reference:null,referenceVisibility:session.queried.has(d.id)?'queried':session.finished&&includeEvaluation?'evaluation_reveal':'hidden'})),evaluation:session.finished&&includeEvaluation?session.result:null,notice:'Reference reveals are replay observations, not fresh computations. Labels are embedded client-side. Retained count is separate from query count.'};
-  }
-  function renderChallenge() {
-    const c=cases[session.index], observed=isObserved(c);
-    $('case-title').textContent=caseTitle(c);
-    $('case-description').textContent=c.description||'';
-    $('case-kind').textContent=observed?'Observed development':'Constructed example';
-    $('case-kind').className=`scope-label ${observed?'observed':'constructed'}`;
-    $('case-source').hidden=!c.source?.url;
-    if(c.source?.url){$('case-source').href=safeURL(c.source.url);$('case-source').textContent=c.source.label||'Inspect source';}
-    $('queries-used').textContent=session.queried.size;
-    $('retained-count').textContent=session.retained.size;
-    $('candidate-total').textContent=` / ${c.candidates.length}`;
-    $('tolerance-value').textContent=c.decisionTolerance??c.tolerance??20;
-    $('candidate-rows').innerHTML=c.candidates.map((d,index)=>{
-      const queried=session.queried.has(d.id), revealed=queried||session.finished;
-      const competitive=session.finished&&session.result.competitiveIds.includes(d.id);
-      const missed=competitive&&!session.retained.has(d.id);
-      const reference=revealed?`<span class="reference-value ${queried?'':'evaluated'}">${numeric(d.reference,6)}</span><span class="reference-subtitle">${queried?(observed?'Recorded query':'Constructed query'):'Evaluation reveal'}${session.finished?` · gap ${numeric((d.reference-session.result.referenceMinimum)*1000,3)} meV/atom`:''}</span>`:'<span class="masked">Not queried</span>';
-      return `<tr class="${competitive?'competitive':''} ${missed?'missed':''}"><td data-label="Candidate"><span class="candidate-id">${escapeHTML(d.label||d.id)}</span>${d.initialPrototype?`<span class="candidate-meta">${escapeHTML(d.initialPrototype)}</span>`:''}${session.finished?`<span class="candidate-meta ${competitive?'positive':''}">${competitive?(missed?'Competitive · omitted':'Competitive'):'Outside target window'}</span>`:''}</td><td class="number" data-label="MACE · meV/atom">${numeric(d.models.MACE)}</td><td class="number" data-label="CHGNet · meV/atom">${numeric(d.models.CHGNet)}</td><td class="number" data-label="M3GNet · meV/atom">${numeric(d.models.M3GNet)}</td><td class="reference-cell" data-label="Reference · eV/atom">${reference}</td><td data-label="Nominate"><label class="choice-label"><input type="radio" name="nominee" data-nominate="${index}" aria-label="Nominate ${escapeHTML(d.id)} as the winner" ${session.nominee===d.id?'checked':''} ${session.finished?'disabled':''}></label></td><td data-label="Retain"><label class="choice-label"><input type="checkbox" data-retain="${index}" aria-label="Retain ${escapeHTML(d.id)}" ${session.retained.has(d.id)?'checked':''} ${session.finished?'disabled':''}></label></td><td data-label="Reference query"><button class="button button-small button-quiet query-button" data-query="${index}" ${queried||session.finished||session.queried.size>=budget?'disabled':''}>${queried?'Queried':session.finished?'Revealed':'Query reference'}</button></td></tr>`;
-    }).join('');
-    $('candidate-rows').querySelectorAll('[data-query]').forEach(button=>button.addEventListener('click',()=>queryCandidate(Number(button.dataset.query))));
-    $('candidate-rows').querySelectorAll('[data-retain]').forEach(input=>input.addEventListener('change',()=>{if(session.finished)return;const id=c.candidates[Number(input.dataset.retain)].id;if(input.checked)session.retained.add(id);else session.retained.delete(id);event('retention_changed',{candidateId:id,retained:input.checked});$('retained-count').textContent=session.retained.size;}));
-    $('candidate-rows').querySelectorAll('[data-nominate]').forEach(input=>input.addEventListener('change',()=>{if(session.finished)return;session.nominee=c.candidates[Number(input.dataset.nominate)].id;event('nominee_changed',{candidateId:session.nominee});}));
-    $('retain-all').disabled=session.finished;
-    $('retain-cheapest').disabled=session.finished;
-    $('finish-challenge').disabled=session.finished;
-    $('finish-challenge').textContent=session.finished?'Decision evaluated':'Finish and reveal';
-  }
-  function queryCandidate(index) {
-    if(session.finished||session.queried.size>=budget)return;
-    const c=cases[session.index],d=c.candidates[index];
-    if(!d||session.queried.has(d.id))return;
-    session.queried.add(d.id);
-    event('reference_queried',{candidateId:d.id,referenceEnergyEVAtom:d.reference,referenceQueryNumber:session.queried.size});
-    $('challenge-message').textContent=`${d.id}: ${numeric(d.reference,6)} eV/atom. ${budget-session.queried.size} reference ${budget-session.queried.size===1?'reveal':'reveals'} remaining. This does not reveal the unknown pool minimum.`;
-    renderChallenge();
-  }
-  function finishChallenge() {
-    if(session.finished)return;
-    const c=cases[session.index];
-    if(!session.retained.size||!session.retained.has(session.nominee)){
-      $('challenge-message').setAttribute('role','alert');
-      $('challenge-message').classList.add('caution');
-      $('challenge-message').textContent=!session.retained.size?'Retain at least one input before finishing. Your nominated winner must be inside that shortlist.':'Your nominated winner is outside the shortlist. Retain that input or nominate an input you have retained before finishing.';
-      event('finish_blocked',{reason:!session.retained.size?'empty_shortlist':'nominee_outside_shortlist'});
-      return;
-    }
-    $('challenge-message').setAttribute('role','status');
-    $('challenge-message').classList.remove('caution');
-    event('decision_frozen',{retainedIds:[...session.retained],nominee:session.nominee,queryCount:session.queried.size});
-    session.result=computeScore(c,session);session.finished=true;
-    event('evaluation_revealed',{competitiveIds:session.result.competitiveIds,completeRetention:session.result.completeRetention,winnerSuccess:session.result.winnerSuccess});
-    const r=session.result;
-    const headline=r.winnerSuccess&&!r.completeRetention?'A good winner. An incomplete shortlist.':r.completeRetention?'Every competitive input survived.':'The decision omitted competitive evidence.';
-    const explanation=r.winnerSuccess&&!r.completeRetention?`Your nominated input clears the ${r.toleranceMeVAtom} meV/atom threshold, but ${r.missedCompetitiveIds.length} other competitive ${r.missedCompetitiveIds.length===1?'input was':'inputs were'} omitted. The winner metric and the retention metric disagree.`:r.completeRetention?`The shortlist contains all ${r.competitiveCount} competitive inputs in this pool. It retains ${r.retainedInputs} of ${r.totalInputs} inputs after ${r.referenceQueries} reference reveals. This single replay does not establish general risk control or compute savings.`:`The shortlist retained ${r.retainedCompetitive} of ${r.competitiveCount} competitive inputs. The omitted IDs are listed below; inspect the model gaps that supported the decision.`;
-    $('challenge-result').innerHTML=`<p class="eyebrow">EVALUATION REVEAL · DECISION FROZEN</p><h3>${headline}</h3><dl class="result-grid"><div><dt>Nominee is competitive</dt><dd class="${r.winnerSuccess?'positive':'caution'}">${r.winnerSuccess?'Yes':'No'}</dd></div><div><dt>Complete-set retention</dt><dd class="${r.completeRetention?'positive':'caution'}">${r.completeRetention?'Yes':'No'}</dd></div><div><dt>Competitive inputs kept</dt><dd>${r.retainedCompetitive} / ${r.competitiveCount}</dd></div></dl><p class="result-summary">${explanation}</p>${r.missedCompetitiveIds.length?`<p class="small-note">Omitted competitive inputs: ${r.missedCompetitiveIds.map(escapeHTML).join(', ')}.</p>`:''}<p class="small-note">Reference reveals: ${r.referenceQueries}. Retained inputs: ${r.retainedInputs}. All remaining labels are now visible solely for evaluation.</p>`;
-    $('challenge-result').hidden=false;
-    $('challenge-message').textContent='The nominee and shortlist are frozen. Evaluation-only labels are shown in amber; they did not spend reference-query budget.';
-    renderChallenge();history.push(snapshot());
-    $('challenge-result').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
-  }
-  const observedOptions=[],constructedOptions=[];
-  cases.forEach((c,i)=>(isObserved(c)?observedOptions:constructedOptions).push(`<option value="${i}">${escapeHTML(caseTitle(c).replace(/\s*\|\s*\d+\s*inputs?\s*$/i,''))} · ${c.candidates.length} inputs</option>`));
-  $('case-select').innerHTML=(observedOptions.length?`<optgroup label="Observed development pools">${observedOptions.join('')}</optgroup>`:'')+(constructedOptions.length?`<optgroup label="Constructed mechanisms">${constructedOptions.join('')}</optgroup>`:'');
-  $('case-select').addEventListener('change',()=>startCase(Number($('case-select').value)));
-  $('restart-case').addEventListener('click',()=>startCase(session.index));
-  $('retain-all').addEventListener('click',()=>{if(session.finished)return;session.retained=new Set(cases[session.index].candidates.map(d=>d.id));event('retain_all',{referenceQueriesAdded:0});$('challenge-message').textContent='All inputs retained. No reference reveal was added. Query budget and downstream workload are separate.';renderChallenge();});
-  $('retain-cheapest').addEventListener('click',()=>{if(session.finished)return;const id=cheapWinner(cases[session.index]);session.retained=new Set([id]);session.nominee=id;event('retain_model_top_one',{candidateId:id});$('challenge-message').textContent='M3GNet’s top-ranked input is nominated and retained. No reference label was used for this choice.';renderChallenge();});
-  $('finish-challenge').addEventListener('click',finishChallenge);
-  $('export-json').addEventListener('click',()=>download(`erkidu-session-${session.caseId}.json`,JSON.stringify({exportedAt:new Date().toISOString(),current:snapshot(),completedOrAbandoned:history},null,2),'application/json'));
-  $('export-csv').addEventListener('click',()=>{const s=snapshot();const cell=v=>`"${String(v??'').replace(/"/g,'""')}"`;const rows=[['case','evidence_kind','candidate','MACE_gap_meV_atom','CHGNet_gap_meV_atom','M3GNet_gap_meV_atom','reference_energy_eV_atom','reference_visibility','retained','nominee','evaluation_competitive','queries_used']];for(const d of s.candidateEvidence)rows.push([s.caseId,s.evidenceKind,d.id,d.modelGapsMeVAtom.MACE,d.modelGapsMeVAtom.CHGNet,d.modelGapsMeVAtom.M3GNet,d.referenceEnergyEVAtom,d.referenceVisibility,s.retainedIds.includes(d.id),s.nominee===d.id,s.finished?s.evaluation.competitiveIds.includes(d.id):'',s.queriedIds.length]);download(`erkidu-session-${session.caseId}.csv`,rows.map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8');});
-  startCase(0);
-
-  // Analytic double-well mechanism. The exact equations are visible in the page.
-  const view={yaw:320*Math.PI/180,pitch:52*Math.PI/180,zoom:1,panX:0,panY:0};
-  const canvas=$('landscape-canvas');
-  const ctx=canvas.getContext('2d');
-  const probes={left:{x:-1,y:0},right:{x:1,y:0},barrier:{x:0,y:0},shoulder:{x:.5,y:.3}};
-  let drawPending=false;
-  const potential=(x,y)=>(x*x-1)**2+.45*y*y;
-  const offset=x=>15*x/8-5*x**3/4+3*x**5/8;
-  const offsetFirst=x=>15/8-15*x*x/4+15*x**4/8;
-  const offsetSecond=x=>-15*x/2+15*x**3/2;
-  function mechanism(x,y,b,c){const v=potential(x,y);const fx=-4*x*(x*x-1),fy=-.9*y;const modelFx=(1+c)*fx-b*offsetFirst(x),modelFy=(1+c)*fy;return {referenceV:v,modelV:(1+c)*v+b*offset(x),referenceForce:[fx,fy],modelForce:[modelFx,modelFy],forceError:Math.hypot(modelFx-fx,modelFy-fy),referenceHxx:12*x*x-4,modelHxx:(1+c)*(12*x*x-4)+b*offsetSecond(x),referenceHyy:.9,modelHyy:(1+c)*.9};}
-  function updateMechanism(){const b=Number($('energy-bias').value),c=Number($('curvature-bias').value),probe=probes[$('probe-location').value],m=mechanism(probe.x,probe.y,b,c);$('energy-bias-value').textContent=numeric(b,2);$('curvature-bias-value').textContent=`${c>=0?'+':''}${numeric(c*100,0)}%`;
-    const items=[['Model disagreement','0.000'],['Reference force',`(${numeric(m.referenceForce[0],3)}, ${numeric(m.referenceForce[1],3)})`],['Model force',`(${numeric(m.modelForce[0],3)}, ${numeric(m.modelForce[1],3)})`],['Force error magnitude',numeric(m.forceError,3)],['Reference / model Hxx',`${numeric(m.referenceHxx,2)} / ${numeric(m.modelHxx,2)}`],['Model right−left basin gap',numeric(2*b,3)]];
-    $('probe-metrics').innerHTML=items.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('');
-    const center=$('probe-location').value==='left'||$('probe-location').value==='right';
-    $('landscape-finding').textContent=center&&c===0&&b!==0?'Same local forces and curvature. Different basin energies.':m.forceError>1e-8?'The models agree exactly. Their forces can still be wrong.':b===0&&c===0?'All surfaces match in this constructed setting.':'Force agreement at a point does not certify the landscape.';
-    $('landscape-detail').textContent=`Probe (${probe.x}, ${probe.y}) · shared bias ${numeric(b,2)} · curvature change ${numeric(c*100,0)}%. All energy and coordinate units are normalized.`;
-    requestDraw();
-  }
-  function requestDraw(){if(drawPending)return;drawPending=true;requestAnimationFrame(()=>{drawPending=false;drawLandscape();});}
-  function drawLandscape(){if(!ctx)return;const rect=canvas.parentElement.getBoundingClientRect();const width=rect.width,height=rect.height;const ratio=Math.min(window.devicePixelRatio||1,2);if(canvas.width!==Math.round(width*ratio)||canvas.height!==Math.round(height*ratio)){canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);}ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,width,height);
-    const b=Number($('energy-bias').value),c=Number($('curvature-bias').value),scale=Math.min(width/4.4,height/3.5)*view.zoom;
-    const project=(x,y,z)=>{const rx=x*Math.cos(view.yaw)-y*Math.sin(view.yaw),ry=x*Math.sin(view.yaw)+y*Math.cos(view.yaw);return {x:width*.5+rx*scale+view.panX,y:height*.58+(ry*Math.sin(view.pitch)-z*.72*Math.cos(view.pitch))*scale+view.panY,depth:ry*Math.cos(view.pitch)+z*.72*Math.sin(view.pitch)};};
-    const line=(a,d,color,widthLine=1,dash=[])=>{ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=widthLine;ctx.setLineDash(dash);ctx.moveTo(a.x,a.y);ctx.lineTo(d.x,d.y);ctx.stroke();ctx.setLineDash([]);};
-    const base=-1.2;
-    for(let i=-3;i<=3;i++){const v=i*.5;line(project(-1.5,v,base),project(1.5,v,base),'rgba(115,151,178,.13)');line(project(v,-1.5,base),project(v,1.5,base),'rgba(115,151,178,.13)');}
-    const surfaces=[];if($('show-reference').checked)surfaces.push({name:'reference',color:[118,231,228],v:potential});if($('show-model').checked)surfaces.push({name:'model',color:[255,203,120],v:(x,y)=>(1+c)*potential(x,y)+b*offset(x)});
-    const polygons=[];const nx=34,ny=26;
-    for(const surface of surfaces){for(let i=0;i<nx;i++){for(let j=0;j<ny;j++){const x1=-1.45+i*2.9/nx,x2=-1.45+(i+1)*2.9/nx,y1=-1.1+j*2.2/ny,y2=-1.1+(j+1)*2.2/ny;const points=[[x1,y1],[x2,y1],[x2,y2],[x1,y2]].map(([x,y])=>project(x,y,surface.v(x,y)));polygons.push({points,color:surface.color,depth:points.reduce((s,p)=>s+p.depth,0)/4,name:surface.name});}}}
-    polygons.sort((a,d)=>a.depth-d.depth);
-    for(const poly of polygons){ctx.beginPath();poly.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=`rgba(${poly.color.join(',')},${poly.name==='reference'?.035:.055})`;ctx.strokeStyle=`rgba(${poly.color.join(',')},${poly.name==='reference'?.4:.48})`;ctx.lineWidth=.65;ctx.fill();ctx.stroke();}
-    const axisOrigin=project(-1.55,-1.2,base);const axes=[{p:project(1.65,-1.2,base),label:'x'},{p:project(-1.55,1.3,base),label:'y'},{p:project(-1.55,-1.2,2.3),label:'V'}];ctx.font='13px ui-monospace, monospace';ctx.fillStyle='#a8b8ca';for(const a of axes){line(axisOrigin,a.p,'rgba(168,184,202,.5)');ctx.fillText(a.label,a.p.x+6,a.p.y+5);}
-    const probe=probes[$('probe-location').value];const m=mechanism(probe.x,probe.y,b,c);const pv=project(probe.x,probe.y,m.referenceV),pm=project(probe.x,probe.y,m.modelV);if($('show-reference').checked&&$('show-model').checked)line(pv,pm,'rgba(242,246,252,.65)',1,[3,4]);const dot=(p,color)=>{ctx.beginPath();ctx.arc(p.x,p.y,5,0,2*Math.PI);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#081320';ctx.lineWidth=1.5;ctx.stroke();};if($('show-reference').checked)dot(pv,'#76e7e4');if($('show-model').checked)dot(pm,'#ffcb78');
-    ctx.font='12px ui-monospace, monospace';for(const x of [-1,1]){const p=project(x,0,potential(x,0));ctx.fillStyle='#c9d5e2';ctx.fillText(x<0?'left well':'right well',p.x-25,p.y+24);}
-  }
-  ['energy-bias','curvature-bias','probe-location','show-reference','show-model'].forEach(id=>$(id).addEventListener('input',updateMechanism));
-  const controls=[['view-yaw','yaw',v=>v*Math.PI/180],['view-pitch','pitch',v=>v*Math.PI/180],['view-zoom','zoom',v=>v],['view-pan-x','panX',v=>v],['view-pan-y','panY',v=>v]];
-  controls.forEach(([id,key,map])=>$(id).addEventListener('input',()=>{view[key]=map(Number($(id).value));requestDraw();}));
-  function syncView(){ $('view-yaw').value=((view.yaw*180/Math.PI)%360+360)%360;$('view-pitch').value=view.pitch*180/Math.PI;$('view-zoom').value=view.zoom;$('view-pan-x').value=view.panX;$('view-pan-y').value=view.panY;}
-  let drag=null;
-  canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button===2};canvas.setPointerCapture(e.pointerId);});
-  canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(drag.pan){view.panX=Math.max(-150,Math.min(150,view.panX+dx));view.panY=Math.max(-100,Math.min(100,view.panY+dy));}else{view.yaw+=dx*.008;view.pitch=Math.max(15*Math.PI/180,Math.min(75*Math.PI/180,view.pitch+dy*.006));}drag.x=e.clientX;drag.y=e.clientY;syncView();requestDraw();});
-  ['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,()=>{drag=null;}));canvas.addEventListener('contextmenu',e=>e.preventDefault());
-  canvas.addEventListener('wheel',e=>{if(document.activeElement===canvas||e.ctrlKey||e.metaKey)return;e.preventDefault();view.zoom=Math.max(.6,Math.min(1.8,view.zoom*(e.deltaY>0?.95:1.05)));syncView();requestDraw();},{passive:false});
-  $('reset-view').addEventListener('click',()=>{Object.assign(view,{yaw:320*Math.PI/180,pitch:52*Math.PI/180,zoom:1,panX:0,panY:0});syncView();requestDraw();});
-  $('landscape-fullscreen').addEventListener('click',async()=>{const stage=canvas.closest('.landscape-stage');try{if(document.fullscreenElement)await document.exitFullscreen();else await stage.requestFullscreen();}catch{$('landscape-fullscreen').textContent='Use browser zoom';}});
-  document.addEventListener('fullscreenchange',()=>{$('landscape-fullscreen').textContent=document.fullscreenElement?'Collapse':'Expand';requestDraw();});
-  new ResizeObserver(requestDraw).observe(canvas.parentElement);updateMechanism();
-
-  // Observed frontier: labels and workload counts remain distinct from runtime cost.
-  const research=window.ERKIDU_RESEARCH||null;
-  let observedRows=research?.observed?.frontiers||[];
-  const svgNS='http://www.w3.org/2000/svg';
-  function sEl(type,attrs={},text=''){const node=document.createElementNS(svgNS,type);for(const [key,val] of Object.entries(attrs))node.setAttribute(key,String(val));if(text!=='')node.textContent=text;return node;}
-  function policyName(row){if(row.label)return row.label;if(row.name)return row.name;const models={mace:'MACE',chgnet:'CHGNet',m3gnet:'M3GNet'};const model=models[row.model]||row.model;if(row.family==='retain_all')return 'Retain all inputs';if(row.family==='top_k')return `${model} top ${row.k===1?'one':row.k}`;if(row.window_eV_atom!==null&&row.window_eV_atom!==undefined)return `${model||'Three-model union'} window · ${numeric(row.window_eV_atom*1000,1)} meV/atom`;const p=row.policy||row.id||'';return String(p).replace(/_/g,' ');}
-  function splitStats(row){const split=$('evidence-split').value;return row.by_split?.[split]||row.by_split?.[split==='calibration'?'cal':split==='shift_li'?'shift':'missing']||null;}
-  function drawFrontier(){const chart=$('frontier-chart');if(!observedRows.length){chart.hidden=true;$('frontier-detail').innerHTML='<h3>Detailed replay evidence pending</h3><p>The interactive challenge remains available. This panel will display executed results only when the verified research bundle is attached.</p>';$('research-availability').innerHTML='<p>No frontier results have been invented or substituted.</p>';return;}chart.hidden=false;
-    let selected=Number($('evidence-policy').value)||0;if(selected>=observedRows.length)selected=0;const row=observedRows[selected],stats=splitStats(row);const width=Math.max(220,Math.round(chart.parentElement.getBoundingClientRect().width)),height=350,left=62,right=width-18,top=24,bottom=height-60;chart.setAttribute('viewBox',`0 0 ${width} ${height}`);chart.replaceChildren();const x=v=>left+v*(right-left),y=v=>bottom-v*(bottom-top);
-    chart.append(sEl('title',{},'Candidate retention workload versus complete competitive-set retention'));chart.append(sEl('desc',{},'Each point is one deterministic screen. The horizontal axis is retained input fraction. The vertical axis is the proportion of pools preserving all competitive inputs.'));
-    for(const tick of [0,.25,.5,.75,1]){chart.append(sEl('line',{x1:left,x2:right,y1:y(tick),y2:y(tick),class:'chart-grid'}));chart.append(sEl('text',{x:left-10,y:y(tick)+4,'text-anchor':'end',class:'chart-axis'},`${Math.round(tick*100)}%`));}
-    for(const tick of [0,.5,1])chart.append(sEl('text',{x:x(tick),y:bottom+25,'text-anchor':tick===0?'start':tick===1?'end':'middle',class:'chart-axis'},`${tick*100}%`));
-    chart.append(sEl('text',{x:left,y:13,class:'chart-label'},'Complete-set retention'));chart.append(sEl('text',{x:(left+right)/2,y:height-6,'text-anchor':'middle',class:'chart-label'},'Inputs retained · workload proxy'));
-    observedRows.forEach((r,i)=>{const st=splitStats(r);if(!st)return;const active=i===selected;const point=sEl('circle',{cx:x(st.retained_fraction),cy:y(st.full_retention_rate),r:active?7:4.5,fill:active?'#ffcb78':r.pareto?'#76e7e4':'#708ba4',opacity:active?1:.7,class:'point-button',tabindex:0,role:'button','aria-label':`${policyName(r)}: ${percent(st.full_retention_rate)} complete retention, ${percent(st.retained_fraction)} inputs retained`});point.append(sEl('title',{},`${policyName(r)} · ${percent(st.full_retention_rate)} complete retention · ${percent(st.retained_fraction)} workload`));point.addEventListener('click',()=>{$('evidence-policy').value=i;drawFrontier();});point.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('evidence-policy').value=i;drawFrontier();}});chart.append(point);});
-    if(!stats){$('frontier-detail').innerHTML='<h3>No data for this partition</h3><p>Choose another recorded partition.</p>';return;}
-    $('frontier-detail').innerHTML=`<p class="research-tag">${row.pareto?'ON THE ALL-POOLS FRONTIER':'DETERMINISTIC SCREEN'}</p><h3>${escapeHTML(policyName(row))}</h3><dl><div><dt>Pools with any ≤20 meV/atom input</dt><dd>${stats.acceptable_candidate_presence_pools??'—'} / ${stats.pools}</dd></div><div><dt>Pools retaining an exact reference minimum</dt><dd>${stats.winner_retention_pools} / ${stats.pools}</dd></div><div><dt>Pools with every competitive input</dt><dd>${stats.full_retention_pools} / ${stats.pools}</dd></div><div><dt>Competitive inputs retained</dt><dd>${stats.retained_competitive_candidates} / ${stats.competitive_candidates}</dd></div><div><dt>Total inputs retained</dt><dd>${stats.retained} / ${stats.candidates}</dd></div></dl><p>${stats.excluded_competitive_candidates} competitive inputs omitted. These recorded inputs are not necessarily distinct relaxed phases.</p>`;
-    const cohort=research.observed.cohort||{};const source=research.metadata?.sourceCommit||lab.sourceCommit||'';$('research-availability').innerHTML=`<p>Retrospective deterministic replay · source ${escapeHTML(source.slice(0,12))}${cohort.pools?` · ${cohort.pools} pools`:''}. Historical partitions have been exposed. Model gaps and reference labels come from separate relaxed calculations.</p>`;
-  }
-  if(observedRows.length){$('evidence-policy').innerHTML=observedRows.map((r,i)=>`<option value="${i}">${escapeHTML(policyName(r))}</option>`).join('');const top1=observedRows.findIndex(r=>/m3gnet/i.test(r.model||policyName(r))&&(r.k===1||/top.?1|top one|top_one/i.test(policyName(r))));if(top1>=0)$('evidence-policy').value=top1;const s=observedRows[top1>=0?top1:0]?.by_split?.all;if(s&&s.acceptable_candidate_presence_pools!==undefined){$('evidence-headline').textContent=`${s.acceptable_candidate_presence_pools} / ${s.pools}`;$('evidence-summary').textContent=`${policyName(observedRows[top1>=0?top1:0])} finds a candidate within 20 meV/atom of the reference minimum in ${s.acceptable_candidate_presence_pools} pools. It preserves every competitive input in ${s.full_retention_pools}. The endpoint changes the interpretation.`;}else{$('evidence-headline').textContent='Two objectives';$('evidence-summary').textContent='Threshold success, exact-minimum retention, and complete-set retention answer different scientific questions.';}}else{$('evidence-headline').textContent='Two objectives';$('evidence-summary').textContent='Winner success and complete-set retention evaluate different decisions. Verified frontier results appear here when the research bundle is present.';}
-  $('evidence-policy').addEventListener('change',drawFrontier);$('evidence-split').addEventListener('change',drawFrontier);new ResizeObserver(drawFrontier).observe($('frontier-chart').parentElement);drawFrontier();
+  const $=id=>document.getElementById(id);
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const finite=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v));
+  const num=(v,d=3)=>finite(v)?Number(v).toFixed(d):'—';
+  const pct=(v,d=1)=>finite(v)?`${num(Number(v)*100,d)}%`:'—';
+  const colors=['#245f7d','#25333b','#70828b','#9aa8af'];
+  const dashes=['','7 4','2 4','9 3 2 3'];
+  const names={boundary:'Interval-boundary score',widest:'Widest interval',cheap_top:'Lowest predicted energy',random:'Seeded random'};
+  const data=window.ERKIDU_LAB_DATA;
+  const research=window.ERKIDU_RESEARCH;
+  const observedPools=(data?.cases||[]).filter(p=>p.kind==='observed development');
+  const policies=research?.observed?.frontiers||[];
   const scenarios=research?.synthetic?.scenarios||[];
-  function drawStress(){
-    const chart=$('stress-chart');
-    if(!scenarios.length){chart.hidden=true;$('stress-scenario').disabled=true;$('stress-scenario').innerHTML='<option>Executed bundle not attached</option>';$('stress-detail').innerHTML='<p>Only executed, documented simulation results will be shown here.</p>';return;}
-    const sc=scenarios[Number($('stress-scenario').value)||0];
-    $('stress-assumption').textContent=sc.calibration_assumption||'';
-    const rows=sc.rows||[],policies=['boundary','widest','cheap_top','random'].filter(p=>rows.some(r=>r.policy===p));
-    const budgets=[...new Set(rows.filter(r=>r.policy!=='retain_all').map(r=>r.budget))].sort((a,b)=>a-b);
-    const displayBudget=Number($('stress-budget').value),metric=$('stress-metric').value;
-    const colors=['#76e7e4','#ffcb78','#b6a4ff','#a8b8ca'];
-    const names={boundary:'Interval-boundary score',widest:'Widest interval',cheap_top:'Lowest predicted energy',random:'Seeded random'};
-    const metricLabels={mean_total_queries_if_verify_shortlist:'Total verification queries',mean_retained_candidates:'Mean retained inputs',full_retention_rate:'Complete-set retention',coverage_rate:'Simultaneous bound coverage'};
-    const isRate=metric.endsWith('_rate');
-    const relevant=rows.filter(r=>policies.includes(r.policy)&&Number.isFinite(r[metric]));
-    const maximum=isRate?1:Math.max(1,Math.ceil(Math.max(...relevant.map(r=>r[metric]))*1.08));
-    const width=Math.max(220,Math.round(chart.getBoundingClientRect().width||chart.parentElement.getBoundingClientRect().width)),height=330,left=60,right=width-20,top=32,bottom=height-58;
-    chart.setAttribute('viewBox',`0 0 ${width} ${height}`);chart.replaceChildren();
-    const maxBudget=Math.max(...budgets,1),x=b=>left+b/maxBudget*(right-left),y=v=>bottom-v/maximum*(bottom-top);
-    chart.append(sEl('title',{},`Executed simulation: ${metricLabels[metric]} by reference-query budget`));
-    for(const tick of [0,maximum/2,maximum]){chart.append(sEl('line',{x1:left,x2:right,y1:y(tick),y2:y(tick),class:'chart-grid'}));chart.append(sEl('text',{x:left-8,y:y(tick)+4,'text-anchor':'end',class:'chart-axis'},isRate?`${tick*100}%`:numeric(tick,Number.isInteger(tick)?0:1)));}
-    for(const b of budgets)chart.append(sEl('text',{x:x(b),y:bottom+23,'text-anchor':b===0?'start':b===maxBudget?'end':'middle',class:'chart-axis'},b));
-    const shortMetricLabels={mean_total_queries_if_verify_shortlist:'Verification queries',mean_retained_candidates:'Mean retained inputs',full_retention_rate:'Complete-set retention',coverage_rate:'Bound coverage'};
-    chart.append(sEl('text',{x:left,y:16,class:'chart-label'},width<340?shortMetricLabels[metric]:metricLabels[metric]));
-    chart.append(sEl('text',{x:(left+right)/2,y:height-5,'text-anchor':'middle',class:'chart-label'},'Reference-query budget'));
-    chart.append(sEl('line',{x1:x(displayBudget),x2:x(displayBudget),y1:top,y2:bottom,stroke:'#8099ad','stroke-width':1,'stroke-dasharray':'3 5'}));
-    policies.forEach((policy,i)=>{
-      const rs=rows.filter(r=>r.policy===policy).sort((a,b)=>a.budget-b.budget);
-      const path=rs.map((r,j)=>`${j?'L':'M'}${x(r.budget)},${y(r[metric])}`).join(' ');
-      chart.append(sEl('path',{d:path,fill:'none',stroke:colors[i],'stroke-width':2,'stroke-dasharray':i>1?'5 4':''}));
-      rs.forEach(r=>{const p=sEl('circle',{cx:x(r.budget),cy:y(r[metric]),r:r.budget===displayBudget?5.5:3,fill:colors[i]});p.append(sEl('title',{},`${names[policy]}, budget ${r.budget}: ${isRate?percent(r[metric]):numeric(r[metric],3)} ${metricLabels[metric].toLowerCase()}`));chart.append(p);});
-    });
-    const zero=rows.find(r=>r.policy==='boundary'&&r.budget===0),retainAll=rows.find(r=>r.policy==='retain_all'),boundary=rows.find(r=>r.policy==='boundary'&&r.budget===displayBudget);
-    const tableRow=(r,label,color,baseline=false)=>r?`<tr class="${baseline?'baseline-row':''}"><td data-label="Policy">${color?`<span class="policy-line" style="background:${color}"></span>`:''}${escapeHTML(label)}</td><td data-label="Full-set retention">${percent(r.full_retention_rate)}</td><td data-label="Retained inputs">${numeric(r.mean_retained_candidates,3)}</td><td data-label="Queries purchased">${numeric(r.mean_reference_queries,0)}</td><td data-label="Unqueried retained">${numeric(r.mean_unqueried_retained_candidates,3)}</td><td data-label="Total verification">${numeric(r.mean_total_queries_if_verify_shortlist,3)}</td></tr>`:'';
-    let finding='';
-    if(boundary&&zero){
-      const shrinks=boundary.mean_retained_candidates<zero.mean_retained_candidates-1e-9;
-      const more=boundary.mean_total_queries_if_verify_shortlist>zero.mean_total_queries_if_verify_shortlist+1e-9;
-      finding=displayBudget===0?`The zero-query screen retains ${numeric(zero.mean_retained_candidates,3)} inputs on average. Retaining all keeps every input with no acquisition queries, but leaves all ${numeric(retainAll?.mean_retained_candidates||16,0)} for downstream verification.`:`At budget ${displayBudget}, the boundary score ${shrinks?'shrinks':'returns'} a ${numeric(boundary.mean_retained_candidates,3)}-input mean shortlist versus ${numeric(zero.mean_retained_candidates,3)} at zero queries. Total verification ${more?'rises':'changes'} from ${numeric(zero.mean_total_queries_if_verify_shortlist,3)} to ${numeric(boundary.mean_total_queries_if_verify_shortlist,3)} synthetic queries.`;
-      const choices=rows.filter(r=>r.budget===displayBudget&&policies.includes(r.policy));
-      const best=[...choices].sort((a,b)=>a.mean_total_queries_if_verify_shortlist-b.mean_total_queries_if_verify_shortlist)[0];
-      if(best&&best.policy!=='boundary'&&best.mean_total_queries_if_verify_shortlist<boundary.mean_total_queries_if_verify_shortlist-1e-9)finding+=` ${names[best.policy]} uses ${numeric(best.mean_total_queries_if_verify_shortlist,3)} at this budget; its complete-retention rate is ${percent(best.full_retention_rate)}.`;
-      if(sc.name==='misspecified_offset')finding+=` The boundary policy’s complete-retention rate is ${percent(boundary.full_retention_rate)}; invalid bounds can leave undetected omissions.`;
-    }
-    $('stress-detail').innerHTML=`<div class="stress-finding"><strong>${boundary&&zero&&boundary.mean_total_queries_if_verify_shortlist>zero.mean_total_queries_if_verify_shortlist+1e-9?'A smaller shortlist can cost more.':'Count both acquisition and remaining work.'}</strong><p>${finding}</p></div><h4>Budget ${displayBudget} · executed averages across ${boundary?.pools||256} constructed pools</h4><table class="stress-table"><thead><tr><th>Policy</th><th>Full-set retention</th><th>Retained inputs</th><th>Queries purchased</th><th>Unqueried retained</th><th>Total verification</th></tr></thead><tbody>${policies.map((p,i)=>tableRow(rows.find(r=>r.policy===p&&r.budget===displayBudget),names[p],colors[i])).join('')}${tableRow(zero,'Zero-query interval screen',null,true)}${tableRow(retainAll,'Retain all · zero queries',null,true)}</tbody></table><p class="small-note" style="margin-top:18px">The graph compares the four acquisition policies. The table also includes both zero-query baselines. Shortlists are workload counts; total verification is exact synthetic query accounting, not measured chemical compute expense.</p>`;
+  const cohort=research?.observed?.cohort||{};
+  const svgNS='http://www.w3.org/2000/svg';
+  const node=(type,attrs={},text)=>{const n=document.createElementNS(svgNS,type);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!==undefined)n.textContent=text;return n;};
+  const download=(filename,text,type)=>{const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+  function measure(svg,height=320){const width=Math.max(210,Math.round(svg.parentElement.getBoundingClientRect().width||600));svg.setAttribute('viewBox',`0 0 ${width} ${height}`);svg.setAttribute('height',height);svg.replaceChildren();return{width,height,left:width<320?48:62,right:width-15,top:28,bottom:height-55};}
+  function formatTick(v){const a=Math.abs(v);return a>=1000?num(v,0):a>=10?num(v,1):a>=1?num(v,2):a===0?'0':num(v,3);}
+  function lineChart(id,series,{xTitle,yTitle,zero=false,band=null,selectedX=null,height=315}={}){
+    const svg=$(id),b=measure(svg,height);const all=series.flatMap(s=>s.points).filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y));
+    if(!all.length){svg.append(node('text',{x:b.left,y:50,class:'chart-label'},'No executed values available'));return;}
+    const xs=all.map(p=>p.x),ys=all.map(p=>p.y);if(band)for(const p of band){if(Number.isFinite(p.low))ys.push(p.low);if(Number.isFinite(p.high))ys.push(p.high);}if(zero)ys.push(0);
+    const xmin=Math.min(...xs),xmax=Math.max(...xs),dx=xmax-xmin||1;let ymin=Math.min(...ys),ymax=Math.max(...ys),dy=ymax-ymin||Math.max(Math.abs(ymax)*.1,1);ymin-=dy*.07;ymax+=dy*.10;
+    const x=v=>b.left+(v-(xmin-dx*.03))/(dx*1.06)*(b.right-b.left),y=v=>b.bottom-(v-ymin)/(ymax-ymin)*(b.bottom-b.top);
+    svg.append(node('title',{},`${yTitle} against ${xTitle}`));
+    for(let i=0;i<4;i++){const v=ymin+(ymax-ymin)*i/3;svg.append(node('line',{x1:b.left,x2:b.right,y1:y(v),y2:y(v),class:'chart-grid'}));svg.append(node('text',{x:b.left-8,y:y(v)+4,'text-anchor':'end',class:'chart-axis'},formatTick(v)));}
+    const ticks=b.width<400?3:5;for(let i=0;i<ticks;i++){const v=xmin+(xmax-xmin)*i/(ticks-1);svg.append(node('text',{x:x(v),y:b.bottom+24,'text-anchor':i===0?'start':i===ticks-1?'end':'middle',class:'chart-axis'},formatTick(v)));}
+    if(zero&&ymin<=0&&ymax>=0)svg.append(node('line',{x1:b.left,x2:b.right,y1:y(0),y2:y(0),stroke:'#83939c','stroke-width':1}));
+    if(selectedX!==null)svg.append(node('line',{x1:x(selectedX),x2:x(selectedX),y1:b.top,y2:b.bottom,stroke:'#8f9fa7','stroke-width':1,'stroke-dasharray':'3 4'}));
+    if(band?.length){const valid=band.filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.low)&&Number.isFinite(p.high));const path=valid.map((p,i)=>`${i?'L':'M'}${x(p.x)},${y(p.low)}`).join(' ')+valid.slice().reverse().map(p=>`L${x(p.x)},${y(p.high)}`).join(' ')+' Z';svg.append(node('path',{d:path,fill:'#d8e3e9',opacity:.7,stroke:'none'}));}
+    for(const [i,s] of series.entries()){const pts=s.points.filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)).sort((a,c)=>a.x-c.x);if(!pts.length)continue;svg.append(node('path',{d:pts.map((p,j)=>`${j?'L':'M'}${x(p.x)},${y(p.y)}`).join(' '),fill:'none',stroke:s.color||colors[i%4],'stroke-width':s.width||1.7,'stroke-dasharray':s.dash??dashes[i%4]}));for(const p of pts){const dot=node('circle',{cx:x(p.x),cy:y(p.y),r:selectedX===p.x?4:2.5,fill:s.color||colors[i%4]});dot.append(node('title',{},`${s.name}: ${num(p.y,5)} at ${num(p.x,4)}`));svg.append(dot);}}
+    svg.append(node('text',{x:b.left,y:15,class:'chart-label'},yTitle));svg.append(node('text',{x:(b.left+b.right)/2,y:b.height-8,'text-anchor':'middle',class:'chart-label'},xTitle));
   }
-  if(scenarios.length)$('stress-scenario').innerHTML=scenarios.map((s,i)=>`<option value="${i}">${escapeHTML(s.title||s.name)}</option>`).join('');
-  ['stress-scenario','stress-budget','stress-metric'].forEach(id=>$(id).addEventListener('change',drawStress));new ResizeObserver(drawStress).observe($('stress-chart').parentElement);drawStress();
-  const sources=[{label:'Pinned Erkidu source and recorded evidence',url:`https://github.com/hasan1s7/adaptive-quantum-chemistry/tree/${lab.sourceCommit||'main'}`},{label:'Matbench Discovery: decision-level crystal stability evaluation',url:'https://doi.org/10.1038/s42256-025-01055-1'},{label:'Systematic softening in universal machine learning interatomic potentials',url:'https://doi.org/10.1038/s41524-024-01500-6'},{label:'On-the-fly active learning of Bayesian force fields',url:'https://doi.org/10.1038/s41524-020-0283-z'}];$('source-links').innerHTML=sources.map(s=>`<a href="${safeURL(s.url)}" target="_blank" rel="noopener">${escapeHTML(s.label)}</a>`).join('');
+  function legend(series){return series.map((s,i)=>`<span><i class="line-swatch" style="border-color:${s.color||colors[i%4]};border-top-style:${(s.dash??dashes[i%4])?'dashed':'solid'}"></i>${esc(s.name)}</span>`).join('');}
 
-  const route=[{id:'evidence',title:'Let the simple baseline challenge the thesis.',description:'Inspect M3GNet top one. Separate “find any competitive input” from “preserve every competitive input.”',time:'0–2 MIN'},{id:'challenge',title:'Commit to a decision before the reveal.',description:'Start the tin-oxide pool. Nominate an input, retain a shortlist, and choose at most two reference reveals.',time:'2–4 MIN'},{id:'challenge',title:'Reveal what the winner metric missed.',description:'Finish and reveal. Inspect omitted competitive inputs. Ask whether the downstream decision values those inputs as distinct outcomes.',time:'4–5 MIN'},{id:'landscape',title:'Expose a common model blind spot.',description:'At a well center, move shared basin bias with curvature bias at zero. Then inspect the shoulder.',time:'5–7 MIN'},{id:'evidence',title:'Test the assumptions, not just the score.',description:'Compare the observed workload frontier and synthetic uncertainty scenarios. An omitted assumption can invalidate a risk claim.',time:'7–8 MIN'},{id:'briefing',title:'Choose the experiment that could prove us wrong.',description:'Record one buyer, one chemical decision, one failure tolerance, one compatible reference protocol, and one owned deliverable.',time:'8–10 MIN'}];let routeIndex=-1;
-  function showRoute(i){routeIndex=Math.max(0,Math.min(route.length-1,i));const r=route[routeIndex];$('route-panel').hidden=false;$('route-count').textContent=`${r.time} · STOP ${routeIndex+1} OF ${route.length}`;$('route-title').textContent=r.title;$('route-description').textContent=r.description;$('route-back').disabled=routeIndex===0;$('route-next').textContent=routeIndex===route.length-1?'Finish route':'Next stop';$(r.id).scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
-  ['start-route','start-route-bottom'].forEach(id=>$(id).addEventListener('click',()=>showRoute(0)));$('route-back').addEventListener('click',()=>showRoute(routeIndex-1));$('route-next').addEventListener('click',()=>{if(routeIndex===route.length-1){$('route-panel').hidden=true;routeIndex=-1;}else showRoute(routeIndex+1);});$('route-close').addEventListener('click',()=>{$('route-panel').hidden=true;routeIndex=-1;});
-  $('decision-form').addEventListener('submit',e=>{e.preventDefault();const form=new FormData(e.currentTarget);const notes=Object.fromEntries(form.entries());download('erkidu-research-decisions.json',JSON.stringify({schema:'erkidu.call.decisions.v1',exportedAt:new Date().toISOString(),decisions:notes,status:'Discussion notes; not commitments confirmed by another person'},null,2),'application/json');});
-  window.ErkiduLab={getSessionSnapshot:()=>snapshot(),analyticMechanism:mechanism,scoreCase:(index,retainedIds,nominee)=>computeScore(cases[index],{retained:new Set(retainedIds),queried:new Set(),nominee}),caseCount:cases.length};
+  // Archived policy endpoints. The displayed frontier is recomputed for each
+  // selected partition and policy-family subset, with no inference or fitting.
+  const modelNames={mace:'MACE',chgnet:'CHGNet',m3gnet:'M3GNet'};
+  function policyName(p){if(p.label)return p.label;const m=modelNames[p.model]||p.model;if(p.family==='retain_all')return 'Retain all inputs';if(p.family==='top_k')return `${m} top ${p.k}`;if(p.window_eV_atom!==null&&p.window_eV_atom!==undefined)return `${m||'Three-model union'} window (${num(p.window_eV_atom*1000,2)} meV/atom)`;return String(p.policy||p.family).replace(/_/g,' ');}
+  function familyMatches(p,f){if(f==='all')return true;if(f==='window')return p.window_eV_atom!==null&&p.window_eV_atom!==undefined&&!!p.model;if(f==='union')return !p.model&&p.family!=='retain_all';return p.family===f;}
+  let displayedPolicies=[];
+  function updatePolicyOptions(){const previous=Number($('observed-policy').value),family=$('observed-family').value;displayedPolicies=policies.map((p,i)=>({p,i})).filter(o=>familyMatches(o.p,family));$('observed-policy').innerHTML=displayedPolicies.map(o=>`<option value="${o.i}">${esc(policyName(o.p))}</option>`).join('');const preferred=policies.findIndex(p=>p.family==='top_k'&&p.model==='m3gnet'&&p.k===1);$('observed-policy').value=String(displayedPolicies.some(o=>o.i===previous)?previous:displayedPolicies.some(o=>o.i===preferred)?preferred:displayedPolicies[0]?.i??'');drawObserved();}
+  function drawObserved(){const svg=$('observed-figure');if(!policies.length){svg.hidden=true;$('observed-detail').innerHTML='<p class="empty-message">The archived research bundle is unavailable. Candidate data remain available below.</p>';return;}svg.hidden=false;const split=$('observed-split').value,selected=Number($('observed-policy').value),p=policies[selected],s=p?.by_split?.[split];const rows=displayedPolicies.map(o=>({...o,s:o.p.by_split?.[split]})).filter(o=>o.s);const b=measure(svg,360),x=v=>b.left+v*(b.right-b.left),y=v=>b.bottom-v*(b.bottom-b.top);
+    svg.append(node('title',{},'Retained fraction versus complete-set retention'));for(const t of [0,.25,.5,.75,1]){svg.append(node('line',{x1:b.left,x2:b.right,y1:y(t),y2:y(t),class:'chart-grid'}));svg.append(node('text',{x:b.left-8,y:y(t)+4,'text-anchor':'end',class:'chart-axis'},`${t*100}%`));}for(const t of [0,.5,1])svg.append(node('text',{x:x(t),y:b.bottom+23,'text-anchor':t===0?'start':t===1?'end':'middle',class:'chart-axis'},`${t*100}%`));
+    const sorted=[...rows].sort((a,c)=>a.s.retained_fraction-c.s.retained_fraction||c.s.full_retention_rate-a.s.full_retention_rate);const frontier=[];let highest=-1;for(const r of sorted){if(r.s.full_retention_rate>highest+1e-12){frontier.push(r);highest=r.s.full_retention_rate;}}
+    const unique=new Map();for(const r of rows){const key=`${r.s.retained}:${r.s.full_retention_pools}`;if(!unique.has(key))unique.set(key,r);}for(const r of unique.values()){const dot=node('circle',{cx:x(r.s.retained_fraction),cy:y(r.s.full_retention_rate),r:2.7,fill:'#99a9b1',opacity:.55});dot.append(node('title',{},`${policyName(r.p)}: ${r.s.retained} inputs; ${r.s.full_retention_pools}/${r.s.pools} complete pools`));dot.addEventListener('click',()=>{$('observed-policy').value=String(r.i);drawObserved();});svg.append(dot);}
+    if(frontier.length)svg.append(node('path',{d:frontier.map((r,i)=>`${i?'L':'M'}${x(r.s.retained_fraction)},${y(r.s.full_retention_rate)}`).join(' '),fill:'none',stroke:'#245f7d','stroke-width':1.5}));
+    svg.append(node('text',{x:b.left,y:15,class:'chart-label'},'Complete-set retention'));svg.append(node('text',{x:(b.left+b.right)/2,y:b.height-8,'text-anchor':'middle',class:'chart-label'},'Retained fraction of inputs'));
+    if(!s){$('observed-detail').innerHTML='<p>No recorded values for this partition.</p>';return;}
+    svg.append(node('circle',{cx:x(s.retained_fraction),cy:y(s.full_retention_rate),r:6,fill:'#245f7d',stroke:'white','stroke-width':1.5}));const dominated=rows.some(r=>r.s.retained_fraction<=s.retained_fraction&&r.s.full_retention_rate>=s.full_retention_rate&&(r.s.retained_fraction<s.retained_fraction||r.s.full_retention_rate>s.full_retention_rate));
+    const entries=[['Any ≤20 meV/atom input',`${s.acceptable_candidate_presence_pools} / ${s.pools}`],['Exact reference minimum',`${s.winner_retention_pools} / ${s.pools}`],['Every competitive input',`${s.full_retention_pools} / ${s.pools}`],['Competitive inputs retained',`${s.retained_competitive_candidates} / ${s.competitive_candidates}`],['Total inputs retained',`${s.retained} / ${s.candidates}`]];
+    $('observed-detail').innerHTML=`<p class="frontier-status">${dominated?'Dominated on the displayed endpoint':'Nondominated among displayed policies'}</p><h3>${esc(policyName(p))}</h3><table><tbody>${entries.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</tbody></table><p class="detail-note">${s.excluded_competitive_candidates} competitive inputs omitted. This is descriptive replay on exposed data, not an independent risk guarantee.</p>`;
+    $('observed-provenance').textContent=`${rows.length} policy settings displayed in the ${split} partition. Decision tolerance: ${num((cohort.delta_eV_atom??.02)*1000,0)} meV/atom. Historical partitions remain exposed development evidence.`;
+  }
+  const topOne=policies.find(p=>p.family==='top_k'&&p.model==='m3gnet'&&p.k===1)?.by_split?.all;
+  if(topOne){$('abstract-results').textContent=`In the archived oxide cohort, M3GNet top-one screening retains an acceptable input in ${topOne.acceptable_candidate_presence_pools}/${topOne.pools} composition pools, an exact reference minimum in ${topOne.winner_retention_pools}/${topOne.pools}, and every competitive input in ${topOne.full_retention_pools}/${topOne.pools}. Constructed acquisition experiments separately test how uncertainty assumptions and query costs change retention decisions.`;$('observed-findings').innerHTML=[['Any acceptable input',`${topOne.acceptable_candidate_presence_pools}/${topOne.pools}`,'M3GNet top one; within 20 meV/atom'],['Exact reference minimum',`${topOne.winner_retention_pools}/${topOne.pools}`,'At least one exact minimum retained'],['Complete competitive set',`${topOne.full_retention_pools}/${topOne.pools}`,'All inputs within the reference window']].map(([k,v,n])=>`<div><div class="finding-label">${k}</div><div class="finding-value">${v}</div><div class="finding-note">${n}</div></div>`).join('');}
+  $('observed-introduction').textContent=policies.length?`${cohort.candidates} recorded inputs in ${cohort.pools} composition pools across ${cohort.chemical_systems} chemical-system groups. ${cohort.configurations} deterministic screens produce ${Number(cohort.pool_policy_evaluations).toLocaleString()} pool-policy evaluations. All labels have been exposed.`:'The archived policy bundle is not currently available. The workbench does not substitute estimated results.';
+  $('observed-family').addEventListener('change',updatePolicyOptions);$('observed-split').addEventListener('change',drawObserved);$('observed-policy').addEventListener('change',drawObserved);updatePolicyOptions();const preferred=policies.findIndex(p=>p.family==='top_k'&&p.model==='m3gnet'&&p.k===1);if(preferred>=0){$('observed-policy').value=String(preferred);drawObserved();}
+
+  // The full cost decomposition is displayed, not inferred from shortlist size.
+  function drawSynthetic(){if(!scenarios.length){$('synthetic-assumption').textContent='Executed simulation records are unavailable.';return;}const sc=scenarios[Number($('synthetic-scenario').value)||0],budget=Number($('synthetic-budget').value),rs=sc.rows||[];const keys=Object.keys(names);$('synthetic-assumption').textContent=sc.calibration_assumption;const makeSeries=metric=>keys.map((key,i)=>({name:names[key],color:colors[i],dash:dashes[i],points:rs.filter(r=>r.policy===key).map(r=>({x:r.budget,y:r[metric]}))}));lineChart('shortlist-figure',makeSeries('mean_retained_candidates'),{xTitle:'Acquisition budget (queries)',yTitle:'Mean retained inputs',zero:true,selectedX:budget});lineChart('verification-figure',makeSeries('mean_total_queries_if_verify_shortlist'),{xTitle:'Acquisition budget (queries)',yTitle:'Mean unique queries',zero:true,selectedX:budget});$('synthetic-legend').innerHTML=legend(makeSeries('mean_retained_candidates'));
+    const selected=keys.map(k=>rs.find(r=>r.policy===k&&r.budget===budget)).filter(Boolean),zero=rs.find(r=>r.policy==='boundary'&&r.budget===0),all=rs.find(r=>r.policy==='retain_all'),boundary=selected.find(r=>r.policy==='boundary');const table=[...selected.map(r=>({r,label:names[r.policy],base:false})),{r:zero,label:'Zero-query interval screen',base:true},{r:all,label:'Retain all inputs',base:true}].filter(o=>o.r);$('synthetic-rows').innerHTML=table.map(({r,label,base})=>`<tr class="${base?'baseline-row':''}"><td>${esc(label)}</td><td>${num(r.mean_reference_queries,0)}</td><td>${pct(r.full_retention_rate)}</td><td>${num(r.mean_retained_candidates)}</td><td>${num(r.mean_unqueried_retained_candidates)}</td><td>${num(r.mean_total_queries_if_verify_shortlist)}</td></tr>`).join('');$('synthetic-table-caption').textContent=`Acquisition budget ${budget}; averages across ${boundary?.pools??'recorded'} constructed pools per policy. Baseline rows use zero acquisition queries.`;
+    if(boundary&&zero){const more=boundary.mean_total_queries_if_verify_shortlist>zero.mean_total_queries_if_verify_shortlist+1e-9;let text=budget===0?`Without acquisition, interval screening retains ${num(zero.mean_retained_candidates)} inputs on average. Retaining all inputs also needs zero acquisition queries but leaves ${num(all?.mean_retained_candidates,0)} inputs for verification.`:`At budget ${budget}, the boundary policy retains ${num(boundary.mean_retained_candidates)} inputs on average, compared with ${num(zero.mean_retained_candidates)} without acquisition. Total unique verification queries change from ${num(zero.mean_total_queries_if_verify_shortlist)} to ${num(boundary.mean_total_queries_if_verify_shortlist)}.`;const best=[...selected].sort((a,b)=>a.mean_total_queries_if_verify_shortlist-b.mean_total_queries_if_verify_shortlist)[0];if(best?.policy!=='boundary'&&best?.mean_total_queries_if_verify_shortlist<boundary.mean_total_queries_if_verify_shortlist-1e-9)text+=` ${names[best.policy]} uses ${num(best.mean_total_queries_if_verify_shortlist)} unique queries at this budget, with ${pct(best.full_retention_rate)} complete retention.`;if(sc.name==='misspecified_offset')text+=` The boundary policy’s complete-retention rate is ${pct(boundary.full_retention_rate)}. Observed interval violations trigger full retention, but unobserved violations can remain.`;$('synthetic-interpretation').innerHTML=`<strong>${more?'Acquisition adds more verification work than it removes.':'Acquisition and downstream verification are distinct costs.'}</strong><p>${esc(text)}</p>`;}
+    const p=research.synthetic.protocol;$('synthetic-protocol').innerHTML=`<div class="definition-grid"><div><h3>Execution</h3><p>${p.policy_paths.toLocaleString()} policy paths and ${p.budget_checkpoints.toLocaleString()} budget checkpoints. ${p.distinct_generated_pools} distinct generated pools; ${p.scenario_pools} scenario-pool instances. Seed ${p.seed}.</p></div><div><h3>Scoring assumption</h3><p>${esc(p.boundary_score_assumption)}</p></div><div><h3>Misspecification handling</h3><p>${esc(p.misspecification_fallback)}</p></div></div>`;
+  }
+  $('synthetic-scenario').innerHTML=scenarios.map((s,i)=>`<option value="${i}">${esc(s.title||s.name)}</option>`).join('');$('synthetic-scenario').addEventListener('change',drawSynthetic);$('synthetic-budget').addEventListener('change',drawSynthetic);drawSynthetic();
+
+  // Open empirical data inspection. Every recorded label is visible; this view
+  // has no acquisition game, nomination, scoring, or hidden-reference state.
+  const flat=observedPools.flatMap(pool=>{const minimum=Math.min(...pool.candidates.map(c=>c.reference));return pool.candidates.map(c=>{const gap=(c.reference-minimum)*1000,competitive=gap<=20+1e-8;return{pool:pool.id,group:pool.group||'',split:pool.historicalSplit||'',id:c.id,prototype:c.initialPrototype||'',reference:c.reference,gap,models:c.models,competitive,minimum:c.reference===minimum,sharedMiss:competitive&&['MACE','CHGNet','M3GNet'].every(m=>c.models[m]>20+1e-8)};});});
+  let page=0,selection=[];const pageSize=25;
+  function selectData(){const query=$('data-search').value.trim().toLowerCase(),pool=$('data-pool').value,split=$('data-split').value,status=$('data-status').value,sort=$('data-sort').value;let rows=flat.filter(r=>(pool==='all'||r.pool===pool)&&(split==='all'||r.split===split)&&(status==='all'||status==='competitive'&&r.competitive||status==='shared_miss'&&r.sharedMiss||status==='minimum'&&r.minimum)&&(!query||`${r.id} ${r.pool} ${r.group} ${r.prototype}`.toLowerCase().includes(query)));rows.sort((a,b)=>sort==='reference_gap'?a.gap-b.gap||a.id.localeCompare(b.id):sort==='model_gap'?a.models.M3GNet-b.models.M3GNet||a.id.localeCompare(b.id):a.pool.localeCompare(b.pool)||a.id.localeCompare(b.id));return rows;}
+  function renderData(reset=false){if(reset)page=0;selection=selectData();page=Math.max(0,Math.min(page,Math.ceil(selection.length/pageSize)-1));const visible=selection.slice(page*pageSize,(page+1)*pageSize),count=selection.filter(r=>r.competitive).length,misses=selection.filter(r=>r.sharedMiss).length;$('data-selection-summary').textContent=`${selection.length} of ${flat.length} recorded inputs selected; ${count} competitive inputs; ${misses} outside all three 20 meV/atom model windows.`;$('data-rows').innerHTML=visible.length?visible.map(r=>`<tr class="${r.sharedMiss?'shared-miss':''}"><td><span class="input-id">${esc(r.id)}</span><span class="input-pool">${esc(r.pool)} · ${esc(r.group)}</span><span class="input-prototype">${esc(r.prototype)}</span></td><td>${esc(r.split)}</td><td class="numeric">${num(r.reference,6)}</td><td class="numeric">${num(r.gap)}</td><td class="numeric">${num(r.models.MACE,1)}</td><td class="numeric">${num(r.models.CHGNet,1)}</td><td class="numeric">${num(r.models.M3GNet,1)}</td><td><span class="status-text ${r.competitive?'competitive':''}">${r.minimum?'Exact minimum':r.competitive?'Competitive':'Outside window'}${r.sharedMiss?'<br>Shared window miss':''}</span></td></tr>`).join(''):'<tr><td colspan="8">No recorded inputs match these filters.</td></tr>';$('data-page-label').textContent=selection.length?`Rows ${page*pageSize+1}–${Math.min((page+1)*pageSize,selection.length)} of ${selection.length}`:'No matching rows';$('data-prev').disabled=page===0;$('data-next').disabled=(page+1)*pageSize>=selection.length;}
+  $('data-pool').innerHTML='<option value="all">All recorded pools</option>'+observedPools.map(p=>`<option value="${esc(p.id)}">${esc(p.id)} (${p.candidates.length} inputs)</option>`).join('');['data-pool','data-split','data-status','data-sort'].forEach(id=>$(id).addEventListener('change',()=>renderData(true)));$('data-search').addEventListener('input',()=>renderData(true));$('data-prev').addEventListener('click',()=>{page--;renderData();});$('data-next').addEventListener('click',()=>{page++;renderData();});$('export-data').addEventListener('click',()=>{const quote=v=>`"${String(v??'').replace(/"/g,'""')}"`;const rows=[['pool','chemical_system','partition','candidate_id','initial_prototype','reference_energy_eV_atom','reference_gap_meV_atom','MACE_gap_meV_atom','CHGNet_gap_meV_atom','M3GNet_gap_meV_atom','competitive_at_20meV_atom','exact_reference_minimum','shared_window_miss'],...selection.map(r=>[r.pool,r.group,r.split,r.id,r.prototype,r.reference,r.gap,r.models.MACE,r.models.CHGNet,r.models.M3GNet,r.competitive,r.minimum,r.sharedMiss])];download('erkidu-filtered-candidate-data.csv',rows.map(r=>r.map(quote).join(',')).join('\r\n'),'text/csv;charset=utf-8');});renderData(true);
+
+  // Bounded smooth plateau: the two well neighborhoods can share all local
+  // derivatives while differing in energy. Positive quartic coefficient is
+  // enforced by the slider range, so the model remains confining.
+  function plateau(x){if(x<=-.5)return{s:-1,first:0,second:0};if(x>=.5)return{s:1,first:0,second:0};const t=x+.5,a=Math.exp(-1/t),b=Math.exp(-1/(1-t)),S=a/(a+b),A=1/(t*t)+1/((1-t)**2);return{s:2*S-1,first:2*S*(1-S)*A,second:2*S*(1-S)*((1-2*S)*A*A-2/(t**3)+2/((1-t)**3))};}
+  const potential=(x,y)=>(x*x-1)**2+.45*y*y;
+  function mechanism(x,y,b,c){const p=plateau(x),v=potential(x,y),fx=-4*x*(x*x-1),fy=-.9*y,mfx=(1+c)*fx-b*p.first,mfy=(1+c)*fy;return{referenceV:v,modelV:(1+c)*v+b*p.s,referenceForce:[fx,fy],modelForce:[mfx,mfy],forceError:Math.hypot(mfx-fx,mfy-fy),referenceHxx:12*x*x-4,modelHxx:(1+c)*(12*x*x-4)+b*p.second,referenceHyy:.9,modelHyy:(1+c)*.9};}
+  const view={yaw:320*Math.PI/180,pitch:52*Math.PI/180,zoom:1};const probes={left:{x:-1,y:0},right:{x:1,y:0},barrier:{x:0,y:0},shoulder:{x:.25,y:.3}};const canvas=$('analytic-canvas'),ctx=canvas.getContext('2d');let pending=false;
+  function requestAnalytic(){if(pending||!$('analytic-details').open)return;pending=true;requestAnimationFrame(()=>{pending=false;drawAnalytic();});}
+  function updateAnalytic(){const b=Number($('analytic-offset').value),c=Number($('analytic-curvature').value),p=probes[$('analytic-probe').value],m=mechanism(p.x,p.y,b,c);$('offset-value').textContent=num(b,2);$('curvature-value').textContent=`${num(c*100,0)}%`;$('analytic-measurements').innerHTML=[['Model disagreement','0.000'],['Reference force',`(${num(m.referenceForce[0])}, ${num(m.referenceForce[1])})`],['Model force',`(${num(m.modelForce[0])}, ${num(m.modelForce[1])})`],['Force error magnitude',num(m.forceError)],['Reference / model Hxx',`${num(m.referenceHxx,2)} / ${num(m.modelHxx,2)}`],['Model basin energy difference',num(2*b)]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');requestAnalytic();}
+  function drawAnalytic(){if(!ctx||!$('analytic-details').open)return;const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;if(!w||!h)return;const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);const b=Number($('analytic-offset').value),c=Number($('analytic-curvature').value),scale=Math.min(w/4.3,h/3.6)*view.zoom;const project=(x,y,z)=>{const rx=x*Math.cos(view.yaw)-y*Math.sin(view.yaw),ry=x*Math.sin(view.yaw)+y*Math.cos(view.yaw);return{x:w*.5+rx*scale,y:h*.58+(ry*Math.sin(view.pitch)-z*.7*Math.cos(view.pitch))*scale,depth:ry*Math.cos(view.pitch)+z*.7*Math.sin(view.pitch)};};const line=(a,z,color,width=1)=>{ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.moveTo(a.x,a.y);ctx.lineTo(z.x,z.y);ctx.stroke();};for(let i=-3;i<=3;i++){const v=i*.5;line(project(-1.5,v,-1.2),project(1.5,v,-1.2),'#dfe5e8');line(project(v,-1.5,-1.2),project(v,1.5,-1.2),'#dfe5e8');}const surfaces=[];if($('analytic-reference').checked)surfaces.push({v:potential,color:'42,57,64'});if($('analytic-model').checked)surfaces.push({v:(x,y)=>(1+c)*potential(x,y)+b*plateau(x).s,color:'36,95,125'});const polys=[];for(const s of surfaces)for(let i=0;i<30;i++)for(let j=0;j<22;j++){const x=-1.45+i*2.9/30,y=-1.1+j*2.2/22;const ps=[[x,y],[x+2.9/30,y],[x+2.9/30,y+2.2/22],[x,y+2.2/22]].map(([xx,yy])=>project(xx,yy,s.v(xx,yy)));polys.push({ps,color:s.color,depth:ps.reduce((sum,p)=>sum+p.depth,0)/4});}polys.sort((a,z)=>a.depth-z.depth);for(const p of polys){ctx.beginPath();p.ps.forEach((v,i)=>i?ctx.lineTo(v.x,v.y):ctx.moveTo(v.x,v.y));ctx.closePath();ctx.fillStyle=`rgba(${p.color},.025)`;ctx.strokeStyle=`rgba(${p.color},.40)`;ctx.lineWidth=.65;ctx.fill();ctx.stroke();}const origin=project(-1.55,-1.2,-1.2);ctx.font='12px system-ui';ctx.fillStyle='#526169';for(const a of [{p:project(1.65,-1.2,-1.2),name:'x'},{p:project(-1.55,1.3,-1.2),name:'y'},{p:project(-1.55,-1.2,2.2),name:'V'}]){line(origin,a.p,'#a7b4bb');ctx.fillText(a.name,a.p.x+6,a.p.y+4);}const probe=probes[$('analytic-probe').value],m=mechanism(probe.x,probe.y,b,c);for(const d of [{show:$('analytic-reference').checked,z:m.referenceV,color:'#25333b'},{show:$('analytic-model').checked,z:m.modelV,color:'#245f7d'}])if(d.show){const p=project(probe.x,probe.y,d.z);ctx.beginPath();ctx.arc(p.x,p.y,4.5,0,2*Math.PI);ctx.fillStyle=d.color;ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=1;ctx.stroke();}}
+  ['analytic-offset','analytic-curvature','analytic-probe','analytic-reference','analytic-model'].forEach(id=>$(id).addEventListener('input',updateAnalytic));for(const [id,key,factor] of [['analytic-yaw','yaw',Math.PI/180],['analytic-pitch','pitch',Math.PI/180],['analytic-zoom','zoom',1]])$(id).addEventListener('input',()=>{view[key]=Number($(id).value)*factor;requestAnalytic();});$('analytic-details').addEventListener('toggle',requestAnalytic);let drag=null;canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});canvas.addEventListener('pointermove',e=>{if(!drag)return;view.yaw+=(e.clientX-drag.x)*.008;view.pitch=Math.max(15*Math.PI/180,Math.min(75*Math.PI/180,view.pitch+(e.clientY-drag.y)*.006));drag={x:e.clientX,y:e.clientY};$('analytic-yaw').value=((view.yaw*180/Math.PI)%360+360)%360;$('analytic-pitch').value=view.pitch*180/Math.PI;requestAnalytic();});['pointerup','pointercancel','lostpointercapture'].forEach(t=>canvas.addEventListener(t,()=>{drag=null;}));$('analytic-reset').addEventListener('click',()=>{Object.assign(view,{yaw:320*Math.PI/180,pitch:52*Math.PI/180,zoom:1});$('analytic-yaw').value=320;$('analytic-pitch').value=52;$('analytic-zoom').value=1;requestAnalytic();});updateAnalytic();
+
+  // Executed electronic-structure records are optional. No substitute values
+  // are shown when a validated study has not been attached.
+  let electronic=null;
+  const chemicalName=s=>({H2:'H₂',H4:'H₄',H2O2:'H₂O₂'})[s]||s;
+  const coordinateUnit=s=>({Angstrom:'Å',degree:'°'})[s]||s||'';
+  function electronicValue(point,method){
+    const entry=point.methods?.[method];
+    const value=entry&&typeof entry==='object'?entry.relative_kcal_mol:entry;
+    return finite(value)?Number(value):NaN;
+  }
+  function setElectronicStudy(bundle){
+    if(!bundle||!Array.isArray(bundle.records)||!bundle.records.length||!Array.isArray(bundle.curves)||!bundle.curves.length||!bundle.curves.every(p=>Array.isArray(p.points)&&p.points.length))return false;
+    if(!bundle.records.some(r=>Number.isFinite(r.energy_hartree)&&Number.isFinite(r.reference_energy_hartree)))return false;
+    electronic=bundle;
+    for(const id of ['electronic-study','electronic-evidence-tag','electronic-nav','electronic-downloads','abstract-electronic'])$(id).hidden=false;
+    $('electronic-title').textContent=bundle.title||'Approximate electronic energies against a within-basis FCI reference';
+    const systems=[...new Set(bundle.records.map(r=>chemicalName(r.system)))];
+    const geometries=bundle.geometries||[];
+    const cases=geometries.length||new Set(bundle.records.map(r=>r.geometry_id)).size;
+    const uniqueGeometries=geometries.length?new Set(geometries.map(g=>JSON.stringify([g.atoms_angstrom,g.charge,g.spin]))).size:null;
+    const evaluated=bundle.curves.flatMap(p=>p.points.filter(q=>!q.is_anchor&&q.geometry_id!==p.anchor_geometry_id&&typeof q.envelope_contains_reference==='boolean'));
+    const excluded=evaluated.filter(p=>!p.envelope_contains_reference).length;
+    $('abstract-electronic').textContent=`Matched-geometry electronic calculations cover ${cases} geometry–basis cases${uniqueGeometries!==null?` (${uniqueGeometries} unique nuclear geometries)`:''} across ${systems.join(', ')}. The min–max envelope of PBE, PBE0, and B3LYP relative energies excludes the within-basis FCI reference at ${excluded} of ${evaluated.length} non-anchor sampled cases. This is a descriptive result for the executed finite-basis scans, not a calibrated error probability.`;
+    $('electronic-summary').textContent=`Executed calculations for ${systems.join(', ')} compare approximate energies with full configuration interaction at the same geometries and basis. The reference is limited to the specified finite basis and numerical convergence; it is not an experimental or complete-basis ground truth.`;
+    const meta=bundle.metadata||{},verification=bundle.verification||{};
+    const retried=bundle.records.filter(r=>r.resolution_source==='fixed_hamiltonian_numerical_retry');
+    const checked=bundle.records.filter(r=>r.method!=='FCI'&&typeof r.stability?.external==='boolean');
+    const unstable=checked.filter(r=>r.stability.external===false).length;
+    $('electronic-resolution').hidden=!retried.length&&verification.all_original_primary_converged!==false;
+    $('electronic-resolution').textContent=retried.length?`${retried.length} recorded calculations required numerical retries with the same Hamiltonian and basis. Original convergence failures and retry settings are preserved in the source records. The values below use the resolved records.`:'The original calculation sequence includes unresolved convergence flags; consult the solver records and numerical-resolution documentation.';
+    $('electronic-methods').innerHTML=`<table class="electronic-method-table"><tbody><tr><th>Implementation</th><td>PySCF ${esc(meta.pyscf_version||'version recorded in source')}</td><th>Primary energy unit</th><td>Hartree</td></tr><tr><th>Executed cases</th><td>${cases} geometry–basis cases</td><th>Nuclear geometries</th><td>${uniqueGeometries??'Recorded in source'}</td></tr><tr><th>External SCF instability</th><td>${checked.length?`${unstable} / ${checked.length} restricted records`:'Not evaluated'}</td><th>Maximum FCI residual</th><td>${finite(verification.max_fci_residual_norm)?Number(verification.max_fci_residual_norm).toExponential(2)+' Hartree':'Recorded in source'}</td></tr><tr><th>Geometry protocol</th><td>Matched coordinates and finite basis</td><th>Relative-energy unit</th><td>kcal/mol per molecule</td></tr></tbody></table>`;
+    $('electronic-panel').innerHTML=bundle.curves.map((p,i)=>`<option value="${i}">${esc(p.title||`${p.system} · ${p.basis} · ${p.coordinate_name}`)}</option>`).join('');
+    const peroxide=bundle.curves.findIndex(p=>p.system==='H2O2');if(peroxide>=0)$('electronic-panel').value=String(peroxide);
+    updateElectronicMethods();
+    const limits=meta.limitations||bundle.limitations||[];
+    $('electronic-limitations').innerHTML=Array.isArray(limits)&&limits.length?`<strong>Scope of this calculation.</strong><ul>${limits.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:'<strong>Scope.</strong> Full configuration interaction is exact only within the stated finite orbital basis, subject to numerical convergence. Relative-energy curves use fixed anchors and do not establish chemical accuracy outside this study.';
+    return true;
+  }
+  function updateElectronicMethods(){
+    if(!electronic)return;
+    const panel=electronic.curves[Number($('electronic-panel').value)||0];
+    const methods=[...new Set(panel.points.flatMap(q=>Object.keys(q.methods||{})))];
+    const previous=$('electronic-method').value;
+    $('electronic-method').innerHTML=methods.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');
+    if(methods.includes(previous))$('electronic-method').value=previous;
+    else if(methods.includes('PBE0'))$('electronic-method').value='PBE0';
+    $('electronic-geometry').innerHTML=panel.points.map((p,i)=>`<option value="${i}">${num(p.x,panel.coordinate_unit==='degree'?0:2)} ${esc(coordinateUnit(panel.coordinate_unit))}${p.geometry_id===panel.anchor_geometry_id?' · anchor':''}</option>`).join('');
+    drawElectronic();
+  }
+  function drawElectronic(){
+    if(!electronic)return;
+    const panel=electronic.curves[Number($('electronic-panel').value)||0],method=$('electronic-method').value;
+    const selected=panel.points[Number($('electronic-geometry').value)||0];
+    const methods=[...new Set(panel.points.flatMap(p=>Object.keys(p.methods||{})))];
+    const unit=coordinateUnit(panel.coordinate_unit),coordinate=panel.coordinate_name?.startsWith('Rectangle width')?'Rectangle width a':panel.coordinate_name||'Coordinate';
+    const xTitle=`${coordinate} (${unit})`;
+    const ref={name:'FCI reference',color:'#1e2b32',dash:'',width:2.1,points:panel.points.map(p=>({x:p.x,y:p.reference_relative_kcal_mol}))};
+    const series=[ref,...methods.map((m,i)=>({name:m,color:m===method?'#245f7d':'#8e9da6',dash:m===method?'':dashes[(i+1)%4],width:m===method?2:1.1,points:panel.points.map(p=>({x:p.x,y:electronicValue(p,m)}))}))];
+    const band=panel.points.map(p=>({x:p.x,low:p.envelope_low_kcal_mol,high:p.envelope_high_kcal_mol}));
+    lineChart('electronic-energy-figure',series,{xTitle,yTitle:'Relative E (kcal/mol)',band,selectedX:selected.x});
+    const errors=[{name:`${method} − FCI`,color:'#245f7d',dash:'',points:panel.points.map(p=>({x:p.x,y:electronicValue(p,method)-p.reference_relative_kcal_mol}))}];
+    lineChart('electronic-error-figure',errors,{xTitle,yTitle:'Relative E error (kcal/mol)',zero:true,selectedX:selected.x,band:panel.points.map(p=>({x:p.x,low:p.envelope_low_kcal_mol-p.reference_relative_kcal_mol,high:p.envelope_high_kcal_mol-p.reference_relative_kcal_mol}))});
+    $('electronic-legend').innerHTML=legend(series)+'<span><i class="line-swatch" style="border-color:#bcced8;border-top-width:8px"></i>DFT method envelope</span>';
+    $('electronic-energy-caption').textContent=`Fixed reference geometry: ${panel.anchor_geometry_id}. Each method is shifted by its own energy at the same preselected anchor. ${panel.coordinate_name}.`;
+    $('electronic-error-caption').textContent=`Selected method: ${method}. Shaded DFT min–max envelope is a spread across methods, not a confidence or credible interval. Lines connect sampled geometries.`;
+    const evaluated=panel.points.filter(p=>!p.is_anchor&&p.geometry_id!==panel.anchor_geometry_id&&typeof p.envelope_contains_reference==='boolean');
+    const misses=evaluated.filter(p=>p.envelope_contains_reference===false);
+    const selectedErrors=errors[0].points.map(p=>Math.abs(p.y)).filter(Number.isFinite);
+    const errorText=selectedErrors.length?`Maximum absolute relative-energy error for ${esc(method)} in this scan: ${num(Math.max(...selectedErrors),3)} kcal/mol.`:'No finite relative-energy errors are available for this method.';
+    const envelopeText=evaluated.length?`The recorded DFT envelope excludes FCI at ${misses.length} of ${evaluated.length} non-anchor sampled geometries.`:'No evaluated non-anchor envelope records are available.';
+    let pointText=`At ${num(selected.x,panel.coordinate_unit==='degree'?0:2)} ${esc(unit)}, the reference relative energy is ${num(selected.reference_relative_kcal_mol,5)} kcal/mol.`;
+    if(finite(selected.envelope_low_kcal_mol)&&finite(selected.envelope_high_kcal_mol))pointText+=` The DFT envelope spans ${num(selected.envelope_low_kcal_mol,5)}–${num(selected.envelope_high_kcal_mol,5)} kcal/mol, a width of ${num(selected.envelope_high_kcal_mol-selected.envelope_low_kcal_mol,5)}.`;
+    if(selected.geometry_id===panel.anchor_geometry_id)pointText+=' This fixed anchor is excluded from inclusion counts.';
+    else if(finite(selected.envelope_miss_kcal_mol)&&selected.envelope_miss_kcal_mol>0)pointText+=` Its nearest edge misses the reference by ${num(selected.envelope_miss_kcal_mol,5)} kcal/mol.`;
+    $('electronic-interpretation').innerHTML=`<strong>${esc(chemicalName(panel.system))} · ${esc(panel.basis)} · ${esc(method)}</strong><p>${pointText}</p><p>${errorText} ${envelopeText} These are descriptive scan results in the specified basis.</p>`;
+    const ids=new Set(panel.points.map(p=>p.geometry_id));
+    const records=electronic.records.filter(r=>(ids.has(r.geometry_id)||r.panel_id===panel.panel_id)&&r.method===method).sort((a,b)=>a.coordinate_value-b.coordinate_value);
+    const stability=v=>v===true?'Stable':v===false?'Unstable':'Not checked';
+    const fci=new Map(electronic.records.filter(r=>r.method==='FCI').map(r=>[r.geometry_id,r]));
+    $('electronic-table').querySelector('thead').innerHTML='<tr><th>Geometry / coordinate</th><th>Method energy<span>Hartree</span></th><th>FCI reference<span>Hartree</span></th><th>Relative error<span>kcal/mol</span></th><th>Wall time<span>seconds</span></th><th>SCF stability<span>internal / external</span></th><th>Converged</th></tr>';
+    $('electronic-table').querySelector('tbody').innerHTML=records.map(r=>`<tr class="${r.geometry_id===selected.geometry_id?'selected-geometry':''}"><td>${esc(r.geometry_id)}<br><span class="input-pool">${num(r.coordinate_value,4)} ${esc(unit)}</span></td><td class="numeric">${num(r.energy_hartree,9)}</td><td class="numeric">${num(r.reference_energy_hartree,9)}${fci.get(r.geometry_id)?.resolution_source==='fixed_hamiltonian_numerical_retry'?'<span class="input-pool">FCI numerical retry</span>':''}</td><td class="numeric">${num(r.relative_error_kcal_mol,5)}</td><td class="numeric">${num(r.wall_seconds,3)}</td><td>${stability(r.stability?.internal)} / ${stability(r.stability?.external)}</td><td>${r.converged?(r.resolution_source==='fixed_hamiltonian_numerical_retry'?'After retry':'Yes'):'No / unresolved'}</td></tr>`).join('');
+    $('electronic-caption').textContent='Convergence and stability are separate diagnostics. Stability flags describe the recorded restricted solution. Timings describe this environment and solver settings; they do not establish deployment latency or adaptive computational savings.';
+  }
+  $('electronic-panel').addEventListener('change',updateElectronicMethods);
+  $('electronic-method').addEventListener('change',drawElectronic);
+  $('electronic-geometry').addEventListener('change',drawElectronic);
+  $('source-provenance').textContent=`Archived source commit: ${data?.sourceCommit||'recorded in manifest'}. Reference protocol: ${research?.metadata?.reference_protocol_id||'recorded in source bundle'}.`;
+  $('print-workbench').addEventListener('click',()=>window.print());
+  const resize=new ResizeObserver(()=>{drawObserved();drawSynthetic();drawElectronic();requestAnalytic();});for(const id of ['observed-figure','shortlist-figure','verification-figure','electronic-energy-figure','electronic-error-figure','analytic-canvas'])resize.observe($(id).parentElement);
+  window.ErkiduLab={version:'research-workbench-v2',setElectronicStudy,analyticMechanism:mechanism,plateau,getDataSelection:()=>selection.map(r=>({...r,models:{...r.models}})),recordedInputCount:flat.length,recordedPoolCount:observedPools.length};
+  if(window.ERKIDU_ELECTRONIC_STRUCTURE)setElectronicStudy(window.ERKIDU_ELECTRONIC_STRUCTURE);
+  window.addEventListener('erkidu:electronic-structure-ready',()=>{if(window.ERKIDU_ELECTRONIC_STRUCTURE)setElectronicStudy(window.ERKIDU_ELECTRONIC_STRUCTURE);});
 })();

@@ -1,0 +1,33 @@
+{
+  "all_checks_pass": true,
+  "checks": {
+    "all_43_geometry_checks_pass": true,
+    "all_derived_relative_energies_recompute": true,
+    "all_grid5_checks_converged": true,
+    "all_reference_links_use_resolved_fci": true,
+    "all_resolved_fci_abs_spin_square_le_1e_6": true,
+    "all_resolved_fci_natural_occupation_sums_match_electrons": true,
+    "all_resolved_fci_no_higher_than_same_basis_rhf": true,
+    "all_resolved_fci_residuals_le_1e_9_hartree": true,
+    "all_resolved_method_records_converged": true,
+    "all_three_independent_dense_checks_pass": true,
+    "all_uks_sensitivity_records_converged": true,
+    "four_anchors_excluded_from_envelope_denominators": true,
+    "frozen_primary_source_hash_unchanged": true,
+    "frozen_retry_source_hash_unchanged": true,
+    "original_raw_results_hash_unchanged": true
+  },
+  "geometry_report_sha256": "f208d118a649070740fb26981c8d17713e73dc740a80acda297417d4f4ed6c77",
+  "independent_dense_report_sha256": "91f9261880b1541b90cbe465dfad48bac05a322cc382cd8adc59c5bd19ee6c5a",
+  "independent_dense_scope": "Cross-checks eigensolver/fermion conventions on exported integrals, not independent integral evaluation or complete-basis chemical accuracy",
+  "max_grid4_to_grid5_energy_shift_hartree": 1.460365954830678e-07,
+  "max_independent_dense_energy_difference_hartree": 4.440892098500626e-15,
+  "max_resolved_abs_spin_square": 2.398081733190338e-14,
+  "max_resolved_fci_residual_hartree": 8.658227730500955e-10,
+  "max_retry_energy_change_hartree": 5.684341886080802e-14,
+  "original_failed_fci_residual_range_hartree": [
+    4.462641954325997e-08,
+    7.122983810456474e-08
+  ],
+  "original_failures_remain_failures": 13
+}

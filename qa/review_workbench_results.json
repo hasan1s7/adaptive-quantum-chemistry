@@ -1,0 +1,36 @@
+{
+  "kind": "Node DOM/event harness; not browser or visual validation",
+  "app_sha256": "2bccb9ee18c26048b2f4debd986f40ed3bfece8dc081175799670bf6b9a86d2e",
+  "checks": [
+    {
+      "name": "Readiness, historical endpoint distinction, and M3GNet top-one default",
+      "passed": true
+    },
+    {
+      "name": "Filters and export preserve exact source values and exclude constructed data",
+      "passed": true
+    },
+    {
+      "name": "All displayed partitions and policy families render coherent endpoints",
+      "passed": true
+    },
+    {
+      "name": "Synthetic cost decomposition and both zero-query baselines remain visible",
+      "passed": true
+    },
+    {
+      "name": "Bounded plateau is continuous, confining, and derivative-consistent",
+      "passed": true
+    },
+    {
+      "name": "Electronic data stay optional; anchors excluded; missing values remain missing",
+      "passed": true
+    },
+    {
+      "name": "Actual resolved electronic study: all 16 panel/method views and 39-point denominator",
+      "passed": true
+    }
+  ],
+  "passed": 7,
+  "total": 7
+}

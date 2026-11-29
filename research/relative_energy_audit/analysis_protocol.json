@@ -1,0 +1,29 @@
+{
+  "analysis_id": "relative-energy-envelope-audit-v1",
+  "status": "Development analysis specified before reading the completed primary calculation bundle; not an independent preregistered validation",
+  "created_utc": "2026-11-29T03:43:33.431410+00:00",
+  "methods": [
+    "PBE",
+    "PBE0",
+    "B3LYP"
+  ],
+  "energy_unit": "Hartree",
+  "candidate_pools": "One fixed sampled geometry grid per system and basis; no inference about unsampled minima",
+  "bounds": "For each ordered pair u,v, E[v]-E[u] <= max_m(E_m[v]-E_m[u]). These are method-spread bounds, not calibrated error bounds.",
+  "competitive_tolerances_hartree": [
+    0.0,
+    0.001,
+    0.005
+  ],
+  "outcomes": [
+    "Fraction of unordered pairwise FCI differences contained by the three-method envelope",
+    "Smallest nonnegative uniform addition to all directed pair bounds that makes the recorded FCI vector feasible",
+    "Retained candidate indices under standard difference-constraint closure for each fixed tolerance",
+    "Whether all sampled FCI-competitive candidates are retained, checked retrospectively",
+    "Per-method relative-energy errors at the primary study's fixed anchors"
+  ],
+  "interpretation": "The graph algorithm is conditionally exact if its supplied simultaneous bounds are valid. Violated FCI differences invalidate a physical safety claim even when the returned shortlist happens to retain this scan's minimum. No learned calibration, adaptive savings, independent chemical-family generalization, or new theoretical novelty is claimed.",
+  "posthoc_repair": "Uniform widening computed from all FCI values is a diagnostic only and is not used to claim prospective performance.",
+  "numerical_tolerance_hartree": 1e-10,
+  "reference_use": "FCI is used only in retrospective diagnostics, never to construct the initial method-spread bounds"
+}

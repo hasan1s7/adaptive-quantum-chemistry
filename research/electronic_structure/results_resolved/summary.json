@@ -1,0 +1,418 @@
+{
+  "envelope_summary": [
+    {
+      "covered_points": 0,
+      "interpretation": "Descriptive inclusion within min/max of three fixed anchored RKS curves; not a confidence or prediction interval.",
+      "max_envelope_miss_kcal_mol": 69.92388651647823,
+      "method_statistics": {
+        "B3LYP": {
+          "max_absolute_relative_error_kcal_mol": 87.53463908236078,
+          "mean_absolute_relative_error_kcal_mol": 26.452063565032617,
+          "n": 9
+        },
+        "PBE": {
+          "max_absolute_relative_error_kcal_mol": 69.92388651647823,
+          "mean_absolute_relative_error_kcal_mol": 19.561623143208276,
+          "n": 9
+        },
+        "PBE0": {
+          "max_absolute_relative_error_kcal_mol": 94.8237881140504,
+          "mean_absolute_relative_error_kcal_mol": 29.262163384449863,
+          "n": 9
+        },
+        "RHF": {
+          "max_absolute_relative_error_kcal_mol": 161.3069995100836,
+          "mean_absolute_relative_error_kcal_mol": 54.43405477500336,
+          "n": 9
+        }
+      },
+      "n_nonanchor_complete_points": 9,
+      "panel_id": "H2_sto3g",
+      "uncovered_points": 9
+    },
+    {
+      "covered_points": 3,
+      "interpretation": "Descriptive inclusion within min/max of three fixed anchored RKS curves; not a confidence or prediction interval.",
+      "max_envelope_miss_kcal_mol": 36.95270265142523,
+      "method_statistics": {
+        "B3LYP": {
+          "max_absolute_relative_error_kcal_mol": 47.88396093426871,
+          "mean_absolute_relative_error_kcal_mol": 12.168415645026291,
+          "n": 9
+        },
+        "PBE": {
+          "max_absolute_relative_error_kcal_mol": 36.952702651425234,
+          "mean_absolute_relative_error_kcal_mol": 9.20270241286769,
+          "n": 9
+        },
+        "PBE0": {
+          "max_absolute_relative_error_kcal_mol": 52.765758665535856,
+          "mean_absolute_relative_error_kcal_mol": 13.647532380040753,
+          "n": 9
+        },
+        "RHF": {
+          "max_absolute_relative_error_kcal_mol": 86.86511864195583,
+          "mean_absolute_relative_error_kcal_mol": 25.486839196983983,
+          "n": 9
+        }
+      },
+      "n_nonanchor_complete_points": 9,
+      "panel_id": "H2_ccpvdz",
+      "uncovered_points": 6
+    },
+    {
+      "covered_points": 0,
+      "interpretation": "Descriptive inclusion within min/max of three fixed anchored RKS curves; not a confidence or prediction interval.",
+      "max_envelope_miss_kcal_mol": 43.584797152676785,
+      "method_statistics": {
+        "B3LYP": {
+          "max_absolute_relative_error_kcal_mol": 51.14411001377782,
+          "mean_absolute_relative_error_kcal_mol": 20.34473319590322,
+          "n": 9
+        },
+        "PBE": {
+          "max_absolute_relative_error_kcal_mol": 43.58479715267678,
+          "mean_absolute_relative_error_kcal_mol": 14.944747663058356,
+          "n": 9
+        },
+        "PBE0": {
+          "max_absolute_relative_error_kcal_mol": 54.02714317613063,
+          "mean_absolute_relative_error_kcal_mol": 22.587101253698297,
+          "n": 9
+        },
+        "RHF": {
+          "max_absolute_relative_error_kcal_mol": 80.44721142491584,
+          "mean_absolute_relative_error_kcal_mol": 40.18156011124924,
+          "n": 9
+        }
+      },
+      "n_nonanchor_complete_points": 9,
+      "panel_id": "H4_sto3g",
+      "uncovered_points": 9
+    },
+    {
+      "covered_points": 3,
+      "interpretation": "Descriptive inclusion within min/max of three fixed anchored RKS curves; not a confidence or prediction interval.",
+      "max_envelope_miss_kcal_mol": 0.6175479231043637,
+      "method_statistics": {
+        "B3LYP": {
+          "max_absolute_relative_error_kcal_mol": 0.6645398580354419,
+          "mean_absolute_relative_error_kcal_mol": 0.2332568345146111,
+          "n": 12
+        },
+        "PBE": {
+          "max_absolute_relative_error_kcal_mol": 0.7601078119596151,
+          "mean_absolute_relative_error_kcal_mol": 0.3315314981323698,
+          "n": 12
+        },
+        "PBE0": {
+          "max_absolute_relative_error_kcal_mol": 0.6175479231043626,
+          "mean_absolute_relative_error_kcal_mol": 0.2226419183398701,
+          "n": 12
+        },
+        "RHF": {
+          "max_absolute_relative_error_kcal_mol": 0.5634299571175939,
+          "mean_absolute_relative_error_kcal_mol": 0.3744969343187974,
+          "n": 12
+        }
+      },
+      "n_nonanchor_complete_points": 12,
+      "panel_id": "H2O2_sto3g",
+      "uncovered_points": 9
+    }
+  ],
+  "execution_accounting": {
+    "all_recorded_workflows_including_sensitivities_seconds": 191.8518572549999,
+    "counts": {
+      "geometry_basis_cases": 43,
+      "grid5_method_records": 18,
+      "grid5_scf_attempts": 36,
+      "original_fci_nonconverged_records": 13,
+      "original_primary_method_records": 215,
+      "primary_scf_attempts_including_failed_attempts_and_stability_following": 345,
+      "primary_scf_failed_attempts": 1,
+      "retry_fci_attempts": 13,
+      "retry_fresh_rhf_dependencies": 13,
+      "retry_rhf_scf_attempts": 26,
+      "uks_fresh_rhf_dependencies": 9,
+      "uks_method_records": 9
+    },
+    "excluded_from_run_totals": "Package installation, prior development feasibility runs, independent dense verification, browser work, and this postprocessing step.",
+    "grid5_sensitivity_workflow_seconds": 41.92725034199907,
+    "interpretation": "Cumulative executed work, including unsuccessful originals. Per-record workflow sums are nested within whole-run wall time; do not add the sums to the run totals.",
+    "primary_and_retry_all_method_work_seconds": 143.49915505200056,
+    "primary_and_retry_reference_rhf_fci_work_seconds": 21.3404489119996,
+    "primary_original_all_method_work_plus_fci_diagnostics_seconds": 131.95064113199965,
+    "primary_original_fci_diagnostics_seconds": 2.52888589999975,
+    "primary_original_method_workflow_seconds": {
+      "B3LYP": 37.69992156400076,
+      "FCI": 5.430641393999622,
+      "PBE": 44.808647429000075,
+      "PBE0": 39.65013714700012,
+      "RHF": 1.8324076979993151
+    },
+    "primary_run_unallocated_overhead_seconds": 0.4361005500009014,
+    "primary_run_wall_seconds": 180.7394438849999,
+    "retry_fci_diagnostics_seconds": 3.2738358930000686,
+    "retry_fci_transform_and_kernel_seconds": 7.229316578999942,
+    "retry_fresh_rhf_workflow_seconds": 1.0453614480009037,
+    "retry_run_unallocated_overhead_seconds": 0.11330803699911485,
+    "retry_run_wall_seconds": 11.66182195700003,
+    "timing_definitions": {
+      "FCI_diagnostics_seconds": "Spin, one-particle occupations, CI norm and explicit Hamiltonian-residual diagnostics.",
+      "FCI_wall_seconds": "Orbital transformation plus FCI kernel and small intervening overhead; excludes separate diagnostics and upstream RHF.",
+      "SCF_wall_seconds": "Includes all recorded initial guesses, permitted recovery attempts and stability checks for that workflow.",
+      "UKS_wall_seconds": "Includes the fresh single-start RHF used for initial orbitals, UKS solve, and spin calculation; these components were not separately timed.",
+      "selected_timing_summary": "Successful selected records only. It substitutes successful retries and is not cumulative execution cost. FCI diagnostic time is outside its total_wall_seconds.",
+      "unallocated_overhead": "Geometry and object setup, integral export, JSON/checkpoint writing, derivation, logging, and remaining unseparated code time."
+    },
+    "total_measured_run_wall_seconds": 192.40126584199993,
+    "total_retry_recorded_work_seconds": 11.548513920000914,
+    "uks_sensitivity_workflow_seconds_including_fresh_rhf": 6.425451861000283,
+    "units": "wall-clock seconds on this host; two CPU threads"
+  },
+  "metadata": {
+    "code_sha256": "8405913c07ef67568ed0c178d4e6adc995900e409fe2a634bf2f6c86d55f0874",
+    "evidence_kind": "Executed local electronic-structure calculations; descriptive development study",
+    "libxc_version": "7.1.2",
+    "limitations": [
+      "FCI solves the chosen finite-basis nonrelativistic clamped-nuclei Hamiltonian to the recorded numerical tolerance; it is not experimental truth or a complete-basis result.",
+      "STO-3G is a minimal basis; chemical-accuracy, MLIP-validation and industrial-performance claims are unsupported.",
+      "Primary DFT calculations use a restricted closed-shell ansatz. External instabilities are recorded; nine separate UKS sensitivity calculations do not replace the primary restricted curves.",
+      "The DFT envelope is descriptive, not statistically calibrated uncertainty. Anchor points are excluded from envelope inclusion counts.",
+      "Wall times reflect this small local workload and include reported workflow components; they do not establish a general computational-cost hierarchy.",
+      "Geometries are fixed unrelaxed scans; no equilibrium, barrier or thermochemical accuracy outside the defined scans is claimed."
+    ],
+    "numerical_amendment": {
+      "explanation": "Original requested results and convergence flags are retained. Only failed numerical FCI solves are resolved using the same physical Hamiltonian and tighter Davidson linear-dependence thresholds; no geometry, basis, functional, anchor or endpoint changed.",
+      "original_primary_results_sha256": "b2d76dc356fc3f32b56c82cd5136d4dd290136787655e9abc28849eb0c6dd5ab",
+      "protocol": {
+        "acceptance": "solver converged AND explicit Hamiltonian residual<=1e-9 AND abs(S\u00b2)<=1e-6",
+        "amendment_id": "erkidu-electronic-structure-numerical-retry-v1",
+        "frozen_utc": "2026-11-29T03:44:22.386883+00:00",
+        "new_orbitals": "Fresh RHF orbitals span the same full finite basis; orbital transformation changes representation, not the clamped-nuclei Hamiltonian.",
+        "ordered_retry_settings": [
+          {
+            "lindep": 1e-20,
+            "max_space": 40
+          },
+          {
+            "lindep": 1e-24,
+            "max_space": 80
+          }
+        ],
+        "primary_protocol_sha256": "e75038d7752f37aa44910dccfe1fd8835585d19a4ff0ff533bc380a1fb02b163",
+        "reason": "Primary H2O2 FCI requested residual1e-9; default Davidson linear-dependence cutoff discarded remaining small search vectors and left converged=false at residuals4e-8\u20136e-8. Preserve original outputs and retry only numerical failures.",
+        "reporting": "Preserve original_primary_result in every resolved row, retry energy change, all attempts, retry costs and separate original-vs-resolved convergence flags.",
+        "retry_source_sha256": "4bb2cce7f053c80e529ddcb8fe80cdafdc89c0985aff8b18f9690ccd431adc1e",
+        "selection": "All original FCI rows with convergence=false, residual>1e-9, or abs(S\u00b2)>1e-6; no selection based on energy agreement or envelope outcome.",
+        "unchanged": [
+          "atoms",
+          "basis",
+          "electron count",
+          "spin-singlet solver",
+          "full orbital space",
+          "energy convergence1e-12",
+          "residual target1e-9",
+          "maxcycle300",
+          "functionals",
+          "anchors",
+          "scientific endpoints"
+        ]
+      },
+      "protocol_sha256": "1b068bc7e9d9c39faa82bdbd8224e604e38fba63e7228e6c1d052637491c0616",
+      "retry_source_sha256": "4bb2cce7f053c80e529ddcb8fe80cdafdc89c0985aff8b18f9690ccd431adc1e"
+    },
+    "numpy_version": "2.3.5",
+    "postprocessing_correction": {
+      "changes": [
+        "Clarified that primary DFT calculations are restricted, while nine separately labeled UKS sensitivities are unrestricted.",
+        "Added full cumulative execution accounting; original failed FCI work and diagnostics are charged.",
+        "Preserved the frozen retry amendment's early approximate residual description; exact completed-run failed residual range is 4.462641954325997e-8 through 7.122983810456474e-8 Hartree.",
+        "Added selected timing-summary scope, independently checked QA, and a 215-row flat CSV."
+      ],
+      "input_resolved_before_metadata_sha256": "27cf2a446edc4c45d965024af1b1423d013b57888945e3f2416c6f8140cd2969",
+      "kind": "Descriptive metadata correction and cumulative-cost accounting; no new electronic-structure calculation or scientific-value change",
+      "source_sha256": "fb724fbf58461c0e0b551804f0f2b28b179849f247b138b3afd4f596245db049",
+      "unchanged": "All absolute energies, geometries, methods, convergence flags, relative energies, curves, envelope outcomes, primary/retry protocols and their source files."
+    },
+    "protocol_sha256": "e75038d7752f37aa44910dccfe1fd8835585d19a4ff0ff533bc380a1fb02b163",
+    "pyscf_version": "2.15.1",
+    "python_version": "3.12.14",
+    "scipy_version": "1.17.0",
+    "threads": 2,
+    "timing_summary_scope": "Successful selected records only. It substitutes successful retries and is not cumulative execution cost. FCI diagnostic time is outside its total_wall_seconds.",
+    "units": {
+      "HARTREE_TO_EV": 27.211386245981,
+      "HARTREE_TO_KCAL_MOL": 627.5094740628974,
+      "absolute_energy": "Hartree",
+      "geometry": "Angstrom",
+      "relative_energy": "kcal/mol of molecules"
+    }
+  },
+  "quality_report": {
+    "all_checks_pass": true,
+    "checks": {
+      "all_43_geometry_checks_pass": true,
+      "all_derived_relative_energies_recompute": true,
+      "all_grid5_checks_converged": true,
+      "all_reference_links_use_resolved_fci": true,
+      "all_resolved_fci_abs_spin_square_le_1e_6": true,
+      "all_resolved_fci_natural_occupation_sums_match_electrons": true,
+      "all_resolved_fci_no_higher_than_same_basis_rhf": true,
+      "all_resolved_fci_residuals_le_1e_9_hartree": true,
+      "all_resolved_method_records_converged": true,
+      "all_three_independent_dense_checks_pass": true,
+      "all_uks_sensitivity_records_converged": true,
+      "four_anchors_excluded_from_envelope_denominators": true,
+      "frozen_primary_source_hash_unchanged": true,
+      "frozen_retry_source_hash_unchanged": true,
+      "original_raw_results_hash_unchanged": true
+    },
+    "geometry_report_sha256": "f208d118a649070740fb26981c8d17713e73dc740a80acda297417d4f4ed6c77",
+    "independent_dense_report_sha256": "91f9261880b1541b90cbe465dfad48bac05a322cc382cd8adc59c5bd19ee6c5a",
+    "independent_dense_scope": "Cross-checks eigensolver/fermion conventions on exported integrals, not independent integral evaluation or complete-basis chemical accuracy",
+    "max_grid4_to_grid5_energy_shift_hartree": 1.460365954830678e-07,
+    "max_independent_dense_energy_difference_hartree": 4.440892098500626e-15,
+    "max_resolved_abs_spin_square": 2.398081733190338e-14,
+    "max_resolved_fci_residual_hartree": 8.658227730500955e-10,
+    "max_retry_energy_change_hartree": 5.684341886080802e-14,
+    "original_failed_fci_residual_range_hartree": [
+      4.462641954325997e-08,
+      7.122983810456474e-08
+    ],
+    "original_failures_remain_failures": 13
+  },
+  "timing_summary": [
+    {
+      "calculations": 43,
+      "converged": 43,
+      "median_wall_seconds": 0.029880381999873862,
+      "method": "RHF",
+      "scope": "Successful selected records only. It substitutes successful retries and is not cumulative execution cost. FCI diagnostic time is outside its total_wall_seconds.",
+      "total_combined_rhf_fci_wall_seconds": null,
+      "total_solver_seconds": 1.4051994009996633,
+      "total_wall_seconds": 1.8324076979993151
+    },
+    {
+      "calculations": 43,
+      "converged": 43,
+      "median_wall_seconds": 0.5235778060000484,
+      "method": "PBE",
+      "scope": "Successful selected records only. It substitutes successful retries and is not cumulative execution cost. FCI diagnostic time is outside its total_wall_seconds.",
+      "total_combined_rhf_fci_wall_seconds": null,
+      "total_solver_seconds": 24.300132514998495,
+      "total_wall_seconds": 44.808647429000075
+    },
+    {
+      "calculations": 43,
+      "converged": 43,
+      "median_wall_seconds": 0.521221321999974,
+      "method": "PBE0",
+      "scope": "Successful selected records only. It substitutes successful retries and is not cumulative execution cost. FCI diagnostic time is outside its total_wall_seconds.",
+      "total_combined_rhf_fci_wall_seconds": null,
+      "total_solver_seconds": 20.224033413000825,
+      "total_wall_seconds": 39.65013714700012
+    },
+    {
+      "calculations": 43,
+      "converged": 43,
+      "median_wall_seconds": 0.5119575609999174,
+      "method": "B3LYP",
+      "scope": "Successful selected records only. It substitutes successful retries and is not cumulative execution cost. FCI diagnostic time is outside its total_wall_seconds.",
+      "total_combined_rhf_fci_wall_seconds": null,
+      "total_solver_seconds": 19.257014694999725,
+      "total_wall_seconds": 37.69992156400076
+    },
+    {
+      "calculations": 43,
+      "converged": 43,
+      "median_wall_seconds": 0.011098282000148174,
+      "method": "FCI",
+      "scope": "Successful selected records only. It substitutes successful retries and is not cumulative execution cost. FCI diagnostic time is outside its total_wall_seconds.",
+      "total_combined_rhf_fci_wall_seconds": 9.425918091999847,
+      "total_solver_seconds": 7.139887725999188,
+      "total_wall_seconds": 7.491901052999538
+    }
+  ],
+  "verification": {
+    "all_original_primary_converged": false,
+    "all_primary_converged": false,
+    "all_resolved_fci_residuals_le_1e_9": true,
+    "all_resolved_records_converged": true,
+    "external_unstable_primary_records": [
+      "H2_sto3g_R1p30:RHF",
+      "H2_sto3g_R1p60:RHF",
+      "H2_sto3g_R1p60:PBE",
+      "H2_sto3g_R1p60:PBE0",
+      "H2_sto3g_R1p60:B3LYP",
+      "H2_sto3g_R2p00:RHF",
+      "H2_sto3g_R2p00:PBE",
+      "H2_sto3g_R2p00:PBE0",
+      "H2_sto3g_R2p00:B3LYP",
+      "H2_sto3g_R2p50:RHF",
+      "H2_sto3g_R2p50:PBE",
+      "H2_sto3g_R2p50:PBE0",
+      "H2_sto3g_R2p50:B3LYP",
+      "H2_sto3g_R3p00:RHF",
+      "H2_sto3g_R3p00:PBE",
+      "H2_sto3g_R3p00:PBE0",
+      "H2_sto3g_R3p00:B3LYP",
+      "H2_ccpvdz_R1p30:RHF",
+      "H2_ccpvdz_R1p60:RHF",
+      "H2_ccpvdz_R1p60:PBE0",
+      "H2_ccpvdz_R1p60:B3LYP",
+      "H2_ccpvdz_R2p00:RHF",
+      "H2_ccpvdz_R2p00:PBE",
+      "H2_ccpvdz_R2p00:PBE0",
+      "H2_ccpvdz_R2p00:B3LYP",
+      "H2_ccpvdz_R2p50:RHF",
+      "H2_ccpvdz_R2p50:PBE",
+      "H2_ccpvdz_R2p50:PBE0",
+      "H2_ccpvdz_R2p50:B3LYP",
+      "H2_ccpvdz_R3p00:RHF",
+      "H2_ccpvdz_R3p00:PBE",
+      "H2_ccpvdz_R3p00:PBE0",
+      "H2_ccpvdz_R3p00:B3LYP",
+      "H4_sto3g_a0p90:RHF",
+      "H4_sto3g_a1p00:RHF",
+      "H4_sto3g_a1p00:PBE",
+      "H4_sto3g_a1p00:PBE0",
+      "H4_sto3g_a1p00:B3LYP",
+      "H4_sto3g_a1p10:RHF",
+      "H4_sto3g_a1p10:PBE",
+      "H4_sto3g_a1p10:PBE0",
+      "H4_sto3g_a1p10:B3LYP",
+      "H4_sto3g_a1p20:RHF",
+      "H4_sto3g_a1p20:PBE",
+      "H4_sto3g_a1p20:PBE0",
+      "H4_sto3g_a1p20:B3LYP",
+      "H4_sto3g_a1p30:RHF",
+      "H4_sto3g_a1p30:PBE",
+      "H4_sto3g_a1p30:PBE0",
+      "H4_sto3g_a1p30:B3LYP",
+      "H4_sto3g_a1p40:RHF",
+      "H4_sto3g_a1p40:PBE",
+      "H4_sto3g_a1p40:PBE0",
+      "H4_sto3g_a1p40:B3LYP",
+      "H4_sto3g_a1p60:RHF",
+      "H4_sto3g_a1p60:B3LYP",
+      "H4_sto3g_a1p80:RHF",
+      "H4_sto3g_a2p00:RHF"
+    ],
+    "fci_below_or_equal_rhf": true,
+    "fci_rhf_comparisons": 43,
+    "grid_checks": 18,
+    "internal_unstable_primary_records": [],
+    "max_abs_fci_spin_square": 2.398081733190338e-14,
+    "max_fci_residual_norm": 8.658227730500955e-10,
+    "max_grid4_grid5_energy_difference_hartree": 1.460365954830678e-07,
+    "max_natural_occupation_electron_sum_error": 2.3092638912203256e-13,
+    "numerical_retry_max_absolute_energy_change_hartree": 5.684341886080802e-14,
+    "numerical_retry_resolved_count": 13,
+    "numerical_retry_selected_count": 13,
+    "primary_geometries": 43,
+    "primary_method_records": 215,
+    "total_additional_retry_wall_seconds": 11.548513920000914
+  }
+}

@@ -1,0 +1,4523 @@
+{
+  "analysis_id": "relative-energy-envelope-audit-v1",
+  "status": "Retrospective development diagnostic; method envelopes are uncalibrated",
+  "methods": [
+    "PBE",
+    "PBE0",
+    "B3LYP"
+  ],
+  "energy_unit": "Hartree",
+  "physical_certification_claim": false,
+  "panels": [
+    {
+      "panel_id": "H2_sto3g",
+      "system": "H2",
+      "basis": "sto-3g",
+      "geometry_ids": [
+        "H2_sto3g_R0p50",
+        "H2_sto3g_R0p60",
+        "H2_sto3g_R0p74",
+        "H2_sto3g_R0p90",
+        "H2_sto3g_R1p10",
+        "H2_sto3g_R1p30",
+        "H2_sto3g_R1p60",
+        "H2_sto3g_R2p00",
+        "H2_sto3g_R2p50",
+        "H2_sto3g_R3p00"
+      ],
+      "candidate_count": 10,
+      "unordered_pair_count": 45,
+      "covered_unordered_pair_count": 0,
+      "all_recorded_reference_differences_inside_bounds": false,
+      "uniform_widening_to_include_observed_reference_hartree": 0.11214455780578558,
+      "pairwise_diagnostics": [
+        {
+          "from": "H2_sto3g_R0p50",
+          "to": "H2_sto3g_R0p60",
+          "lower_hartree": -0.060639148223310624,
+          "upper_hartree": -0.059713376361374415,
+          "reference_difference_hartree": -0.061126212398914914,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p50",
+          "to": "H2_sto3g_R0p74",
+          "lower_hartree": -0.08141028829020036,
+          "upper_hartree": -0.07907278356341796,
+          "reference_difference_hartree": -0.08212404001787799,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p50",
+          "to": "H2_sto3g_R0p90",
+          "lower_hartree": -0.06454265985386898,
+          "upper_hartree": -0.06014816691404978,
+          "reference_difference_hartree": -0.06540048682936339,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p50",
+          "to": "H2_sto3g_R1p10",
+          "lower_hartree": -0.021961151441154625,
+          "upper_hartree": -0.013900609739294412,
+          "reference_difference_hartree": -0.024033150498449674,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p50",
+          "to": "H2_sto3g_R1p30",
+          "lower_hartree": 0.026220074139967187,
+          "upper_hartree": 0.03862940364656908,
+          "reference_difference_hartree": 0.01997352803637109,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p50",
+          "to": "H2_sto3g_R1p60",
+          "lower_hartree": 0.0927068836780196,
+          "upper_hartree": 0.1121228697927168,
+          "reference_difference_hartree": 0.07168706543745174,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p50",
+          "to": "H2_sto3g_R2p00",
+          "lower_hartree": 0.1591766377442978,
+          "upper_hartree": 0.18721078921093404,
+          "reference_difference_hartree": 0.1065186822944395,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p50",
+          "to": "H2_sto3g_R2p50",
+          "lower_hartree": 0.2087228705688926,
+          "upper_hartree": 0.24497030351635063,
+          "reference_difference_hartree": 0.11910487451501872,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p50",
+          "to": "H2_sto3g_R3p00",
+          "lower_hartree": 0.23367250771791181,
+          "upper_hartree": 0.2754649422599944,
+          "reference_difference_hartree": 0.12152794991212623,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p60",
+          "to": "H2_sto3g_R0p74",
+          "lower_hartree": -0.020771140066889737,
+          "upper_hartree": -0.019324862062581216,
+          "reference_difference_hartree": -0.020997827618963072,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p60",
+          "to": "H2_sto3g_R0p90",
+          "lower_hartree": -0.003903511630558354,
+          "upper_hartree": -0.00017465624550205838,
+          "reference_difference_hartree": -0.004274274430448477,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p60",
+          "to": "H2_sto3g_R1p10",
+          "lower_hartree": 0.038677996782156,
+          "upper_hartree": 0.04607290092925331,
+          "reference_difference_hartree": 0.03709306190046524,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p60",
+          "to": "H2_sto3g_R1p30",
+          "lower_hartree": 0.08685922236327781,
+          "upper_hartree": 0.09860291431511681,
+          "reference_difference_hartree": 0.081099740435286,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p60",
+          "to": "H2_sto3g_R1p60",
+          "lower_hartree": 0.15334603190133023,
+          "upper_hartree": 0.17209638046126452,
+          "reference_difference_hartree": 0.13281327783636665,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p60",
+          "to": "H2_sto3g_R2p00",
+          "lower_hartree": 0.21981578596760842,
+          "upper_hartree": 0.24718429987948176,
+          "reference_difference_hartree": 0.16764489469335442,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p60",
+          "to": "H2_sto3g_R2p50",
+          "lower_hartree": 0.26936201879220323,
+          "upper_hartree": 0.30494381418489835,
+          "reference_difference_hartree": 0.18023108691393364,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p60",
+          "to": "H2_sto3g_R3p00",
+          "lower_hartree": 0.29431165594122244,
+          "upper_hartree": 0.33543845292854213,
+          "reference_difference_hartree": 0.18265416231104115,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p74",
+          "to": "H2_sto3g_R0p90",
+          "lower_hartree": 0.016867628436331383,
+          "upper_hartree": 0.019150205817079158,
+          "reference_difference_hartree": 0.016723553188514595,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p74",
+          "to": "H2_sto3g_R1p10",
+          "lower_hartree": 0.059449136849045736,
+          "upper_hartree": 0.06539776299183453,
+          "reference_difference_hartree": 0.05809088951942831,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p74",
+          "to": "H2_sto3g_R1p30",
+          "lower_hartree": 0.10763036243016755,
+          "upper_hartree": 0.11792777637769802,
+          "reference_difference_hartree": 0.10209756805424908,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p74",
+          "to": "H2_sto3g_R1p60",
+          "lower_hartree": 0.17411717196821996,
+          "upper_hartree": 0.19142124252384574,
+          "reference_difference_hartree": 0.15381110545532972,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p74",
+          "to": "H2_sto3g_R2p00",
+          "lower_hartree": 0.24058692603449816,
+          "upper_hartree": 0.266509161942063,
+          "reference_difference_hartree": 0.1886427223123175,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p74",
+          "to": "H2_sto3g_R2p50",
+          "lower_hartree": 0.29013315885909297,
+          "upper_hartree": 0.32426867624747957,
+          "reference_difference_hartree": 0.2012289145328967,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p74",
+          "to": "H2_sto3g_R3p00",
+          "lower_hartree": 0.3150827960081122,
+          "upper_hartree": 0.35476331499112335,
+          "reference_difference_hartree": 0.20365198993000422,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p90",
+          "to": "H2_sto3g_R1p10",
+          "lower_hartree": 0.04258150841271435,
+          "upper_hartree": 0.04624755717475537,
+          "reference_difference_hartree": 0.04136733633091372,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p90",
+          "to": "H2_sto3g_R1p30",
+          "lower_hartree": 0.09076273399383616,
+          "upper_hartree": 0.09877757056061887,
+          "reference_difference_hartree": 0.08537401486573448,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p90",
+          "to": "H2_sto3g_R1p60",
+          "lower_hartree": 0.15724954353188858,
+          "upper_hartree": 0.17227103670676658,
+          "reference_difference_hartree": 0.13708755226681513,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p90",
+          "to": "H2_sto3g_R2p00",
+          "lower_hartree": 0.22371929759816678,
+          "upper_hartree": 0.24735895612498382,
+          "reference_difference_hartree": 0.1719191691238029,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p90",
+          "to": "H2_sto3g_R2p50",
+          "lower_hartree": 0.2732655304227616,
+          "upper_hartree": 0.3051184704304004,
+          "reference_difference_hartree": 0.1845053613443821,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R0p90",
+          "to": "H2_sto3g_R3p00",
+          "lower_hartree": 0.2982151675717808,
+          "upper_hartree": 0.3356131091740442,
+          "reference_difference_hartree": 0.18692843674148962,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R1p10",
+          "to": "H2_sto3g_R1p30",
+          "lower_hartree": 0.04818122558112181,
+          "upper_hartree": 0.052530013385863494,
+          "reference_difference_hartree": 0.044006678534820765,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R1p10",
+          "to": "H2_sto3g_R1p60",
+          "lower_hartree": 0.11466803511917423,
+          "upper_hartree": 0.1260234795320112,
+          "reference_difference_hartree": 0.09572021593590141,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R1p10",
+          "to": "H2_sto3g_R2p00",
+          "lower_hartree": 0.18113778918545242,
+          "upper_hartree": 0.20111139895022845,
+          "reference_difference_hartree": 0.13055183279288918,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R1p10",
+          "to": "H2_sto3g_R2p50",
+          "lower_hartree": 0.23068402201004723,
+          "upper_hartree": 0.25887091325564504,
+          "reference_difference_hartree": 0.1431380250134684,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R1p10",
+          "to": "H2_sto3g_R3p00",
+          "lower_hartree": 0.25563365915906644,
+          "upper_hartree": 0.2893655519992888,
+          "reference_difference_hartree": 0.1455611004105759,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R1p30",
+          "to": "H2_sto3g_R1p60",
+          "lower_hartree": 0.06648680953805242,
+          "upper_hartree": 0.07349346614614771,
+          "reference_difference_hartree": 0.051713537401080645,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R1p30",
+          "to": "H2_sto3g_R2p00",
+          "lower_hartree": 0.1329565636043306,
+          "upper_hartree": 0.14858138556436495,
+          "reference_difference_hartree": 0.08654515425806841,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R1p30",
+          "to": "H2_sto3g_R2p50",
+          "lower_hartree": 0.18250279642892542,
+          "upper_hartree": 0.20634089986978155,
+          "reference_difference_hartree": 0.09913134647864763,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R1p30",
+          "to": "H2_sto3g_R3p00",
+          "lower_hartree": 0.20745243357794463,
+          "upper_hartree": 0.23683553861342532,
+          "reference_difference_hartree": 0.10155442187575514,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R1p60",
+          "to": "H2_sto3g_R2p00",
+          "lower_hartree": 0.0664697540662782,
+          "upper_hartree": 0.07508791941821724,
+          "reference_difference_hartree": 0.03483161685698777,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R1p60",
+          "to": "H2_sto3g_R2p50",
+          "lower_hartree": 0.116015986890873,
+          "upper_hartree": 0.13284743372363383,
+          "reference_difference_hartree": 0.047417809077566986,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R1p60",
+          "to": "H2_sto3g_R3p00",
+          "lower_hartree": 0.1409656240398922,
+          "upper_hartree": 0.1633420724672776,
+          "reference_difference_hartree": 0.049840884474674496,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R2p00",
+          "to": "H2_sto3g_R2p50",
+          "lower_hartree": 0.049546232824594805,
+          "upper_hartree": 0.05775951430541659,
+          "reference_difference_hartree": 0.012586192220579218,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R2p00",
+          "to": "H2_sto3g_R3p00",
+          "lower_hartree": 0.07449586997361402,
+          "upper_hartree": 0.08825415304906037,
+          "reference_difference_hartree": 0.015009267617686728,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_sto3g_R2p50",
+          "to": "H2_sto3g_R3p00",
+          "lower_hartree": 0.02494963714901921,
+          "upper_hartree": 0.030494638743643776,
+          "reference_difference_hartree": 0.0024230753971075103,
+          "contains_reference": false
+        }
+      ],
+      "violated_directed_bounds": [
+        {
+          "from": "H2_sto3g_R0p60",
+          "to": "H2_sto3g_R0p50",
+          "reference_difference_hartree": 0.061126212398914914,
+          "upper_bound_hartree": 0.060639148223310624,
+          "violation_hartree": 0.0004870641756042904
+        },
+        {
+          "from": "H2_sto3g_R0p74",
+          "to": "H2_sto3g_R0p50",
+          "reference_difference_hartree": 0.08212404001787799,
+          "upper_bound_hartree": 0.08141028829020036,
+          "violation_hartree": 0.0007137517276776251
+        },
+        {
+          "from": "H2_sto3g_R0p74",
+          "to": "H2_sto3g_R0p60",
+          "reference_difference_hartree": 0.020997827618963072,
+          "upper_bound_hartree": 0.020771140066889737,
+          "violation_hartree": 0.00022668755207333469
+        },
+        {
+          "from": "H2_sto3g_R0p90",
+          "to": "H2_sto3g_R0p50",
+          "reference_difference_hartree": 0.06540048682936339,
+          "upper_bound_hartree": 0.06454265985386898,
+          "violation_hartree": 0.0008578269754944134
+        },
+        {
+          "from": "H2_sto3g_R0p90",
+          "to": "H2_sto3g_R0p60",
+          "reference_difference_hartree": 0.004274274430448477,
+          "upper_bound_hartree": 0.003903511630558354,
+          "violation_hartree": 0.00037076279989012306
+        },
+        {
+          "from": "H2_sto3g_R0p90",
+          "to": "H2_sto3g_R0p74",
+          "reference_difference_hartree": -0.016723553188514595,
+          "upper_bound_hartree": -0.016867628436331383,
+          "violation_hartree": 0.00014407524781678838
+        },
+        {
+          "from": "H2_sto3g_R1p10",
+          "to": "H2_sto3g_R0p50",
+          "reference_difference_hartree": 0.024033150498449674,
+          "upper_bound_hartree": 0.021961151441154625,
+          "violation_hartree": 0.0020719990572950486
+        },
+        {
+          "from": "H2_sto3g_R1p10",
+          "to": "H2_sto3g_R0p60",
+          "reference_difference_hartree": -0.03709306190046524,
+          "upper_bound_hartree": -0.038677996782156,
+          "violation_hartree": 0.0015849348816907582
+        },
+        {
+          "from": "H2_sto3g_R1p10",
+          "to": "H2_sto3g_R0p74",
+          "reference_difference_hartree": -0.05809088951942831,
+          "upper_bound_hartree": -0.059449136849045736,
+          "violation_hartree": 0.0013582473296174236
+        },
+        {
+          "from": "H2_sto3g_R1p10",
+          "to": "H2_sto3g_R0p90",
+          "reference_difference_hartree": -0.04136733633091372,
+          "upper_bound_hartree": -0.04258150841271435,
+          "violation_hartree": 0.0012141720818006352
+        },
+        {
+          "from": "H2_sto3g_R1p30",
+          "to": "H2_sto3g_R0p50",
+          "reference_difference_hartree": -0.01997352803637109,
+          "upper_bound_hartree": -0.026220074139967187,
+          "violation_hartree": 0.006246546103596096
+        },
+        {
+          "from": "H2_sto3g_R1p30",
+          "to": "H2_sto3g_R0p60",
+          "reference_difference_hartree": -0.081099740435286,
+          "upper_bound_hartree": -0.08685922236327781,
+          "violation_hartree": 0.005759481927991805
+        },
+        {
+          "from": "H2_sto3g_R1p30",
+          "to": "H2_sto3g_R0p74",
+          "reference_difference_hartree": -0.10209756805424908,
+          "upper_bound_hartree": -0.10763036243016755,
+          "violation_hartree": 0.0055327943759184706
+        },
+        {
+          "from": "H2_sto3g_R1p30",
+          "to": "H2_sto3g_R0p90",
+          "reference_difference_hartree": -0.08537401486573448,
+          "upper_bound_hartree": -0.09076273399383616,
+          "violation_hartree": 0.005388719128101682
+        },
+        {
+          "from": "H2_sto3g_R1p30",
+          "to": "H2_sto3g_R1p10",
+          "reference_difference_hartree": -0.044006678534820765,
+          "upper_bound_hartree": -0.04818122558112181,
+          "violation_hartree": 0.004174547046301047
+        },
+        {
+          "from": "H2_sto3g_R1p60",
+          "to": "H2_sto3g_R0p50",
+          "reference_difference_hartree": -0.07168706543745174,
+          "upper_bound_hartree": -0.0927068836780196,
+          "violation_hartree": 0.021019818240567867
+        },
+        {
+          "from": "H2_sto3g_R1p60",
+          "to": "H2_sto3g_R0p60",
+          "reference_difference_hartree": -0.13281327783636665,
+          "upper_bound_hartree": -0.15334603190133023,
+          "violation_hartree": 0.020532754064963576
+        },
+        {
+          "from": "H2_sto3g_R1p60",
+          "to": "H2_sto3g_R0p74",
+          "reference_difference_hartree": -0.15381110545532972,
+          "upper_bound_hartree": -0.17411717196821996,
+          "violation_hartree": 0.020306066512890242
+        },
+        {
+          "from": "H2_sto3g_R1p60",
+          "to": "H2_sto3g_R0p90",
+          "reference_difference_hartree": -0.13708755226681513,
+          "upper_bound_hartree": -0.15724954353188858,
+          "violation_hartree": 0.020161991265073453
+        },
+        {
+          "from": "H2_sto3g_R1p60",
+          "to": "H2_sto3g_R1p10",
+          "reference_difference_hartree": -0.09572021593590141,
+          "upper_bound_hartree": -0.11466803511917423,
+          "violation_hartree": 0.018947819183272818
+        },
+        {
+          "from": "H2_sto3g_R1p60",
+          "to": "H2_sto3g_R1p30",
+          "reference_difference_hartree": -0.051713537401080645,
+          "upper_bound_hartree": -0.06648680953805242,
+          "violation_hartree": 0.014773272136971771
+        },
+        {
+          "from": "H2_sto3g_R2p00",
+          "to": "H2_sto3g_R0p50",
+          "reference_difference_hartree": -0.1065186822944395,
+          "upper_bound_hartree": -0.1591766377442978,
+          "violation_hartree": 0.052657955449858296
+        },
+        {
+          "from": "H2_sto3g_R2p00",
+          "to": "H2_sto3g_R0p60",
+          "reference_difference_hartree": -0.16764489469335442,
+          "upper_bound_hartree": -0.21981578596760842,
+          "violation_hartree": 0.052170891274254005
+        },
+        {
+          "from": "H2_sto3g_R2p00",
+          "to": "H2_sto3g_R0p74",
+          "reference_difference_hartree": -0.1886427223123175,
+          "upper_bound_hartree": -0.24058692603449816,
+          "violation_hartree": 0.05194420372218067
+        },
+        {
+          "from": "H2_sto3g_R2p00",
+          "to": "H2_sto3g_R0p90",
+          "reference_difference_hartree": -0.1719191691238029,
+          "upper_bound_hartree": -0.22371929759816678,
+          "violation_hartree": 0.05180012847436388
+        },
+        {
+          "from": "H2_sto3g_R2p00",
+          "to": "H2_sto3g_R1p10",
+          "reference_difference_hartree": -0.13055183279288918,
+          "upper_bound_hartree": -0.18113778918545242,
+          "violation_hartree": 0.05058595639256325
+        },
+        {
+          "from": "H2_sto3g_R2p00",
+          "to": "H2_sto3g_R1p30",
+          "reference_difference_hartree": -0.08654515425806841,
+          "upper_bound_hartree": -0.1329565636043306,
+          "violation_hartree": 0.0464114093462622
+        },
+        {
+          "from": "H2_sto3g_R2p00",
+          "to": "H2_sto3g_R1p60",
+          "reference_difference_hartree": -0.03483161685698777,
+          "upper_bound_hartree": -0.0664697540662782,
+          "violation_hartree": 0.03163813720929043
+        },
+        {
+          "from": "H2_sto3g_R2p50",
+          "to": "H2_sto3g_R0p50",
+          "reference_difference_hartree": -0.11910487451501872,
+          "upper_bound_hartree": -0.2087228705688926,
+          "violation_hartree": 0.08961799605387388
+        },
+        {
+          "from": "H2_sto3g_R2p50",
+          "to": "H2_sto3g_R0p60",
+          "reference_difference_hartree": -0.18023108691393364,
+          "upper_bound_hartree": -0.26936201879220323,
+          "violation_hartree": 0.08913093187826959
+        },
+        {
+          "from": "H2_sto3g_R2p50",
+          "to": "H2_sto3g_R0p74",
+          "reference_difference_hartree": -0.2012289145328967,
+          "upper_bound_hartree": -0.29013315885909297,
+          "violation_hartree": 0.08890424432619626
+        },
+        {
+          "from": "H2_sto3g_R2p50",
+          "to": "H2_sto3g_R0p90",
+          "reference_difference_hartree": -0.1845053613443821,
+          "upper_bound_hartree": -0.2732655304227616,
+          "violation_hartree": 0.08876016907837947
+        },
+        {
+          "from": "H2_sto3g_R2p50",
+          "to": "H2_sto3g_R1p10",
+          "reference_difference_hartree": -0.1431380250134684,
+          "upper_bound_hartree": -0.23068402201004723,
+          "violation_hartree": 0.08754599699657883
+        },
+        {
+          "from": "H2_sto3g_R2p50",
+          "to": "H2_sto3g_R1p30",
+          "reference_difference_hartree": -0.09913134647864763,
+          "upper_bound_hartree": -0.18250279642892542,
+          "violation_hartree": 0.08337144995027779
+        },
+        {
+          "from": "H2_sto3g_R2p50",
+          "to": "H2_sto3g_R1p60",
+          "reference_difference_hartree": -0.047417809077566986,
+          "upper_bound_hartree": -0.116015986890873,
+          "violation_hartree": 0.06859817781330602
+        },
+        {
+          "from": "H2_sto3g_R2p50",
+          "to": "H2_sto3g_R2p00",
+          "reference_difference_hartree": -0.012586192220579218,
+          "upper_bound_hartree": -0.049546232824594805,
+          "violation_hartree": 0.03696004060401559
+        },
+        {
+          "from": "H2_sto3g_R3p00",
+          "to": "H2_sto3g_R0p50",
+          "reference_difference_hartree": -0.12152794991212623,
+          "upper_bound_hartree": -0.23367250771791181,
+          "violation_hartree": 0.11214455780578558
+        },
+        {
+          "from": "H2_sto3g_R3p00",
+          "to": "H2_sto3g_R0p60",
+          "reference_difference_hartree": -0.18265416231104115,
+          "upper_bound_hartree": -0.29431165594122244,
+          "violation_hartree": 0.11165749363018129
+        },
+        {
+          "from": "H2_sto3g_R3p00",
+          "to": "H2_sto3g_R0p74",
+          "reference_difference_hartree": -0.20365198993000422,
+          "upper_bound_hartree": -0.3150827960081122,
+          "violation_hartree": 0.11143080607810796
+        },
+        {
+          "from": "H2_sto3g_R3p00",
+          "to": "H2_sto3g_R0p90",
+          "reference_difference_hartree": -0.18692843674148962,
+          "upper_bound_hartree": -0.2982151675717808,
+          "violation_hartree": 0.11128673083029117
+        },
+        {
+          "from": "H2_sto3g_R3p00",
+          "to": "H2_sto3g_R1p10",
+          "reference_difference_hartree": -0.1455611004105759,
+          "upper_bound_hartree": -0.25563365915906644,
+          "violation_hartree": 0.11007255874849053
+        },
+        {
+          "from": "H2_sto3g_R3p00",
+          "to": "H2_sto3g_R1p30",
+          "reference_difference_hartree": -0.10155442187575514,
+          "upper_bound_hartree": -0.20745243357794463,
+          "violation_hartree": 0.10589801170218949
+        },
+        {
+          "from": "H2_sto3g_R3p00",
+          "to": "H2_sto3g_R1p60",
+          "reference_difference_hartree": -0.049840884474674496,
+          "upper_bound_hartree": -0.1409656240398922,
+          "violation_hartree": 0.09112473956521772
+        },
+        {
+          "from": "H2_sto3g_R3p00",
+          "to": "H2_sto3g_R2p00",
+          "reference_difference_hartree": -0.015009267617686728,
+          "upper_bound_hartree": -0.07449586997361402,
+          "violation_hartree": 0.05948660235592729
+        },
+        {
+          "from": "H2_sto3g_R3p00",
+          "to": "H2_sto3g_R2p50",
+          "reference_difference_hartree": -0.0024230753971075103,
+          "upper_bound_hartree": -0.02494963714901921,
+          "violation_hartree": 0.0225265617519117
+        }
+      ],
+      "screening_diagnostics": [
+        {
+          "delta_hartree": 0.0,
+          "retained_geometry_ids": [
+            "H2_sto3g_R0p74"
+          ],
+          "reference_competitive_geometry_ids": [
+            "H2_sto3g_R0p74"
+          ],
+          "excluded_reference_competitive_geometry_ids": [],
+          "complete_competitive_set_retained": true,
+          "conditional_certificate": {
+            "retained_nodes": [
+              2
+            ],
+            "exclusions": [
+              {
+                "candidate": 0,
+                "competitor": 2,
+                "lower_relative_gap": 0.07907278356341796,
+                "path": [
+                  0,
+                  2
+                ],
+                "bound": -0.07907278356341796
+              },
+              {
+                "candidate": 1,
+                "competitor": 2,
+                "lower_relative_gap": 0.019324862062581216,
+                "path": [
+                  1,
+                  2
+                ],
+                "bound": -0.019324862062581216
+              },
+              {
+                "candidate": 3,
+                "competitor": 2,
+                "lower_relative_gap": 0.016867628436331383,
+                "path": [
+                  3,
+                  2
+                ],
+                "bound": -0.016867628436331383
+              },
+              {
+                "candidate": 4,
+                "competitor": 2,
+                "lower_relative_gap": 0.059449136849045736,
+                "path": [
+                  4,
+                  2
+                ],
+                "bound": -0.059449136849045736
+              },
+              {
+                "candidate": 5,
+                "competitor": 2,
+                "lower_relative_gap": 0.10763036243016755,
+                "path": [
+                  5,
+                  2
+                ],
+                "bound": -0.10763036243016755
+              },
+              {
+                "candidate": 6,
+                "competitor": 2,
+                "lower_relative_gap": 0.17411717196821996,
+                "path": [
+                  6,
+                  2
+                ],
+                "bound": -0.17411717196821996
+              },
+              {
+                "candidate": 7,
+                "competitor": 2,
+                "lower_relative_gap": 0.24058692603449816,
+                "path": [
+                  7,
+                  2
+                ],
+                "bound": -0.24058692603449816
+              },
+              {
+                "candidate": 8,
+                "competitor": 2,
+                "lower_relative_gap": 0.29013315885909297,
+                "path": [
+                  8,
+                  2
+                ],
+                "bound": -0.29013315885909297
+              },
+              {
+                "candidate": 9,
+                "competitor": 2,
+                "lower_relative_gap": 0.3150827960081122,
+                "path": [
+                  9,
+                  2
+                ],
+                "bound": -0.3150827960081122
+              }
+            ],
+            "delta": 0.0,
+            "validity": "Conditional on simultaneous validity of all supplied bounds",
+            "auxiliary_anchor_is_candidate": false
+          },
+          "physical_safety_established": false
+        },
+        {
+          "delta_hartree": 0.001,
+          "retained_geometry_ids": [
+            "H2_sto3g_R0p74"
+          ],
+          "reference_competitive_geometry_ids": [
+            "H2_sto3g_R0p74"
+          ],
+          "excluded_reference_competitive_geometry_ids": [],
+          "complete_competitive_set_retained": true,
+          "conditional_certificate": {
+            "retained_nodes": [
+              2
+            ],
+            "exclusions": [
+              {
+                "candidate": 0,
+                "competitor": 2,
+                "lower_relative_gap": 0.07907278356341796,
+                "path": [
+                  0,
+                  2
+                ],
+                "bound": -0.07907278356341796
+              },
+              {
+                "candidate": 1,
+                "competitor": 2,
+                "lower_relative_gap": 0.019324862062581216,
+                "path": [
+                  1,
+                  2
+                ],
+                "bound": -0.019324862062581216
+              },
+              {
+                "candidate": 3,
+                "competitor": 2,
+                "lower_relative_gap": 0.016867628436331383,
+                "path": [
+                  3,
+                  2
+                ],
+                "bound": -0.016867628436331383
+              },
+              {
+                "candidate": 4,
+                "competitor": 2,
+                "lower_relative_gap": 0.059449136849045736,
+                "path": [
+                  4,
+                  2
+                ],
+                "bound": -0.059449136849045736
+              },
+              {
+                "candidate": 5,
+                "competitor": 2,
+                "lower_relative_gap": 0.10763036243016755,
+                "path": [
+                  5,
+                  2
+                ],
+                "bound": -0.10763036243016755
+              },
+              {
+                "candidate": 6,
+                "competitor": 2,
+                "lower_relative_gap": 0.17411717196821996,
+                "path": [
+                  6,
+                  2
+                ],
+                "bound": -0.17411717196821996
+              },
+              {
+                "candidate": 7,
+                "competitor": 2,
+                "lower_relative_gap": 0.24058692603449816,
+                "path": [
+                  7,
+                  2
+                ],
+                "bound": -0.24058692603449816
+              },
+              {
+                "candidate": 8,
+                "competitor": 2,
+                "lower_relative_gap": 0.29013315885909297,
+                "path": [
+                  8,
+                  2
+                ],
+                "bound": -0.29013315885909297
+              },
+              {
+                "candidate": 9,
+                "competitor": 2,
+                "lower_relative_gap": 0.3150827960081122,
+                "path": [
+                  9,
+                  2
+                ],
+                "bound": -0.3150827960081122
+              }
+            ],
+            "delta": 0.001,
+            "validity": "Conditional on simultaneous validity of all supplied bounds",
+            "auxiliary_anchor_is_candidate": false
+          },
+          "physical_safety_established": false
+        },
+        {
+          "delta_hartree": 0.005,
+          "retained_geometry_ids": [
+            "H2_sto3g_R0p74"
+          ],
+          "reference_competitive_geometry_ids": [
+            "H2_sto3g_R0p74"
+          ],
+          "excluded_reference_competitive_geometry_ids": [],
+          "complete_competitive_set_retained": true,
+          "conditional_certificate": {
+            "retained_nodes": [
+              2
+            ],
+            "exclusions": [
+              {
+                "candidate": 0,
+                "competitor": 2,
+                "lower_relative_gap": 0.07907278356341796,
+                "path": [
+                  0,
+                  2
+                ],
+                "bound": -0.07907278356341796
+              },
+              {
+                "candidate": 1,
+                "competitor": 2,
+                "lower_relative_gap": 0.019324862062581216,
+                "path": [
+                  1,
+                  2
+                ],
+                "bound": -0.019324862062581216
+              },
+              {
+                "candidate": 3,
+                "competitor": 2,
+                "lower_relative_gap": 0.016867628436331383,
+                "path": [
+                  3,
+                  2
+                ],
+                "bound": -0.016867628436331383
+              },
+              {
+                "candidate": 4,
+                "competitor": 2,
+                "lower_relative_gap": 0.059449136849045736,
+                "path": [
+                  4,
+                  2
+                ],
+                "bound": -0.059449136849045736
+              },
+              {
+                "candidate": 5,
+                "competitor": 2,
+                "lower_relative_gap": 0.10763036243016755,
+                "path": [
+                  5,
+                  2
+                ],
+                "bound": -0.10763036243016755
+              },
+              {
+                "candidate": 6,
+                "competitor": 2,
+                "lower_relative_gap": 0.17411717196821996,
+                "path": [
+                  6,
+                  2
+                ],
+                "bound": -0.17411717196821996
+              },
+              {
+                "candidate": 7,
+                "competitor": 2,
+                "lower_relative_gap": 0.24058692603449816,
+                "path": [
+                  7,
+                  2
+                ],
+                "bound": -0.24058692603449816
+              },
+              {
+                "candidate": 8,
+                "competitor": 2,
+                "lower_relative_gap": 0.29013315885909297,
+                "path": [
+                  8,
+                  2
+                ],
+                "bound": -0.29013315885909297
+              },
+              {
+                "candidate": 9,
+                "competitor": 2,
+                "lower_relative_gap": 0.3150827960081122,
+                "path": [
+                  9,
+                  2
+                ],
+                "bound": -0.3150827960081122
+              }
+            ],
+            "delta": 0.005,
+            "validity": "Conditional on simultaneous validity of all supplied bounds",
+            "auxiliary_anchor_is_candidate": false
+          },
+          "physical_safety_established": false
+        }
+      ]
+    },
+    {
+      "panel_id": "H2_ccpvdz",
+      "system": "H2",
+      "basis": "cc-pvdz",
+      "geometry_ids": [
+        "H2_ccpvdz_R0p50",
+        "H2_ccpvdz_R0p60",
+        "H2_ccpvdz_R0p74",
+        "H2_ccpvdz_R0p90",
+        "H2_ccpvdz_R1p10",
+        "H2_ccpvdz_R1p30",
+        "H2_ccpvdz_R1p60",
+        "H2_ccpvdz_R2p00",
+        "H2_ccpvdz_R2p50",
+        "H2_ccpvdz_R3p00"
+      ],
+      "candidate_count": 10,
+      "unordered_pair_count": 45,
+      "covered_unordered_pair_count": 11,
+      "all_recorded_reference_differences_inside_bounds": false,
+      "uniform_widening_to_include_observed_reference_hartree": 0.061649687672419295,
+      "pairwise_diagnostics": [
+        {
+          "from": "H2_ccpvdz_R0p50",
+          "to": "H2_ccpvdz_R0p60",
+          "lower_hartree": -0.06056604181585623,
+          "upper_hartree": -0.05953139061042867,
+          "reference_difference_hartree": -0.05980324240954049,
+          "contains_reference": true
+        },
+        {
+          "from": "H2_ccpvdz_R0p50",
+          "to": "H2_ccpvdz_R0p74",
+          "lower_hartree": -0.0861824771125057,
+          "upper_hartree": -0.08375558350455603,
+          "reference_difference_hartree": -0.08400443944071068,
+          "contains_reference": true
+        },
+        {
+          "from": "H2_ccpvdz_R0p50",
+          "to": "H2_ccpvdz_R0p90",
+          "lower_hartree": -0.07849366206326103,
+          "upper_hartree": -0.07458455962287869,
+          "reference_difference_hartree": -0.07471165524144907,
+          "contains_reference": true
+        },
+        {
+          "from": "H2_ccpvdz_R0p50",
+          "to": "H2_ccpvdz_R1p10",
+          "lower_hartree": -0.049305031005465905,
+          "upper_hartree": -0.043560131046353145,
+          "reference_difference_hartree": -0.04436518573128434,
+          "contains_reference": true
+        },
+        {
+          "from": "H2_ccpvdz_R0p50",
+          "to": "H2_ccpvdz_R1p30",
+          "lower_hartree": -0.01547021704467011,
+          "upper_hartree": -0.0075291523629907875,
+          "reference_difference_hartree": -0.011123815150430927,
+          "contains_reference": true
+        },
+        {
+          "from": "H2_ccpvdz_R0p50",
+          "to": "H2_ccpvdz_R1p60",
+          "lower_hartree": 0.030919188655908147,
+          "upper_hartree": 0.042386035233338504,
+          "reference_difference_hartree": 0.029905603978922723,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R0p50",
+          "to": "H2_ccpvdz_R2p00",
+          "lower_hartree": 0.07801375367139674,
+          "upper_hartree": 0.09438818744822974,
+          "reference_difference_hartree": 0.06177593683137683,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R0p50",
+          "to": "H2_ccpvdz_R2p50",
+          "lower_hartree": 0.11542894629378253,
+          "upper_hartree": 0.13766739521249138,
+          "reference_difference_hartree": 0.0762407996503709,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R0p50",
+          "to": "H2_ccpvdz_R3p00",
+          "lower_hartree": 0.13652927467953835,
+          "upper_hartree": 0.16381246727555854,
+          "reference_difference_hartree": 0.07981943228130062,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R0p60",
+          "to": "H2_ccpvdz_R0p74",
+          "lower_hartree": -0.025616435296649476,
+          "upper_hartree": -0.02422419289412736,
+          "reference_difference_hartree": -0.024201197031170185,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R0p60",
+          "to": "H2_ccpvdz_R0p90",
+          "lower_hartree": -0.017927620247404796,
+          "upper_hartree": -0.015053169012450018,
+          "reference_difference_hartree": -0.01490841283190858,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R0p60",
+          "to": "H2_ccpvdz_R1p10",
+          "lower_hartree": 0.011261010810390326,
+          "upper_hartree": 0.016196992886740702,
+          "reference_difference_hartree": 0.015438056678256151,
+          "contains_reference": true
+        },
+        {
+          "from": "H2_ccpvdz_R0p60",
+          "to": "H2_ccpvdz_R1p30",
+          "lower_hartree": 0.04509582477118612,
+          "upper_hartree": 0.05222797157010306,
+          "reference_difference_hartree": 0.048679427259109564,
+          "contains_reference": true
+        },
+        {
+          "from": "H2_ccpvdz_R0p60",
+          "to": "H2_ccpvdz_R1p60",
+          "lower_hartree": 0.09148523047176438,
+          "upper_hartree": 0.10214315916643235,
+          "reference_difference_hartree": 0.08970884638846321,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R0p60",
+          "to": "H2_ccpvdz_R2p00",
+          "lower_hartree": 0.13857979548725297,
+          "upper_hartree": 0.1541453113813236,
+          "reference_difference_hartree": 0.12157917924091732,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R0p60",
+          "to": "H2_ccpvdz_R2p50",
+          "lower_hartree": 0.17599498810963876,
+          "upper_hartree": 0.19742451914558523,
+          "reference_difference_hartree": 0.13604404205991139,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R0p60",
+          "to": "H2_ccpvdz_R3p00",
+          "lower_hartree": 0.19709531649539458,
+          "upper_hartree": 0.22356959120865239,
+          "reference_difference_hartree": 0.1396226746908411,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R0p74",
+          "to": "H2_ccpvdz_R0p90",
+          "lower_hartree": 0.007688815049244679,
+          "upper_hartree": 0.009268818572834903,
+          "reference_difference_hartree": 0.009292784199261606,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R0p74",
+          "to": "H2_ccpvdz_R1p10",
+          "lower_hartree": 0.0368774461070398,
+          "upper_hartree": 0.04053886226771719,
+          "reference_difference_hartree": 0.039639253709426336,
+          "contains_reference": true
+        },
+        {
+          "from": "H2_ccpvdz_R0p74",
+          "to": "H2_ccpvdz_R1p30",
+          "lower_hartree": 0.0707122600678356,
+          "upper_hartree": 0.07656984095107955,
+          "reference_difference_hartree": 0.07288062429027975,
+          "contains_reference": true
+        },
+        {
+          "from": "H2_ccpvdz_R0p74",
+          "to": "H2_ccpvdz_R1p60",
+          "lower_hartree": 0.11710166576841385,
+          "upper_hartree": 0.12648502854740884,
+          "reference_difference_hartree": 0.1139100434196334,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R0p74",
+          "to": "H2_ccpvdz_R2p00",
+          "lower_hartree": 0.16419623078390244,
+          "upper_hartree": 0.17848718076230008,
+          "reference_difference_hartree": 0.1457803762720875,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R0p74",
+          "to": "H2_ccpvdz_R2p50",
+          "lower_hartree": 0.20161142340628824,
+          "upper_hartree": 0.22176638852656172,
+          "reference_difference_hartree": 0.16024523909108157,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R0p74",
+          "to": "H2_ccpvdz_R3p00",
+          "lower_hartree": 0.22271175179204405,
+          "upper_hartree": 0.24791146058962887,
+          "reference_difference_hartree": 0.1638238717220113,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R0p90",
+          "to": "H2_ccpvdz_R1p10",
+          "lower_hartree": 0.029188631057795122,
+          "upper_hartree": 0.03127004369488229,
+          "reference_difference_hartree": 0.03034646951016473,
+          "contains_reference": true
+        },
+        {
+          "from": "H2_ccpvdz_R0p90",
+          "to": "H2_ccpvdz_R1p30",
+          "lower_hartree": 0.06302344501859092,
+          "upper_hartree": 0.06730102237824465,
+          "reference_difference_hartree": 0.06358784009101814,
+          "contains_reference": true
+        },
+        {
+          "from": "H2_ccpvdz_R0p90",
+          "to": "H2_ccpvdz_R1p60",
+          "lower_hartree": 0.10941285071916917,
+          "upper_hartree": 0.11721620997457394,
+          "reference_difference_hartree": 0.1046172592203718,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R0p90",
+          "to": "H2_ccpvdz_R2p00",
+          "lower_hartree": 0.15650741573465776,
+          "upper_hartree": 0.16921836218946518,
+          "reference_difference_hartree": 0.1364875920728259,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R0p90",
+          "to": "H2_ccpvdz_R2p50",
+          "lower_hartree": 0.19392260835704356,
+          "upper_hartree": 0.21249756995372682,
+          "reference_difference_hartree": 0.15095245489181996,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R0p90",
+          "to": "H2_ccpvdz_R3p00",
+          "lower_hartree": 0.21502293674279938,
+          "upper_hartree": 0.23864264201679397,
+          "reference_difference_hartree": 0.1545310875227497,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R1p10",
+          "to": "H2_ccpvdz_R1p30",
+          "lower_hartree": 0.033834813960795795,
+          "upper_hartree": 0.03603097868336236,
+          "reference_difference_hartree": 0.03324137058085341,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R1p10",
+          "to": "H2_ccpvdz_R1p60",
+          "lower_hartree": 0.08022421966137405,
+          "upper_hartree": 0.08594616627969165,
+          "reference_difference_hartree": 0.07427078971020706,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R1p10",
+          "to": "H2_ccpvdz_R2p00",
+          "lower_hartree": 0.12731878467686264,
+          "upper_hartree": 0.1379483184945829,
+          "reference_difference_hartree": 0.10614112256266117,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R1p10",
+          "to": "H2_ccpvdz_R2p50",
+          "lower_hartree": 0.16473397729924844,
+          "upper_hartree": 0.18122752625884453,
+          "reference_difference_hartree": 0.12060598538165523,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R1p10",
+          "to": "H2_ccpvdz_R3p00",
+          "lower_hartree": 0.18583430568500425,
+          "upper_hartree": 0.20737259832191168,
+          "reference_difference_hartree": 0.12418461801258496,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R1p30",
+          "to": "H2_ccpvdz_R1p60",
+          "lower_hartree": 0.04638940570057826,
+          "upper_hartree": 0.04991518759632929,
+          "reference_difference_hartree": 0.04102941912935365,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R1p30",
+          "to": "H2_ccpvdz_R2p00",
+          "lower_hartree": 0.09348397071606684,
+          "upper_hartree": 0.10191733981122053,
+          "reference_difference_hartree": 0.07289975198180776,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R1p30",
+          "to": "H2_ccpvdz_R2p50",
+          "lower_hartree": 0.13089916333845264,
+          "upper_hartree": 0.14519654757548217,
+          "reference_difference_hartree": 0.08736461480080182,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R1p30",
+          "to": "H2_ccpvdz_R3p00",
+          "lower_hartree": 0.15199949172420846,
+          "upper_hartree": 0.17134161963854933,
+          "reference_difference_hartree": 0.09094324743173154,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R1p60",
+          "to": "H2_ccpvdz_R2p00",
+          "lower_hartree": 0.04709456501548859,
+          "upper_hartree": 0.05200215221489124,
+          "reference_difference_hartree": 0.03187033285245411,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R1p60",
+          "to": "H2_ccpvdz_R2p50",
+          "lower_hartree": 0.08450975763787438,
+          "upper_hartree": 0.09528135997915288,
+          "reference_difference_hartree": 0.04633519567144817,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R1p60",
+          "to": "H2_ccpvdz_R3p00",
+          "lower_hartree": 0.1056100860236302,
+          "upper_hartree": 0.12142643204222003,
+          "reference_difference_hartree": 0.049913828302377894,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R2p00",
+          "to": "H2_ccpvdz_R2p50",
+          "lower_hartree": 0.037415192622385796,
+          "upper_hartree": 0.04327920776426164,
+          "reference_difference_hartree": 0.014464862818994062,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R2p00",
+          "to": "H2_ccpvdz_R3p00",
+          "lower_hartree": 0.05851552100814161,
+          "upper_hartree": 0.0694242798273288,
+          "reference_difference_hartree": 0.018043495449923785,
+          "contains_reference": false
+        },
+        {
+          "from": "H2_ccpvdz_R2p50",
+          "to": "H2_ccpvdz_R3p00",
+          "lower_hartree": 0.021100328385755818,
+          "upper_hartree": 0.026145072063067154,
+          "reference_difference_hartree": 0.0035786326309297234,
+          "contains_reference": false
+        }
+      ],
+      "violated_directed_bounds": [
+        {
+          "from": "H2_ccpvdz_R0p60",
+          "to": "H2_ccpvdz_R0p74",
+          "reference_difference_hartree": -0.024201197031170185,
+          "upper_bound_hartree": -0.02422419289412736,
+          "violation_hartree": 2.2995862957175817e-05
+        },
+        {
+          "from": "H2_ccpvdz_R0p60",
+          "to": "H2_ccpvdz_R0p90",
+          "reference_difference_hartree": -0.01490841283190858,
+          "upper_bound_hartree": -0.015053169012450018,
+          "violation_hartree": 0.0001447561805414388
+        },
+        {
+          "from": "H2_ccpvdz_R0p74",
+          "to": "H2_ccpvdz_R0p90",
+          "reference_difference_hartree": 0.009292784199261606,
+          "upper_bound_hartree": 0.009268818572834903,
+          "violation_hartree": 2.396562642670297e-05
+        },
+        {
+          "from": "H2_ccpvdz_R1p30",
+          "to": "H2_ccpvdz_R1p10",
+          "reference_difference_hartree": -0.03324137058085341,
+          "upper_bound_hartree": -0.033834813960795795,
+          "violation_hartree": 0.0005934433799423822
+        },
+        {
+          "from": "H2_ccpvdz_R1p60",
+          "to": "H2_ccpvdz_R0p50",
+          "reference_difference_hartree": -0.029905603978922723,
+          "upper_bound_hartree": -0.030919188655908147,
+          "violation_hartree": 0.001013584676985424
+        },
+        {
+          "from": "H2_ccpvdz_R1p60",
+          "to": "H2_ccpvdz_R0p60",
+          "reference_difference_hartree": -0.08970884638846321,
+          "upper_bound_hartree": -0.09148523047176438,
+          "violation_hartree": 0.0017763840833011635
+        },
+        {
+          "from": "H2_ccpvdz_R1p60",
+          "to": "H2_ccpvdz_R0p74",
+          "reference_difference_hartree": -0.1139100434196334,
+          "upper_bound_hartree": -0.11710166576841385,
+          "violation_hartree": 0.003191622348780454
+        },
+        {
+          "from": "H2_ccpvdz_R1p60",
+          "to": "H2_ccpvdz_R0p90",
+          "reference_difference_hartree": -0.1046172592203718,
+          "upper_bound_hartree": -0.10941285071916917,
+          "violation_hartree": 0.00479559149879738
+        },
+        {
+          "from": "H2_ccpvdz_R1p60",
+          "to": "H2_ccpvdz_R1p10",
+          "reference_difference_hartree": -0.07427078971020706,
+          "upper_bound_hartree": -0.08022421966137405,
+          "violation_hartree": 0.005953429951166989
+        },
+        {
+          "from": "H2_ccpvdz_R1p60",
+          "to": "H2_ccpvdz_R1p30",
+          "reference_difference_hartree": -0.04102941912935365,
+          "upper_bound_hartree": -0.04638940570057826,
+          "violation_hartree": 0.005359986571224606
+        },
+        {
+          "from": "H2_ccpvdz_R2p00",
+          "to": "H2_ccpvdz_R0p50",
+          "reference_difference_hartree": -0.06177593683137683,
+          "upper_bound_hartree": -0.07801375367139674,
+          "violation_hartree": 0.016237816840019903
+        },
+        {
+          "from": "H2_ccpvdz_R2p00",
+          "to": "H2_ccpvdz_R0p60",
+          "reference_difference_hartree": -0.12157917924091732,
+          "upper_bound_hartree": -0.13857979548725297,
+          "violation_hartree": 0.017000616246335643
+        },
+        {
+          "from": "H2_ccpvdz_R2p00",
+          "to": "H2_ccpvdz_R0p74",
+          "reference_difference_hartree": -0.1457803762720875,
+          "upper_bound_hartree": -0.16419623078390244,
+          "violation_hartree": 0.018415854511814933
+        },
+        {
+          "from": "H2_ccpvdz_R2p00",
+          "to": "H2_ccpvdz_R0p90",
+          "reference_difference_hartree": -0.1364875920728259,
+          "upper_bound_hartree": -0.15650741573465776,
+          "violation_hartree": 0.02001982366183186
+        },
+        {
+          "from": "H2_ccpvdz_R2p00",
+          "to": "H2_ccpvdz_R1p10",
+          "reference_difference_hartree": -0.10614112256266117,
+          "upper_bound_hartree": -0.12731878467686264,
+          "violation_hartree": 0.021177662114201468
+        },
+        {
+          "from": "H2_ccpvdz_R2p00",
+          "to": "H2_ccpvdz_R1p30",
+          "reference_difference_hartree": -0.07289975198180776,
+          "upper_bound_hartree": -0.09348397071606684,
+          "violation_hartree": 0.020584218734259085
+        },
+        {
+          "from": "H2_ccpvdz_R2p00",
+          "to": "H2_ccpvdz_R1p60",
+          "reference_difference_hartree": -0.03187033285245411,
+          "upper_bound_hartree": -0.04709456501548859,
+          "violation_hartree": 0.015224232163034479
+        },
+        {
+          "from": "H2_ccpvdz_R2p50",
+          "to": "H2_ccpvdz_R0p50",
+          "reference_difference_hartree": -0.0762407996503709,
+          "upper_bound_hartree": -0.11542894629378253,
+          "violation_hartree": 0.03918814664341164
+        },
+        {
+          "from": "H2_ccpvdz_R2p50",
+          "to": "H2_ccpvdz_R0p60",
+          "reference_difference_hartree": -0.13604404205991139,
+          "upper_bound_hartree": -0.17599498810963876,
+          "violation_hartree": 0.039950946049727376
+        },
+        {
+          "from": "H2_ccpvdz_R2p50",
+          "to": "H2_ccpvdz_R0p74",
+          "reference_difference_hartree": -0.16024523909108157,
+          "upper_bound_hartree": -0.20161142340628824,
+          "violation_hartree": 0.04136618431520667
+        },
+        {
+          "from": "H2_ccpvdz_R2p50",
+          "to": "H2_ccpvdz_R0p90",
+          "reference_difference_hartree": -0.15095245489181996,
+          "upper_bound_hartree": -0.19392260835704356,
+          "violation_hartree": 0.04297015346522359
+        },
+        {
+          "from": "H2_ccpvdz_R2p50",
+          "to": "H2_ccpvdz_R1p10",
+          "reference_difference_hartree": -0.12060598538165523,
+          "upper_bound_hartree": -0.16473397729924844,
+          "violation_hartree": 0.0441279919175932
+        },
+        {
+          "from": "H2_ccpvdz_R2p50",
+          "to": "H2_ccpvdz_R1p30",
+          "reference_difference_hartree": -0.08736461480080182,
+          "upper_bound_hartree": -0.13089916333845264,
+          "violation_hartree": 0.04353454853765082
+        },
+        {
+          "from": "H2_ccpvdz_R2p50",
+          "to": "H2_ccpvdz_R1p60",
+          "reference_difference_hartree": -0.04633519567144817,
+          "upper_bound_hartree": -0.08450975763787438,
+          "violation_hartree": 0.03817456196642621
+        },
+        {
+          "from": "H2_ccpvdz_R2p50",
+          "to": "H2_ccpvdz_R2p00",
+          "reference_difference_hartree": -0.014464862818994062,
+          "upper_bound_hartree": -0.037415192622385796,
+          "violation_hartree": 0.022950329803391734
+        },
+        {
+          "from": "H2_ccpvdz_R3p00",
+          "to": "H2_ccpvdz_R0p50",
+          "reference_difference_hartree": -0.07981943228130062,
+          "upper_bound_hartree": -0.13652927467953835,
+          "violation_hartree": 0.05670984239823773
+        },
+        {
+          "from": "H2_ccpvdz_R3p00",
+          "to": "H2_ccpvdz_R0p60",
+          "reference_difference_hartree": -0.1396226746908411,
+          "upper_bound_hartree": -0.19709531649539458,
+          "violation_hartree": 0.05747264180455347
+        },
+        {
+          "from": "H2_ccpvdz_R3p00",
+          "to": "H2_ccpvdz_R0p74",
+          "reference_difference_hartree": -0.1638238717220113,
+          "upper_bound_hartree": -0.22271175179204405,
+          "violation_hartree": 0.05888788007003276
+        },
+        {
+          "from": "H2_ccpvdz_R3p00",
+          "to": "H2_ccpvdz_R0p90",
+          "reference_difference_hartree": -0.1545310875227497,
+          "upper_bound_hartree": -0.21502293674279938,
+          "violation_hartree": 0.06049184922004969
+        },
+        {
+          "from": "H2_ccpvdz_R3p00",
+          "to": "H2_ccpvdz_R1p10",
+          "reference_difference_hartree": -0.12418461801258496,
+          "upper_bound_hartree": -0.18583430568500425,
+          "violation_hartree": 0.061649687672419295
+        },
+        {
+          "from": "H2_ccpvdz_R3p00",
+          "to": "H2_ccpvdz_R1p30",
+          "reference_difference_hartree": -0.09094324743173154,
+          "upper_bound_hartree": -0.15199949172420846,
+          "violation_hartree": 0.06105624429247691
+        },
+        {
+          "from": "H2_ccpvdz_R3p00",
+          "to": "H2_ccpvdz_R1p60",
+          "reference_difference_hartree": -0.049913828302377894,
+          "upper_bound_hartree": -0.1056100860236302,
+          "violation_hartree": 0.05569625772125231
+        },
+        {
+          "from": "H2_ccpvdz_R3p00",
+          "to": "H2_ccpvdz_R2p00",
+          "reference_difference_hartree": -0.018043495449923785,
+          "upper_bound_hartree": -0.05851552100814161,
+          "violation_hartree": 0.04047202555821783
+        },
+        {
+          "from": "H2_ccpvdz_R3p00",
+          "to": "H2_ccpvdz_R2p50",
+          "reference_difference_hartree": -0.0035786326309297234,
+          "upper_bound_hartree": -0.021100328385755818,
+          "violation_hartree": 0.017521695754826094
+        }
+      ],
+      "screening_diagnostics": [
+        {
+          "delta_hartree": 0.0,
+          "retained_geometry_ids": [
+            "H2_ccpvdz_R0p74"
+          ],
+          "reference_competitive_geometry_ids": [
+            "H2_ccpvdz_R0p74"
+          ],
+          "excluded_reference_competitive_geometry_ids": [],
+          "complete_competitive_set_retained": true,
+          "conditional_certificate": {
+            "retained_nodes": [
+              2
+            ],
+            "exclusions": [
+              {
+                "candidate": 0,
+                "competitor": 2,
+                "lower_relative_gap": 0.08375558350455603,
+                "path": [
+                  0,
+                  2
+                ],
+                "bound": -0.08375558350455603
+              },
+              {
+                "candidate": 1,
+                "competitor": 2,
+                "lower_relative_gap": 0.02422419289412736,
+                "path": [
+                  1,
+                  2
+                ],
+                "bound": -0.02422419289412736
+              },
+              {
+                "candidate": 3,
+                "competitor": 2,
+                "lower_relative_gap": 0.007688815049244679,
+                "path": [
+                  3,
+                  2
+                ],
+                "bound": -0.007688815049244679
+              },
+              {
+                "candidate": 4,
+                "competitor": 2,
+                "lower_relative_gap": 0.0368774461070398,
+                "path": [
+                  4,
+                  2
+                ],
+                "bound": -0.0368774461070398
+              },
+              {
+                "candidate": 5,
+                "competitor": 2,
+                "lower_relative_gap": 0.0707122600678356,
+                "path": [
+                  5,
+                  2
+                ],
+                "bound": -0.0707122600678356
+              },
+              {
+                "candidate": 6,
+                "competitor": 2,
+                "lower_relative_gap": 0.11710166576841385,
+                "path": [
+                  6,
+                  2
+                ],
+                "bound": -0.11710166576841385
+              },
+              {
+                "candidate": 7,
+                "competitor": 2,
+                "lower_relative_gap": 0.16419623078390244,
+                "path": [
+                  7,
+                  2
+                ],
+                "bound": -0.16419623078390244
+              },
+              {
+                "candidate": 8,
+                "competitor": 2,
+                "lower_relative_gap": 0.20161142340628824,
+                "path": [
+                  8,
+                  2
+                ],
+                "bound": -0.20161142340628824
+              },
+              {
+                "candidate": 9,
+                "competitor": 2,
+                "lower_relative_gap": 0.22271175179204405,
+                "path": [
+                  9,
+                  2
+                ],
+                "bound": -0.22271175179204405
+              }
+            ],
+            "delta": 0.0,
+            "validity": "Conditional on simultaneous validity of all supplied bounds",
+            "auxiliary_anchor_is_candidate": false
+          },
+          "physical_safety_established": false
+        },
+        {
+          "delta_hartree": 0.001,
+          "retained_geometry_ids": [
+            "H2_ccpvdz_R0p74"
+          ],
+          "reference_competitive_geometry_ids": [
+            "H2_ccpvdz_R0p74"
+          ],
+          "excluded_reference_competitive_geometry_ids": [],
+          "complete_competitive_set_retained": true,
+          "conditional_certificate": {
+            "retained_nodes": [
+              2
+            ],
+            "exclusions": [
+              {
+                "candidate": 0,
+                "competitor": 2,
+                "lower_relative_gap": 0.08375558350455603,
+                "path": [
+                  0,
+                  2
+                ],
+                "bound": -0.08375558350455603
+              },
+              {
+                "candidate": 1,
+                "competitor": 2,
+                "lower_relative_gap": 0.02422419289412736,
+                "path": [
+                  1,
+                  2
+                ],
+                "bound": -0.02422419289412736
+              },
+              {
+                "candidate": 3,
+                "competitor": 2,
+                "lower_relative_gap": 0.007688815049244679,
+                "path": [
+                  3,
+                  2
+                ],
+                "bound": -0.007688815049244679
+              },
+              {
+                "candidate": 4,
+                "competitor": 2,
+                "lower_relative_gap": 0.0368774461070398,
+                "path": [
+                  4,
+                  2
+                ],
+                "bound": -0.0368774461070398
+              },
+              {
+                "candidate": 5,
+                "competitor": 2,
+                "lower_relative_gap": 0.0707122600678356,
+                "path": [
+                  5,
+                  2
+                ],
+                "bound": -0.0707122600678356
+              },
+              {
+                "candidate": 6,
+                "competitor": 2,
+                "lower_relative_gap": 0.11710166576841385,
+                "path": [
+                  6,
+                  2
+                ],
+                "bound": -0.11710166576841385
+              },
+              {
+                "candidate": 7,
+                "competitor": 2,
+                "lower_relative_gap": 0.16419623078390244,
+                "path": [
+                  7,
+                  2
+                ],
+                "bound": -0.16419623078390244
+              },
+              {
+                "candidate": 8,
+                "competitor": 2,
+                "lower_relative_gap": 0.20161142340628824,
+                "path": [
+                  8,
+                  2
+                ],
+                "bound": -0.20161142340628824
+              },
+              {
+                "candidate": 9,
+                "competitor": 2,
+                "lower_relative_gap": 0.22271175179204405,
+                "path": [
+                  9,
+                  2
+                ],
+                "bound": -0.22271175179204405
+              }
+            ],
+            "delta": 0.001,
+            "validity": "Conditional on simultaneous validity of all supplied bounds",
+            "auxiliary_anchor_is_candidate": false
+          },
+          "physical_safety_established": false
+        },
+        {
+          "delta_hartree": 0.005,
+          "retained_geometry_ids": [
+            "H2_ccpvdz_R0p74"
+          ],
+          "reference_competitive_geometry_ids": [
+            "H2_ccpvdz_R0p74"
+          ],
+          "excluded_reference_competitive_geometry_ids": [],
+          "complete_competitive_set_retained": true,
+          "conditional_certificate": {
+            "retained_nodes": [
+              2
+            ],
+            "exclusions": [
+              {
+                "candidate": 0,
+                "competitor": 2,
+                "lower_relative_gap": 0.08375558350455603,
+                "path": [
+                  0,
+                  2
+                ],
+                "bound": -0.08375558350455603
+              },
+              {
+                "candidate": 1,
+                "competitor": 2,
+                "lower_relative_gap": 0.02422419289412736,
+                "path": [
+                  1,
+                  2
+                ],
+                "bound": -0.02422419289412736
+              },
+              {
+                "candidate": 3,
+                "competitor": 2,
+                "lower_relative_gap": 0.007688815049244679,
+                "path": [
+                  3,
+                  2
+                ],
+                "bound": -0.007688815049244679
+              },
+              {
+                "candidate": 4,
+                "competitor": 2,
+                "lower_relative_gap": 0.0368774461070398,
+                "path": [
+                  4,
+                  2
+                ],
+                "bound": -0.0368774461070398
+              },
+              {
+                "candidate": 5,
+                "competitor": 2,
+                "lower_relative_gap": 0.0707122600678356,
+                "path": [
+                  5,
+                  2
+                ],
+                "bound": -0.0707122600678356
+              },
+              {
+                "candidate": 6,
+                "competitor": 2,
+                "lower_relative_gap": 0.11710166576841385,
+                "path": [
+                  6,
+                  2
+                ],
+                "bound": -0.11710166576841385
+              },
+              {
+                "candidate": 7,
+                "competitor": 2,
+                "lower_relative_gap": 0.16419623078390244,
+                "path": [
+                  7,
+                  2
+                ],
+                "bound": -0.16419623078390244
+              },
+              {
+                "candidate": 8,
+                "competitor": 2,
+                "lower_relative_gap": 0.20161142340628824,
+                "path": [
+                  8,
+                  2
+                ],
+                "bound": -0.20161142340628824
+              },
+              {
+                "candidate": 9,
+                "competitor": 2,
+                "lower_relative_gap": 0.22271175179204405,
+                "path": [
+                  9,
+                  2
+                ],
+                "bound": -0.22271175179204405
+              }
+            ],
+            "delta": 0.005,
+            "validity": "Conditional on simultaneous validity of all supplied bounds",
+            "auxiliary_anchor_is_candidate": false
+          },
+          "physical_safety_established": false
+        }
+      ]
+    },
+    {
+      "panel_id": "H4_sto3g",
+      "system": "H4",
+      "basis": "sto-3g",
+      "geometry_ids": [
+        "H4_sto3g_a0p80",
+        "H4_sto3g_a0p90",
+        "H4_sto3g_a1p00",
+        "H4_sto3g_a1p10",
+        "H4_sto3g_a1p20",
+        "H4_sto3g_a1p30",
+        "H4_sto3g_a1p40",
+        "H4_sto3g_a1p60",
+        "H4_sto3g_a1p80",
+        "H4_sto3g_a2p00"
+      ],
+      "candidate_count": 10,
+      "unordered_pair_count": 45,
+      "covered_unordered_pair_count": 0,
+      "all_recorded_reference_differences_inside_bounds": false,
+      "uniform_widening_to_include_observed_reference_hartree": 0.06945679540179839,
+      "pairwise_diagnostics": [
+        {
+          "from": "H4_sto3g_a0p80",
+          "to": "H4_sto3g_a0p90",
+          "lower_hartree": 0.037412598560282895,
+          "upper_hartree": 0.040904483594492724,
+          "reference_difference_hartree": 0.03423914553047158,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a0p80",
+          "to": "H4_sto3g_a1p00",
+          "lower_hartree": 0.08576000186458632,
+          "upper_hartree": 0.0932335887300706,
+          "reference_difference_hartree": 0.07539050342186382,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a0p80",
+          "to": "H4_sto3g_a1p10",
+          "lower_hartree": 0.13916582109875275,
+          "upper_hartree": 0.15105058007977767,
+          "reference_difference_hartree": 0.11156357121222449,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a0p80",
+          "to": "H4_sto3g_a1p20",
+          "lower_hartree": 0.19414617032295434,
+          "upper_hartree": 0.2107871079582755,
+          "reference_difference_hartree": 0.12468937492115595,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a0p80",
+          "to": "H4_sto3g_a1p30",
+          "lower_hartree": 0.14318552618978542,
+          "upper_hartree": 0.15881890237682805,
+          "reference_difference_hartree": 0.10763061701230603,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a0p80",
+          "to": "H4_sto3g_a1p40",
+          "lower_hartree": 0.10471677588831696,
+          "upper_hartree": 0.11954567750293155,
+          "reference_difference_hartree": 0.08110685952846364,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a0p80",
+          "to": "H4_sto3g_a1p60",
+          "lower_hartree": 0.053966542984123844,
+          "upper_hartree": 0.06769616812878576,
+          "reference_difference_hartree": 0.037575903037069924,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a0p80",
+          "to": "H4_sto3g_a1p80",
+          "lower_hartree": 0.025496555604815896,
+          "upper_hartree": 0.03861835588068896,
+          "reference_difference_hartree": 0.011056177648807619,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a0p80",
+          "to": "H4_sto3g_a2p00",
+          "lower_hartree": 0.009772227291762192,
+          "upper_hartree": 0.02257714657457388,
+          "reference_difference_hartree": -0.003973674756272416,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a0p90",
+          "to": "H4_sto3g_a1p00",
+          "lower_hartree": 0.04834740330430343,
+          "upper_hartree": 0.05232910513557787,
+          "reference_difference_hartree": 0.04115135789139224,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a0p90",
+          "to": "H4_sto3g_a1p10",
+          "lower_hartree": 0.10175322253846986,
+          "upper_hartree": 0.11014609648528495,
+          "reference_difference_hartree": 0.0773244256817529,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a0p90",
+          "to": "H4_sto3g_a1p20",
+          "lower_hartree": 0.15673357176267144,
+          "upper_hartree": 0.16988262436378276,
+          "reference_difference_hartree": 0.09045022939068437,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a0p90",
+          "to": "H4_sto3g_a1p30",
+          "lower_hartree": 0.10577292762950252,
+          "upper_hartree": 0.11791441878233533,
+          "reference_difference_hartree": 0.07339147148183445,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a0p90",
+          "to": "H4_sto3g_a1p40",
+          "lower_hartree": 0.06730417732803406,
+          "upper_hartree": 0.07864119390843882,
+          "reference_difference_hartree": 0.046867713997992055,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a0p90",
+          "to": "H4_sto3g_a1p60",
+          "lower_hartree": 0.01655394442384095,
+          "upper_hartree": 0.026791684534293037,
+          "reference_difference_hartree": 0.0033367575065983424,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a0p90",
+          "to": "H4_sto3g_a1p80",
+          "lower_hartree": -0.011916042955466999,
+          "upper_hartree": -0.002286127713803765,
+          "reference_difference_hartree": -0.023182967881663963,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a0p90",
+          "to": "H4_sto3g_a2p00",
+          "lower_hartree": -0.027640371268520703,
+          "upper_hartree": -0.018327337019918843,
+          "reference_difference_hartree": -0.038212820286744,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p00",
+          "to": "H4_sto3g_a1p10",
+          "lower_hartree": 0.05340581923416643,
+          "upper_hartree": 0.05781699134970708,
+          "reference_difference_hartree": 0.03617306779036067,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p00",
+          "to": "H4_sto3g_a1p20",
+          "lower_hartree": 0.10838616845836802,
+          "upper_hartree": 0.1175535192282049,
+          "reference_difference_hartree": 0.04929887149929213,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p00",
+          "to": "H4_sto3g_a1p30",
+          "lower_hartree": 0.057425524325199095,
+          "upper_hartree": 0.06558531364675746,
+          "reference_difference_hartree": 0.03224011359044221,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p00",
+          "to": "H4_sto3g_a1p40",
+          "lower_hartree": 0.018956774023730638,
+          "upper_hartree": 0.026312088772860953,
+          "reference_difference_hartree": 0.005716356106599818,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p00",
+          "to": "H4_sto3g_a1p60",
+          "lower_hartree": -0.03179345888046248,
+          "upper_hartree": -0.025537420601284833,
+          "reference_difference_hartree": -0.037814600384793895,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p00",
+          "to": "H4_sto3g_a1p80",
+          "lower_hartree": -0.060263446259770426,
+          "upper_hartree": -0.054615232849381634,
+          "reference_difference_hartree": -0.0643343257730562,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p00",
+          "to": "H4_sto3g_a2p00",
+          "lower_hartree": -0.07598777457282413,
+          "upper_hartree": -0.07065644215549671,
+          "reference_difference_hartree": -0.07936417817813624,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p10",
+          "to": "H4_sto3g_a1p20",
+          "lower_hartree": 0.054980349224201586,
+          "upper_hartree": 0.059736527878497814,
+          "reference_difference_hartree": 0.01312580370893146,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p10",
+          "to": "H4_sto3g_a1p30",
+          "lower_hartree": 0.004019705091032666,
+          "upper_hartree": 0.0077683222970503785,
+          "reference_difference_hartree": -0.003932954199918459,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p10",
+          "to": "H4_sto3g_a1p40",
+          "lower_hartree": -0.03444904521043579,
+          "upper_hartree": -0.03150490257684613,
+          "reference_difference_hartree": -0.03045671168376085,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p10",
+          "to": "H4_sto3g_a1p60",
+          "lower_hartree": -0.0851992781146289,
+          "upper_hartree": -0.08335441195099191,
+          "reference_difference_hartree": -0.07398766817515456,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p10",
+          "to": "H4_sto3g_a1p80",
+          "lower_hartree": -0.11379950674628336,
+          "upper_hartree": -0.11243222419908872,
+          "reference_difference_hartree": -0.10050739356341687,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p10",
+          "to": "H4_sto3g_a2p00",
+          "lower_hartree": -0.12994285173537534,
+          "upper_hartree": -0.1284734335052038,
+          "reference_difference_hartree": -0.1155372459684969,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p20",
+          "to": "H4_sto3g_a1p30",
+          "lower_hartree": -0.051968205581447435,
+          "upper_hartree": -0.05096064413316892,
+          "reference_difference_hartree": -0.01705875790884992,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p20",
+          "to": "H4_sto3g_a1p40",
+          "lower_hartree": -0.09124143045534394,
+          "upper_hartree": -0.08942939443463738,
+          "reference_difference_hartree": -0.04358251539269231,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p20",
+          "to": "H4_sto3g_a1p60",
+          "lower_hartree": -0.14309093982948973,
+          "upper_hartree": -0.1401796273388305,
+          "reference_difference_hartree": -0.08711347188408602,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p20",
+          "to": "H4_sto3g_a1p80",
+          "lower_hartree": -0.17216875207758653,
+          "upper_hartree": -0.16864961471813844,
+          "reference_difference_hartree": -0.11363319727234833,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p20",
+          "to": "H4_sto3g_a2p00",
+          "lower_hartree": -0.1882099613837016,
+          "upper_hartree": -0.18437394303119214,
+          "reference_difference_hartree": -0.12866304967742836,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p30",
+          "to": "H4_sto3g_a1p40",
+          "lower_hartree": -0.039273224873896506,
+          "upper_hartree": -0.03846875030146846,
+          "reference_difference_hartree": -0.026523757483842392,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p30",
+          "to": "H4_sto3g_a1p60",
+          "lower_hartree": -0.09112273424804229,
+          "upper_hartree": -0.08921898320566157,
+          "reference_difference_hartree": -0.0700547139752361,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p30",
+          "to": "H4_sto3g_a1p80",
+          "lower_hartree": -0.12021844955278871,
+          "upper_hartree": -0.11768897058496952,
+          "reference_difference_hartree": -0.09657443936349841,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p30",
+          "to": "H4_sto3g_a2p00",
+          "lower_hartree": -0.1363617945418807,
+          "upper_hartree": -0.13341329889802322,
+          "reference_difference_hartree": -0.11160429176857845,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p40",
+          "to": "H4_sto3g_a1p60",
+          "lower_hartree": -0.051853340860177344,
+          "upper_hartree": -0.050750232904193116,
+          "reference_difference_hartree": -0.04353095649139371,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p40",
+          "to": "H4_sto3g_a1p80",
+          "lower_hartree": -0.0810350631662109,
+          "upper_hartree": -0.07922022028350106,
+          "reference_difference_hartree": -0.07005068187965602,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p40",
+          "to": "H4_sto3g_a2p00",
+          "lower_hartree": -0.09717840815530288,
+          "upper_hartree": -0.09494454859655477,
+          "reference_difference_hartree": -0.08508053428473605,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p60",
+          "to": "H4_sto3g_a1p80",
+          "lower_hartree": -0.029181722306033553,
+          "upper_hartree": -0.02846998737930795,
+          "reference_difference_hartree": -0.026519725388262305,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p60",
+          "to": "H4_sto3g_a2p00",
+          "lower_hartree": -0.04532506729512553,
+          "upper_hartree": -0.04419431569236165,
+          "reference_difference_hartree": -0.04154957779334234,
+          "contains_reference": false
+        },
+        {
+          "from": "H4_sto3g_a1p80",
+          "to": "H4_sto3g_a2p00",
+          "lower_hartree": -0.01614334498909198,
+          "upper_hartree": -0.015724328313053704,
+          "reference_difference_hartree": -0.015029852405080035,
+          "contains_reference": false
+        }
+      ],
+      "violated_directed_bounds": [
+        {
+          "from": "H4_sto3g_a0p90",
+          "to": "H4_sto3g_a0p80",
+          "reference_difference_hartree": -0.03423914553047158,
+          "upper_bound_hartree": -0.037412598560282895,
+          "violation_hartree": 0.003173453029811313
+        },
+        {
+          "from": "H4_sto3g_a1p00",
+          "to": "H4_sto3g_a0p80",
+          "reference_difference_hartree": -0.07539050342186382,
+          "upper_bound_hartree": -0.08576000186458632,
+          "violation_hartree": 0.010369498442722502
+        },
+        {
+          "from": "H4_sto3g_a1p00",
+          "to": "H4_sto3g_a0p90",
+          "reference_difference_hartree": -0.04115135789139224,
+          "upper_bound_hartree": -0.04834740330430343,
+          "violation_hartree": 0.0071960454129111895
+        },
+        {
+          "from": "H4_sto3g_a1p10",
+          "to": "H4_sto3g_a0p80",
+          "reference_difference_hartree": -0.11156357121222449,
+          "upper_bound_hartree": -0.13916582109875275,
+          "violation_hartree": 0.027602249886528263
+        },
+        {
+          "from": "H4_sto3g_a1p10",
+          "to": "H4_sto3g_a0p90",
+          "reference_difference_hartree": -0.0773244256817529,
+          "upper_bound_hartree": -0.10175322253846986,
+          "violation_hartree": 0.02442879685671695
+        },
+        {
+          "from": "H4_sto3g_a1p10",
+          "to": "H4_sto3g_a1p00",
+          "reference_difference_hartree": -0.03617306779036067,
+          "upper_bound_hartree": -0.05340581923416643,
+          "violation_hartree": 0.01723275144380576
+        },
+        {
+          "from": "H4_sto3g_a1p10",
+          "to": "H4_sto3g_a1p40",
+          "reference_difference_hartree": -0.03045671168376085,
+          "upper_bound_hartree": -0.03150490257684613,
+          "violation_hartree": 0.0010481908930852768
+        },
+        {
+          "from": "H4_sto3g_a1p10",
+          "to": "H4_sto3g_a1p60",
+          "reference_difference_hartree": -0.07398766817515456,
+          "upper_bound_hartree": -0.08335441195099191,
+          "violation_hartree": 0.00936674377583735
+        },
+        {
+          "from": "H4_sto3g_a1p10",
+          "to": "H4_sto3g_a1p80",
+          "reference_difference_hartree": -0.10050739356341687,
+          "upper_bound_hartree": -0.11243222419908872,
+          "violation_hartree": 0.011924830635671846
+        },
+        {
+          "from": "H4_sto3g_a1p10",
+          "to": "H4_sto3g_a2p00",
+          "reference_difference_hartree": -0.1155372459684969,
+          "upper_bound_hartree": -0.1284734335052038,
+          "violation_hartree": 0.012936187536706889
+        },
+        {
+          "from": "H4_sto3g_a1p20",
+          "to": "H4_sto3g_a0p80",
+          "reference_difference_hartree": -0.12468937492115595,
+          "upper_bound_hartree": -0.19414617032295434,
+          "violation_hartree": 0.06945679540179839
+        },
+        {
+          "from": "H4_sto3g_a1p20",
+          "to": "H4_sto3g_a0p90",
+          "reference_difference_hartree": -0.09045022939068437,
+          "upper_bound_hartree": -0.15673357176267144,
+          "violation_hartree": 0.06628334237198708
+        },
+        {
+          "from": "H4_sto3g_a1p20",
+          "to": "H4_sto3g_a1p00",
+          "reference_difference_hartree": -0.04929887149929213,
+          "upper_bound_hartree": -0.10838616845836802,
+          "violation_hartree": 0.059087296959075886
+        },
+        {
+          "from": "H4_sto3g_a1p20",
+          "to": "H4_sto3g_a1p10",
+          "reference_difference_hartree": -0.01312580370893146,
+          "upper_bound_hartree": -0.054980349224201586,
+          "violation_hartree": 0.041854545515270125
+        },
+        {
+          "from": "H4_sto3g_a1p20",
+          "to": "H4_sto3g_a1p30",
+          "reference_difference_hartree": -0.01705875790884992,
+          "upper_bound_hartree": -0.05096064413316892,
+          "violation_hartree": 0.033901886224319
+        },
+        {
+          "from": "H4_sto3g_a1p20",
+          "to": "H4_sto3g_a1p40",
+          "reference_difference_hartree": -0.04358251539269231,
+          "upper_bound_hartree": -0.08942939443463738,
+          "violation_hartree": 0.045846879041945066
+        },
+        {
+          "from": "H4_sto3g_a1p20",
+          "to": "H4_sto3g_a1p60",
+          "reference_difference_hartree": -0.08711347188408602,
+          "upper_bound_hartree": -0.1401796273388305,
+          "violation_hartree": 0.05306615545474447
+        },
+        {
+          "from": "H4_sto3g_a1p20",
+          "to": "H4_sto3g_a1p80",
+          "reference_difference_hartree": -0.11363319727234833,
+          "upper_bound_hartree": -0.16864961471813844,
+          "violation_hartree": 0.05501641744579011
+        },
+        {
+          "from": "H4_sto3g_a1p20",
+          "to": "H4_sto3g_a2p00",
+          "reference_difference_hartree": -0.12866304967742836,
+          "upper_bound_hartree": -0.18437394303119214,
+          "violation_hartree": 0.05571089335376378
+        },
+        {
+          "from": "H4_sto3g_a1p30",
+          "to": "H4_sto3g_a0p80",
+          "reference_difference_hartree": -0.10763061701230603,
+          "upper_bound_hartree": -0.14318552618978542,
+          "violation_hartree": 0.03555490917747939
+        },
+        {
+          "from": "H4_sto3g_a1p30",
+          "to": "H4_sto3g_a0p90",
+          "reference_difference_hartree": -0.07339147148183445,
+          "upper_bound_hartree": -0.10577292762950252,
+          "violation_hartree": 0.032381456147668075
+        },
+        {
+          "from": "H4_sto3g_a1p30",
+          "to": "H4_sto3g_a1p00",
+          "reference_difference_hartree": -0.03224011359044221,
+          "upper_bound_hartree": -0.057425524325199095,
+          "violation_hartree": 0.025185410734756886
+        },
+        {
+          "from": "H4_sto3g_a1p30",
+          "to": "H4_sto3g_a1p10",
+          "reference_difference_hartree": 0.003932954199918459,
+          "upper_bound_hartree": -0.004019705091032666,
+          "violation_hartree": 0.007952659290951125
+        },
+        {
+          "from": "H4_sto3g_a1p30",
+          "to": "H4_sto3g_a1p40",
+          "reference_difference_hartree": -0.026523757483842392,
+          "upper_bound_hartree": -0.03846875030146846,
+          "violation_hartree": 0.011944992817626066
+        },
+        {
+          "from": "H4_sto3g_a1p30",
+          "to": "H4_sto3g_a1p60",
+          "reference_difference_hartree": -0.0700547139752361,
+          "upper_bound_hartree": -0.08921898320566157,
+          "violation_hartree": 0.019164269230425468
+        },
+        {
+          "from": "H4_sto3g_a1p30",
+          "to": "H4_sto3g_a1p80",
+          "reference_difference_hartree": -0.09657443936349841,
+          "upper_bound_hartree": -0.11768897058496952,
+          "violation_hartree": 0.02111453122147111
+        },
+        {
+          "from": "H4_sto3g_a1p30",
+          "to": "H4_sto3g_a2p00",
+          "reference_difference_hartree": -0.11160429176857845,
+          "upper_bound_hartree": -0.13341329889802322,
+          "violation_hartree": 0.02180900712944478
+        },
+        {
+          "from": "H4_sto3g_a1p40",
+          "to": "H4_sto3g_a0p80",
+          "reference_difference_hartree": -0.08110685952846364,
+          "upper_bound_hartree": -0.10471677588831696,
+          "violation_hartree": 0.023609916359853322
+        },
+        {
+          "from": "H4_sto3g_a1p40",
+          "to": "H4_sto3g_a0p90",
+          "reference_difference_hartree": -0.046867713997992055,
+          "upper_bound_hartree": -0.06730417732803406,
+          "violation_hartree": 0.02043646333004201
+        },
+        {
+          "from": "H4_sto3g_a1p40",
+          "to": "H4_sto3g_a1p00",
+          "reference_difference_hartree": -0.005716356106599818,
+          "upper_bound_hartree": -0.018956774023730638,
+          "violation_hartree": 0.01324041791713082
+        },
+        {
+          "from": "H4_sto3g_a1p40",
+          "to": "H4_sto3g_a1p60",
+          "reference_difference_hartree": -0.04353095649139371,
+          "upper_bound_hartree": -0.050750232904193116,
+          "violation_hartree": 0.0072192764127994025
+        },
+        {
+          "from": "H4_sto3g_a1p40",
+          "to": "H4_sto3g_a1p80",
+          "reference_difference_hartree": -0.07005068187965602,
+          "upper_bound_hartree": -0.07922022028350106,
+          "violation_hartree": 0.009169538403845046
+        },
+        {
+          "from": "H4_sto3g_a1p40",
+          "to": "H4_sto3g_a2p00",
+          "reference_difference_hartree": -0.08508053428473605,
+          "upper_bound_hartree": -0.09494454859655477,
+          "violation_hartree": 0.009864014311818714
+        },
+        {
+          "from": "H4_sto3g_a1p60",
+          "to": "H4_sto3g_a0p80",
+          "reference_difference_hartree": -0.037575903037069924,
+          "upper_bound_hartree": -0.053966542984123844,
+          "violation_hartree": 0.01639063994705392
+        },
+        {
+          "from": "H4_sto3g_a1p60",
+          "to": "H4_sto3g_a0p90",
+          "reference_difference_hartree": -0.0033367575065983424,
+          "upper_bound_hartree": -0.01655394442384095,
+          "violation_hartree": 0.013217186917242607
+        },
+        {
+          "from": "H4_sto3g_a1p60",
+          "to": "H4_sto3g_a1p00",
+          "reference_difference_hartree": 0.037814600384793895,
+          "upper_bound_hartree": 0.03179345888046248,
+          "violation_hartree": 0.006021141504331418
+        },
+        {
+          "from": "H4_sto3g_a1p60",
+          "to": "H4_sto3g_a1p80",
+          "reference_difference_hartree": -0.026519725388262305,
+          "upper_bound_hartree": -0.02846998737930795,
+          "violation_hartree": 0.0019502619910456431
+        },
+        {
+          "from": "H4_sto3g_a1p60",
+          "to": "H4_sto3g_a2p00",
+          "reference_difference_hartree": -0.04154957779334234,
+          "upper_bound_hartree": -0.04419431569236165,
+          "violation_hartree": 0.0026447378990193116
+        },
+        {
+          "from": "H4_sto3g_a1p80",
+          "to": "H4_sto3g_a0p80",
+          "reference_difference_hartree": -0.011056177648807619,
+          "upper_bound_hartree": -0.025496555604815896,
+          "violation_hartree": 0.014440377956008277
+        },
+        {
+          "from": "H4_sto3g_a1p80",
+          "to": "H4_sto3g_a0p90",
+          "reference_difference_hartree": 0.023182967881663963,
+          "upper_bound_hartree": 0.011916042955466999,
+          "violation_hartree": 0.011266924926196964
+        },
+        {
+          "from": "H4_sto3g_a1p80",
+          "to": "H4_sto3g_a1p00",
+          "reference_difference_hartree": 0.0643343257730562,
+          "upper_bound_hartree": 0.060263446259770426,
+          "violation_hartree": 0.0040708795132857745
+        },
+        {
+          "from": "H4_sto3g_a1p80",
+          "to": "H4_sto3g_a2p00",
+          "reference_difference_hartree": -0.015029852405080035,
+          "upper_bound_hartree": -0.015724328313053704,
+          "violation_hartree": 0.0006944759079736684
+        },
+        {
+          "from": "H4_sto3g_a2p00",
+          "to": "H4_sto3g_a0p80",
+          "reference_difference_hartree": 0.003973674756272416,
+          "upper_bound_hartree": -0.009772227291762192,
+          "violation_hartree": 0.013745902048034608
+        },
+        {
+          "from": "H4_sto3g_a2p00",
+          "to": "H4_sto3g_a0p90",
+          "reference_difference_hartree": 0.038212820286744,
+          "upper_bound_hartree": 0.027640371268520703,
+          "violation_hartree": 0.010572449018223296
+        },
+        {
+          "from": "H4_sto3g_a2p00",
+          "to": "H4_sto3g_a1p00",
+          "reference_difference_hartree": 0.07936417817813624,
+          "upper_bound_hartree": 0.07598777457282413,
+          "violation_hartree": 0.003376403605312106
+        }
+      ],
+      "screening_diagnostics": [
+        {
+          "delta_hartree": 0.0,
+          "retained_geometry_ids": [
+            "H4_sto3g_a0p80"
+          ],
+          "reference_competitive_geometry_ids": [
+            "H4_sto3g_a2p00"
+          ],
+          "excluded_reference_competitive_geometry_ids": [
+            "H4_sto3g_a2p00"
+          ],
+          "complete_competitive_set_retained": false,
+          "conditional_certificate": {
+            "retained_nodes": [
+              0
+            ],
+            "exclusions": [
+              {
+                "candidate": 1,
+                "competitor": 0,
+                "lower_relative_gap": 0.037412598560282895,
+                "path": [
+                  1,
+                  0
+                ],
+                "bound": -0.037412598560282895
+              },
+              {
+                "candidate": 2,
+                "competitor": 0,
+                "lower_relative_gap": 0.08576000186458632,
+                "path": [
+                  2,
+                  0
+                ],
+                "bound": -0.08576000186458632
+              },
+              {
+                "candidate": 3,
+                "competitor": 0,
+                "lower_relative_gap": 0.13916582109875275,
+                "path": [
+                  3,
+                  0
+                ],
+                "bound": -0.13916582109875275
+              },
+              {
+                "candidate": 4,
+                "competitor": 0,
+                "lower_relative_gap": 0.19414617032295434,
+                "path": [
+                  4,
+                  0
+                ],
+                "bound": -0.19414617032295434
+              },
+              {
+                "candidate": 5,
+                "competitor": 0,
+                "lower_relative_gap": 0.14318552618978542,
+                "path": [
+                  5,
+                  0
+                ],
+                "bound": -0.14318552618978542
+              },
+              {
+                "candidate": 6,
+                "competitor": 0,
+                "lower_relative_gap": 0.10471677588831696,
+                "path": [
+                  6,
+                  0
+                ],
+                "bound": -0.10471677588831696
+              },
+              {
+                "candidate": 7,
+                "competitor": 0,
+                "lower_relative_gap": 0.053966542984123844,
+                "path": [
+                  7,
+                  0
+                ],
+                "bound": -0.053966542984123844
+              },
+              {
+                "candidate": 8,
+                "competitor": 0,
+                "lower_relative_gap": 0.025496555604815896,
+                "path": [
+                  8,
+                  0
+                ],
+                "bound": -0.025496555604815896
+              },
+              {
+                "candidate": 9,
+                "competitor": 0,
+                "lower_relative_gap": 0.009772227291762192,
+                "path": [
+                  9,
+                  0
+                ],
+                "bound": -0.009772227291762192
+              }
+            ],
+            "delta": 0.0,
+            "validity": "Conditional on simultaneous validity of all supplied bounds",
+            "auxiliary_anchor_is_candidate": false
+          },
+          "physical_safety_established": false
+        },
+        {
+          "delta_hartree": 0.001,
+          "retained_geometry_ids": [
+            "H4_sto3g_a0p80"
+          ],
+          "reference_competitive_geometry_ids": [
+            "H4_sto3g_a2p00"
+          ],
+          "excluded_reference_competitive_geometry_ids": [
+            "H4_sto3g_a2p00"
+          ],
+          "complete_competitive_set_retained": false,
+          "conditional_certificate": {
+            "retained_nodes": [
+              0
+            ],
+            "exclusions": [
+              {
+                "candidate": 1,
+                "competitor": 0,
+                "lower_relative_gap": 0.037412598560282895,
+                "path": [
+                  1,
+                  0
+                ],
+                "bound": -0.037412598560282895
+              },
+              {
+                "candidate": 2,
+                "competitor": 0,
+                "lower_relative_gap": 0.08576000186458632,
+                "path": [
+                  2,
+                  0
+                ],
+                "bound": -0.08576000186458632
+              },
+              {
+                "candidate": 3,
+                "competitor": 0,
+                "lower_relative_gap": 0.13916582109875275,
+                "path": [
+                  3,
+                  0
+                ],
+                "bound": -0.13916582109875275
+              },
+              {
+                "candidate": 4,
+                "competitor": 0,
+                "lower_relative_gap": 0.19414617032295434,
+                "path": [
+                  4,
+                  0
+                ],
+                "bound": -0.19414617032295434
+              },
+              {
+                "candidate": 5,
+                "competitor": 0,
+                "lower_relative_gap": 0.14318552618978542,
+                "path": [
+                  5,
+                  0
+                ],
+                "bound": -0.14318552618978542
+              },
+              {
+                "candidate": 6,
+                "competitor": 0,
+                "lower_relative_gap": 0.10471677588831696,
+                "path": [
+                  6,
+                  0
+                ],
+                "bound": -0.10471677588831696
+              },
+              {
+                "candidate": 7,
+                "competitor": 0,
+                "lower_relative_gap": 0.053966542984123844,
+                "path": [
+                  7,
+                  0
+                ],
+                "bound": -0.053966542984123844
+              },
+              {
+                "candidate": 8,
+                "competitor": 0,
+                "lower_relative_gap": 0.025496555604815896,
+                "path": [
+                  8,
+                  0
+                ],
+                "bound": -0.025496555604815896
+              },
+              {
+                "candidate": 9,
+                "competitor": 0,
+                "lower_relative_gap": 0.009772227291762192,
+                "path": [
+                  9,
+                  0
+                ],
+                "bound": -0.009772227291762192
+              }
+            ],
+            "delta": 0.001,
+            "validity": "Conditional on simultaneous validity of all supplied bounds",
+            "auxiliary_anchor_is_candidate": false
+          },
+          "physical_safety_established": false
+        },
+        {
+          "delta_hartree": 0.005,
+          "retained_geometry_ids": [
+            "H4_sto3g_a0p80"
+          ],
+          "reference_competitive_geometry_ids": [
+            "H4_sto3g_a0p80",
+            "H4_sto3g_a2p00"
+          ],
+          "excluded_reference_competitive_geometry_ids": [
+            "H4_sto3g_a2p00"
+          ],
+          "complete_competitive_set_retained": false,
+          "conditional_certificate": {
+            "retained_nodes": [
+              0
+            ],
+            "exclusions": [
+              {
+                "candidate": 1,
+                "competitor": 0,
+                "lower_relative_gap": 0.037412598560282895,
+                "path": [
+                  1,
+                  0
+                ],
+                "bound": -0.037412598560282895
+              },
+              {
+                "candidate": 2,
+                "competitor": 0,
+                "lower_relative_gap": 0.08576000186458632,
+                "path": [
+                  2,
+                  0
+                ],
+                "bound": -0.08576000186458632
+              },
+              {
+                "candidate": 3,
+                "competitor": 0,
+                "lower_relative_gap": 0.13916582109875275,
+                "path": [
+                  3,
+                  0
+                ],
+                "bound": -0.13916582109875275
+              },
+              {
+                "candidate": 4,
+                "competitor": 0,
+                "lower_relative_gap": 0.19414617032295434,
+                "path": [
+                  4,
+                  0
+                ],
+                "bound": -0.19414617032295434
+              },
+              {
+                "candidate": 5,
+                "competitor": 0,
+                "lower_relative_gap": 0.14318552618978542,
+                "path": [
+                  5,
+                  0
+                ],
+                "bound": -0.14318552618978542
+              },
+              {
+                "candidate": 6,
+                "competitor": 0,
+                "lower_relative_gap": 0.10471677588831696,
+                "path": [
+                  6,
+                  0
+                ],
+                "bound": -0.10471677588831696
+              },
+              {
+                "candidate": 7,
+                "competitor": 0,
+                "lower_relative_gap": 0.053966542984123844,
+                "path": [
+                  7,
+                  0
+                ],
+                "bound": -0.053966542984123844
+              },
+              {
+                "candidate": 8,
+                "competitor": 0,
+                "lower_relative_gap": 0.025496555604815896,
+                "path": [
+                  8,
+                  0
+                ],
+                "bound": -0.025496555604815896
+              },
+              {
+                "candidate": 9,
+                "competitor": 0,
+                "lower_relative_gap": 0.009772227291762192,
+                "path": [
+                  9,
+                  0
+                ],
+                "bound": -0.009772227291762192
+              }
+            ],
+            "delta": 0.005,
+            "validity": "Conditional on simultaneous validity of all supplied bounds",
+            "auxiliary_anchor_is_candidate": false
+          },
+          "physical_safety_established": false
+        }
+      ]
+    },
+    {
+      "panel_id": "H2O2_sto3g",
+      "system": "H2O2",
+      "basis": "sto-3g",
+      "geometry_ids": [
+        "H2O2_sto3g_phi0p00",
+        "H2O2_sto3g_phi15p00",
+        "H2O2_sto3g_phi30p00",
+        "H2O2_sto3g_phi45p00",
+        "H2O2_sto3g_phi60p00",
+        "H2O2_sto3g_phi75p00",
+        "H2O2_sto3g_phi90p00",
+        "H2O2_sto3g_phi105p00",
+        "H2O2_sto3g_phi120p00",
+        "H2O2_sto3g_phi135p00",
+        "H2O2_sto3g_phi150p00",
+        "H2O2_sto3g_phi165p00",
+        "H2O2_sto3g_phi180p00"
+      ],
+      "candidate_count": 13,
+      "unordered_pair_count": 78,
+      "covered_unordered_pair_count": 11,
+      "all_recorded_reference_differences_inside_bounds": false,
+      "uniform_widening_to_include_observed_reference_hartree": 0.0011079950168380037,
+      "pairwise_diagnostics": [
+        {
+          "from": "H2O2_sto3g_phi0p00",
+          "to": "H2O2_sto3g_phi15p00",
+          "lower_hartree": -0.0009546399377313719,
+          "upper_hartree": -0.0009232566179093737,
+          "reference_difference_hartree": -0.0008745584460143618,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi0p00",
+          "to": "H2O2_sto3g_phi30p00",
+          "lower_hartree": -0.003454019430904509,
+          "upper_hartree": -0.0033453704798773742,
+          "reference_difference_hartree": -0.0031604493585462023,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi0p00",
+          "to": "H2O2_sto3g_phi45p00",
+          "lower_hartree": -0.006652229317126057,
+          "upper_hartree": -0.006457170724416983,
+          "reference_difference_hartree": -0.006073889407019806,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi0p00",
+          "to": "H2O2_sto3g_phi60p00",
+          "lower_hartree": -0.009703671194870367,
+          "upper_hartree": -0.00944771757218632,
+          "reference_difference_hartree": -0.008839710498079967,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi0p00",
+          "to": "H2O2_sto3g_phi75p00",
+          "lower_hartree": -0.012083307756938666,
+          "upper_hartree": -0.01181410112701542,
+          "reference_difference_hartree": -0.01099441553071756,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi0p00",
+          "to": "H2O2_sto3g_phi90p00",
+          "lower_hartree": -0.013634319008730245,
+          "upper_hartree": -0.013407135364900569,
+          "reference_difference_hartree": -0.012423010106829224,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi0p00",
+          "to": "H2O2_sto3g_phi105p00",
+          "lower_hartree": -0.014455810316661655,
+          "upper_hartree": -0.01432023020342399,
+          "reference_difference_hartree": -0.013239053405698087,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi0p00",
+          "to": "H2O2_sto3g_phi120p00",
+          "lower_hartree": -0.014796232250091634,
+          "upper_hartree": -0.014748981617202617,
+          "reference_difference_hartree": -0.013640986600364613,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi0p00",
+          "to": "H2O2_sto3g_phi135p00",
+          "lower_hartree": -0.014925298603174042,
+          "upper_hartree": -0.014766527647282146,
+          "reference_difference_hartree": -0.013812446813432189,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi0p00",
+          "to": "H2O2_sto3g_phi150p00",
+          "lower_hartree": -0.014924639524906524,
+          "upper_hartree": -0.014655439549130733,
+          "reference_difference_hartree": -0.013878284678128239,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi0p00",
+          "to": "H2O2_sto3g_phi165p00",
+          "lower_hartree": -0.014891684498138602,
+          "upper_hartree": -0.014545493988237013,
+          "reference_difference_hartree": -0.013902715471857618,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi0p00",
+          "to": "H2O2_sto3g_phi180p00",
+          "lower_hartree": -0.014875747646414084,
+          "upper_hartree": -0.014501930366833449,
+          "reference_difference_hartree": -0.013909264199156723,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi15p00",
+          "to": "H2O2_sto3g_phi30p00",
+          "lower_hartree": -0.0024993794931731372,
+          "upper_hartree": -0.0024221138619680005,
+          "reference_difference_hartree": -0.0022858909125318405,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi15p00",
+          "to": "H2O2_sto3g_phi45p00",
+          "lower_hartree": -0.005697589379394685,
+          "upper_hartree": -0.005533914106507609,
+          "reference_difference_hartree": -0.005199330961005444,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi15p00",
+          "to": "H2O2_sto3g_phi60p00",
+          "lower_hartree": -0.008749031257138995,
+          "upper_hartree": -0.008524460954276947,
+          "reference_difference_hartree": -0.007965152052065605,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi15p00",
+          "to": "H2O2_sto3g_phi75p00",
+          "lower_hartree": -0.011128667819207294,
+          "upper_hartree": -0.010890844509106046,
+          "reference_difference_hartree": -0.010119857084703199,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi15p00",
+          "to": "H2O2_sto3g_phi90p00",
+          "lower_hartree": -0.012679679070998873,
+          "upper_hartree": -0.012483878746991195,
+          "reference_difference_hartree": -0.011548451660814862,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi15p00",
+          "to": "H2O2_sto3g_phi105p00",
+          "lower_hartree": -0.013501170378930283,
+          "upper_hartree": -0.013396973585514615,
+          "reference_difference_hartree": -0.012364494959683725,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi15p00",
+          "to": "H2O2_sto3g_phi120p00",
+          "lower_hartree": -0.013863377972199942,
+          "upper_hartree": -0.013804718941941019,
+          "reference_difference_hartree": -0.012766428154350251,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi15p00",
+          "to": "H2O2_sto3g_phi135p00",
+          "lower_hartree": -0.01399244432528235,
+          "upper_hartree": -0.013811887709550774,
+          "reference_difference_hartree": -0.012937888367417827,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi15p00",
+          "to": "H2O2_sto3g_phi150p00",
+          "lower_hartree": -0.013991785247014832,
+          "upper_hartree": -0.013700799611399361,
+          "reference_difference_hartree": -0.013003726232113877,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi15p00",
+          "to": "H2O2_sto3g_phi165p00",
+          "lower_hartree": -0.01395883022024691,
+          "upper_hartree": -0.01359085405050564,
+          "reference_difference_hartree": -0.013028157025843257,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi15p00",
+          "to": "H2O2_sto3g_phi180p00",
+          "lower_hartree": -0.013942893368522391,
+          "upper_hartree": -0.013547290429102077,
+          "reference_difference_hartree": -0.013034705753142362,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi30p00",
+          "to": "H2O2_sto3g_phi45p00",
+          "lower_hartree": -0.003198209886221548,
+          "upper_hartree": -0.0031118002445396087,
+          "reference_difference_hartree": -0.0029134400484736034,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi30p00",
+          "to": "H2O2_sto3g_phi60p00",
+          "lower_hartree": -0.006249651763965858,
+          "upper_hartree": -0.006102347092308946,
+          "reference_difference_hartree": -0.0056792611395337644,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi30p00",
+          "to": "H2O2_sto3g_phi75p00",
+          "lower_hartree": -0.008629288326034157,
+          "upper_hartree": -0.008468730647138045,
+          "reference_difference_hartree": -0.007833966172171358,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi30p00",
+          "to": "H2O2_sto3g_phi90p00",
+          "lower_hartree": -0.010180299577825735,
+          "upper_hartree": -0.010061764885023194,
+          "reference_difference_hartree": -0.009262560748283022,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi30p00",
+          "to": "H2O2_sto3g_phi105p00",
+          "lower_hartree": -0.011003894723103258,
+          "upper_hartree": -0.010974859723546615,
+          "reference_difference_hartree": -0.010078604047151885,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi30p00",
+          "to": "H2O2_sto3g_phi120p00",
+          "lower_hartree": -0.011417677324345732,
+          "upper_hartree": -0.011305339448767882,
+          "reference_difference_hartree": -0.01048053724181841,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi30p00",
+          "to": "H2O2_sto3g_phi135p00",
+          "lower_hartree": -0.01154679677540571,
+          "upper_hartree": -0.011312508216377637,
+          "reference_difference_hartree": -0.010651997454885986,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi30p00",
+          "to": "H2O2_sto3g_phi150p00",
+          "lower_hartree": -0.011557217507544237,
+          "upper_hartree": -0.011201420118226224,
+          "reference_difference_hartree": -0.010717835319582036,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi30p00",
+          "to": "H2O2_sto3g_phi165p00",
+          "lower_hartree": -0.011531161927337052,
+          "upper_hartree": -0.011091474557332504,
+          "reference_difference_hartree": -0.010742266113311416,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi30p00",
+          "to": "H2O2_sto3g_phi180p00",
+          "lower_hartree": -0.011517550327141635,
+          "upper_hartree": -0.01104791093592894,
+          "reference_difference_hartree": -0.010748814840610521,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi45p00",
+          "to": "H2O2_sto3g_phi60p00",
+          "lower_hartree": -0.0030514418777443097,
+          "upper_hartree": -0.0029905468477693375,
+          "reference_difference_hartree": -0.002765821091060161,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi45p00",
+          "to": "H2O2_sto3g_phi75p00",
+          "lower_hartree": -0.005431078439812609,
+          "upper_hartree": -0.0053569304025984366,
+          "reference_difference_hartree": -0.004920526123697755,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi45p00",
+          "to": "H2O2_sto3g_phi90p00",
+          "lower_hartree": -0.0069820896916041875,
+          "upper_hartree": -0.006949964640483586,
+          "reference_difference_hartree": -0.0063491206998094185,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi45p00",
+          "to": "H2O2_sto3g_phi105p00",
+          "lower_hartree": -0.007866483777490885,
+          "upper_hartree": -0.007803580999535598,
+          "reference_difference_hartree": -0.007165163998678281,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi45p00",
+          "to": "H2O2_sto3g_phi120p00",
+          "lower_hartree": -0.008291810892785634,
+          "upper_hartree": -0.008107129562546334,
+          "reference_difference_hartree": -0.007567097193344807,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi45p00",
+          "to": "H2O2_sto3g_phi135p00",
+          "lower_hartree": -0.008434996530866101,
+          "upper_hartree": -0.008114298330156089,
+          "reference_difference_hartree": -0.007738557406412383,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi45p00",
+          "to": "H2O2_sto3g_phi150p00",
+          "lower_hartree": -0.008445417263004629,
+          "upper_hartree": -0.008003210232004676,
+          "reference_difference_hartree": -0.007804395271108433,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi45p00",
+          "to": "H2O2_sto3g_phi165p00",
+          "lower_hartree": -0.008419361682797444,
+          "upper_hartree": -0.007893264671110956,
+          "reference_difference_hartree": -0.007828826064837813,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi45p00",
+          "to": "H2O2_sto3g_phi180p00",
+          "lower_hartree": -0.008405750082602026,
+          "upper_hartree": -0.007849701049707392,
+          "reference_difference_hartree": -0.007835374792136918,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi60p00",
+          "to": "H2O2_sto3g_phi75p00",
+          "lower_hartree": -0.002379636562068299,
+          "upper_hartree": -0.002366383554829099,
+          "reference_difference_hartree": -0.002154705032637594,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi60p00",
+          "to": "H2O2_sto3g_phi90p00",
+          "lower_hartree": -0.003959417792714248,
+          "upper_hartree": -0.003930647813859878,
+          "reference_difference_hartree": -0.0035832996087492575,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi60p00",
+          "to": "H2O2_sto3g_phi105p00",
+          "lower_hartree": -0.004872512631237669,
+          "upper_hartree": -0.004752139121791288,
+          "reference_difference_hartree": -0.00439934290761812,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi60p00",
+          "to": "H2O2_sto3g_phi120p00",
+          "lower_hartree": -0.005301264045016296,
+          "upper_hartree": -0.005055687684802024,
+          "reference_difference_hartree": -0.004801276102284646,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi60p00",
+          "to": "H2O2_sto3g_phi135p00",
+          "lower_hartree": -0.005444449683096764,
+          "upper_hartree": -0.005062856452411779,
+          "reference_difference_hartree": -0.004972736315352222,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi60p00",
+          "to": "H2O2_sto3g_phi150p00",
+          "lower_hartree": -0.005454870415235291,
+          "upper_hartree": -0.004951768354260366,
+          "reference_difference_hartree": -0.005038574180048272,
+          "contains_reference": true
+        },
+        {
+          "from": "H2O2_sto3g_phi60p00",
+          "to": "H2O2_sto3g_phi165p00",
+          "lower_hartree": -0.005428814835028106,
+          "upper_hartree": -0.004841822793366646,
+          "reference_difference_hartree": -0.005063004973777652,
+          "contains_reference": true
+        },
+        {
+          "from": "H2O2_sto3g_phi60p00",
+          "to": "H2O2_sto3g_phi180p00",
+          "lower_hartree": -0.005415203234832688,
+          "upper_hartree": -0.004798259171963082,
+          "reference_difference_hartree": -0.005069553701076757,
+          "contains_reference": true
+        },
+        {
+          "from": "H2O2_sto3g_phi75p00",
+          "to": "H2O2_sto3g_phi90p00",
+          "lower_hartree": -0.0015930342378851492,
+          "upper_hartree": -0.0015510112517915786,
+          "reference_difference_hartree": -0.0014285945761116636,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi75p00",
+          "to": "H2O2_sto3g_phi105p00",
+          "lower_hartree": -0.0025061290764085697,
+          "upper_hartree": -0.0023725025597229887,
+          "reference_difference_hartree": -0.0022446378749805262,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi75p00",
+          "to": "H2O2_sto3g_phi120p00",
+          "lower_hartree": -0.002934880490187197,
+          "upper_hartree": -0.0026760511227337247,
+          "reference_difference_hartree": -0.0026465710696470524,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi75p00",
+          "to": "H2O2_sto3g_phi135p00",
+          "lower_hartree": -0.0030780661282676647,
+          "upper_hartree": -0.00268321989034348,
+          "reference_difference_hartree": -0.002818031282714628,
+          "contains_reference": true
+        },
+        {
+          "from": "H2O2_sto3g_phi75p00",
+          "to": "H2O2_sto3g_phi150p00",
+          "lower_hartree": -0.003088486860406192,
+          "upper_hartree": -0.0025721317921920672,
+          "reference_difference_hartree": -0.002883869147410678,
+          "contains_reference": true
+        },
+        {
+          "from": "H2O2_sto3g_phi75p00",
+          "to": "H2O2_sto3g_phi165p00",
+          "lower_hartree": -0.0030624312801990072,
+          "upper_hartree": -0.0024621862312983467,
+          "reference_difference_hartree": -0.002908299941140058,
+          "contains_reference": true
+        },
+        {
+          "from": "H2O2_sto3g_phi75p00",
+          "to": "H2O2_sto3g_phi180p00",
+          "lower_hartree": -0.0030488196800035894,
+          "upper_hartree": -0.0024186226098947827,
+          "reference_difference_hartree": -0.002914848668439163,
+          "contains_reference": true
+        },
+        {
+          "from": "H2O2_sto3g_phi90p00",
+          "to": "H2O2_sto3g_phi105p00",
+          "lower_hartree": -0.0009130948385234205,
+          "upper_hartree": -0.0008214913079314101,
+          "reference_difference_hartree": -0.0008160432988688626,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi90p00",
+          "to": "H2O2_sto3g_phi120p00",
+          "lower_hartree": -0.001341846252302048,
+          "upper_hartree": -0.001125039870942146,
+          "reference_difference_hartree": -0.0012179764935353887,
+          "contains_reference": true
+        },
+        {
+          "from": "H2O2_sto3g_phi90p00",
+          "to": "H2O2_sto3g_phi135p00",
+          "lower_hartree": -0.0014850318903825155,
+          "upper_hartree": -0.0011322086385519015,
+          "reference_difference_hartree": -0.0013894367066029645,
+          "contains_reference": true
+        },
+        {
+          "from": "H2O2_sto3g_phi90p00",
+          "to": "H2O2_sto3g_phi150p00",
+          "lower_hartree": -0.001495452622521043,
+          "upper_hartree": -0.0010211205404004886,
+          "reference_difference_hartree": -0.0014552745712990145,
+          "contains_reference": true
+        },
+        {
+          "from": "H2O2_sto3g_phi90p00",
+          "to": "H2O2_sto3g_phi165p00",
+          "lower_hartree": -0.001469397042313858,
+          "upper_hartree": -0.0009111749795067681,
+          "reference_difference_hartree": -0.0014797053650283942,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi90p00",
+          "to": "H2O2_sto3g_phi180p00",
+          "lower_hartree": -0.0014557854421184402,
+          "upper_hartree": -0.0008676113581032041,
+          "reference_difference_hartree": -0.0014862540923274992,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi105p00",
+          "to": "H2O2_sto3g_phi120p00",
+          "lower_hartree": -0.00042875141377862747,
+          "upper_hartree": -0.00030354856301073596,
+          "reference_difference_hartree": -0.0004019331946665261,
+          "contains_reference": true
+        },
+        {
+          "from": "H2O2_sto3g_phi105p00",
+          "to": "H2O2_sto3g_phi135p00",
+          "lower_hartree": -0.0005719370518590949,
+          "upper_hartree": -0.00031071733062049134,
+          "reference_difference_hartree": -0.0005733934077341019,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi105p00",
+          "to": "H2O2_sto3g_phi150p00",
+          "lower_hartree": -0.0005823577839976224,
+          "upper_hartree": -0.0001996292324690785,
+          "reference_difference_hartree": -0.0006392312724301519,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi105p00",
+          "to": "H2O2_sto3g_phi165p00",
+          "lower_hartree": -0.0005563022037904375,
+          "upper_hartree": -8.968367157535795e-05,
+          "reference_difference_hartree": -0.0006636620661595316,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi105p00",
+          "to": "H2O2_sto3g_phi180p00",
+          "lower_hartree": -0.0005426906035950196,
+          "upper_hartree": -4.612005017179399e-05,
+          "reference_difference_hartree": -0.0006702107934586365,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi120p00",
+          "to": "H2O2_sto3g_phi135p00",
+          "lower_hartree": -0.00014318563808046747,
+          "upper_hartree": -7.168767609755378e-06,
+          "reference_difference_hartree": -0.00017146021306757575,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi120p00",
+          "to": "H2O2_sto3g_phi150p00",
+          "lower_hartree": -0.00015360637021899493,
+          "upper_hartree": 0.00010391933054165747,
+          "reference_difference_hartree": -0.00023729807776362577,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi120p00",
+          "to": "H2O2_sto3g_phi165p00",
+          "lower_hartree": -0.00012755079001181002,
+          "upper_hartree": 0.000213864891435378,
+          "reference_difference_hartree": -0.0002617288714930055,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi120p00",
+          "to": "H2O2_sto3g_phi180p00",
+          "lower_hartree": -0.00011393918981639217,
+          "upper_hartree": 0.00025742851283894197,
+          "reference_difference_hartree": -0.00026827759879211044,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi135p00",
+          "to": "H2O2_sto3g_phi150p00",
+          "lower_hartree": -1.0420732138527455e-05,
+          "upper_hartree": 0.00011108809815141285,
+          "reference_difference_hartree": -6.583786469605002e-05,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi135p00",
+          "to": "H2O2_sto3g_phi165p00",
+          "lower_hartree": 1.5634848068657448e-05,
+          "upper_hartree": 0.0002210336590451334,
+          "reference_difference_hartree": -9.026865842542975e-05,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi135p00",
+          "to": "H2O2_sto3g_phi180p00",
+          "lower_hartree": 2.9246448264075298e-05,
+          "upper_hartree": 0.00026459728044869735,
+          "reference_difference_hartree": -9.681738572453469e-05,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi150p00",
+          "to": "H2O2_sto3g_phi165p00",
+          "lower_hartree": 2.6055580207184903e-05,
+          "upper_hartree": 0.00010994556089372054,
+          "reference_difference_hartree": -2.443079372937973e-05,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi150p00",
+          "to": "H2O2_sto3g_phi180p00",
+          "lower_hartree": 3.966718040260275e-05,
+          "upper_hartree": 0.0001535091822972845,
+          "reference_difference_hartree": -3.097952102848467e-05,
+          "contains_reference": false
+        },
+        {
+          "from": "H2O2_sto3g_phi165p00",
+          "to": "H2O2_sto3g_phi180p00",
+          "lower_hartree": 1.361160019541785e-05,
+          "upper_hartree": 4.356362140356396e-05,
+          "reference_difference_hartree": -6.5487272991049394e-06,
+          "contains_reference": false
+        }
+      ],
+      "violated_directed_bounds": [
+        {
+          "from": "H2O2_sto3g_phi0p00",
+          "to": "H2O2_sto3g_phi15p00",
+          "reference_difference_hartree": -0.0008745584460143618,
+          "upper_bound_hartree": -0.0009232566179093737,
+          "violation_hartree": 4.869817189501191e-05
+        },
+        {
+          "from": "H2O2_sto3g_phi0p00",
+          "to": "H2O2_sto3g_phi30p00",
+          "reference_difference_hartree": -0.0031604493585462023,
+          "upper_bound_hartree": -0.0033453704798773742,
+          "violation_hartree": 0.0001849211213311719
+        },
+        {
+          "from": "H2O2_sto3g_phi0p00",
+          "to": "H2O2_sto3g_phi45p00",
+          "reference_difference_hartree": -0.006073889407019806,
+          "upper_bound_hartree": -0.006457170724416983,
+          "violation_hartree": 0.0003832813173971772
+        },
+        {
+          "from": "H2O2_sto3g_phi0p00",
+          "to": "H2O2_sto3g_phi60p00",
+          "reference_difference_hartree": -0.008839710498079967,
+          "upper_bound_hartree": -0.00944771757218632,
+          "violation_hartree": 0.0006080070741063537
+        },
+        {
+          "from": "H2O2_sto3g_phi0p00",
+          "to": "H2O2_sto3g_phi75p00",
+          "reference_difference_hartree": -0.01099441553071756,
+          "upper_bound_hartree": -0.01181410112701542,
+          "violation_hartree": 0.0008196855962978589
+        },
+        {
+          "from": "H2O2_sto3g_phi0p00",
+          "to": "H2O2_sto3g_phi90p00",
+          "reference_difference_hartree": -0.012423010106829224,
+          "upper_bound_hartree": -0.013407135364900569,
+          "violation_hartree": 0.0009841252580713444
+        },
+        {
+          "from": "H2O2_sto3g_phi0p00",
+          "to": "H2O2_sto3g_phi105p00",
+          "reference_difference_hartree": -0.013239053405698087,
+          "upper_bound_hartree": -0.01432023020342399,
+          "violation_hartree": 0.0010811767977259024
+        },
+        {
+          "from": "H2O2_sto3g_phi0p00",
+          "to": "H2O2_sto3g_phi120p00",
+          "reference_difference_hartree": -0.013640986600364613,
+          "upper_bound_hartree": -0.014748981617202617,
+          "violation_hartree": 0.0011079950168380037
+        },
+        {
+          "from": "H2O2_sto3g_phi0p00",
+          "to": "H2O2_sto3g_phi135p00",
+          "reference_difference_hartree": -0.013812446813432189,
+          "upper_bound_hartree": -0.014766527647282146,
+          "violation_hartree": 0.0009540808338499573
+        },
+        {
+          "from": "H2O2_sto3g_phi0p00",
+          "to": "H2O2_sto3g_phi150p00",
+          "reference_difference_hartree": -0.013878284678128239,
+          "upper_bound_hartree": -0.014655439549130733,
+          "violation_hartree": 0.0007771548710024945
+        },
+        {
+          "from": "H2O2_sto3g_phi0p00",
+          "to": "H2O2_sto3g_phi165p00",
+          "reference_difference_hartree": -0.013902715471857618,
+          "upper_bound_hartree": -0.014545493988237013,
+          "violation_hartree": 0.0006427785163793942
+        },
+        {
+          "from": "H2O2_sto3g_phi0p00",
+          "to": "H2O2_sto3g_phi180p00",
+          "reference_difference_hartree": -0.013909264199156723,
+          "upper_bound_hartree": -0.014501930366833449,
+          "violation_hartree": 0.0005926661676767253
+        },
+        {
+          "from": "H2O2_sto3g_phi15p00",
+          "to": "H2O2_sto3g_phi30p00",
+          "reference_difference_hartree": -0.0022858909125318405,
+          "upper_bound_hartree": -0.0024221138619680005,
+          "violation_hartree": 0.00013622294943615998
+        },
+        {
+          "from": "H2O2_sto3g_phi15p00",
+          "to": "H2O2_sto3g_phi45p00",
+          "reference_difference_hartree": -0.005199330961005444,
+          "upper_bound_hartree": -0.005533914106507609,
+          "violation_hartree": 0.0003345831455021653
+        },
+        {
+          "from": "H2O2_sto3g_phi15p00",
+          "to": "H2O2_sto3g_phi60p00",
+          "reference_difference_hartree": -0.007965152052065605,
+          "upper_bound_hartree": -0.008524460954276947,
+          "violation_hartree": 0.0005593089022113418
+        },
+        {
+          "from": "H2O2_sto3g_phi15p00",
+          "to": "H2O2_sto3g_phi75p00",
+          "reference_difference_hartree": -0.010119857084703199,
+          "upper_bound_hartree": -0.010890844509106046,
+          "violation_hartree": 0.000770987424402847
+        },
+        {
+          "from": "H2O2_sto3g_phi15p00",
+          "to": "H2O2_sto3g_phi90p00",
+          "reference_difference_hartree": -0.011548451660814862,
+          "upper_bound_hartree": -0.012483878746991195,
+          "violation_hartree": 0.0009354270861763325
+        },
+        {
+          "from": "H2O2_sto3g_phi15p00",
+          "to": "H2O2_sto3g_phi105p00",
+          "reference_difference_hartree": -0.012364494959683725,
+          "upper_bound_hartree": -0.013396973585514615,
+          "violation_hartree": 0.0010324786258308905
+        },
+        {
+          "from": "H2O2_sto3g_phi15p00",
+          "to": "H2O2_sto3g_phi120p00",
+          "reference_difference_hartree": -0.012766428154350251,
+          "upper_bound_hartree": -0.013804718941941019,
+          "violation_hartree": 0.0010382907875907676
+        },
+        {
+          "from": "H2O2_sto3g_phi15p00",
+          "to": "H2O2_sto3g_phi135p00",
+          "reference_difference_hartree": -0.012937888367417827,
+          "upper_bound_hartree": -0.013811887709550774,
+          "violation_hartree": 0.0008739993421329473
+        },
+        {
+          "from": "H2O2_sto3g_phi15p00",
+          "to": "H2O2_sto3g_phi150p00",
+          "reference_difference_hartree": -0.013003726232113877,
+          "upper_bound_hartree": -0.013700799611399361,
+          "violation_hartree": 0.0006970733792854844
+        },
+        {
+          "from": "H2O2_sto3g_phi15p00",
+          "to": "H2O2_sto3g_phi165p00",
+          "reference_difference_hartree": -0.013028157025843257,
+          "upper_bound_hartree": -0.01359085405050564,
+          "violation_hartree": 0.0005626970246623841
+        },
+        {
+          "from": "H2O2_sto3g_phi15p00",
+          "to": "H2O2_sto3g_phi180p00",
+          "reference_difference_hartree": -0.013034705753142362,
+          "upper_bound_hartree": -0.013547290429102077,
+          "violation_hartree": 0.0005125846759597152
+        },
+        {
+          "from": "H2O2_sto3g_phi30p00",
+          "to": "H2O2_sto3g_phi45p00",
+          "reference_difference_hartree": -0.0029134400484736034,
+          "upper_bound_hartree": -0.0031118002445396087,
+          "violation_hartree": 0.0001983601960660053
+        },
+        {
+          "from": "H2O2_sto3g_phi30p00",
+          "to": "H2O2_sto3g_phi60p00",
+          "reference_difference_hartree": -0.0056792611395337644,
+          "upper_bound_hartree": -0.006102347092308946,
+          "violation_hartree": 0.0004230859527751818
+        },
+        {
+          "from": "H2O2_sto3g_phi30p00",
+          "to": "H2O2_sto3g_phi75p00",
+          "reference_difference_hartree": -0.007833966172171358,
+          "upper_bound_hartree": -0.008468730647138045,
+          "violation_hartree": 0.000634764474966687
+        },
+        {
+          "from": "H2O2_sto3g_phi30p00",
+          "to": "H2O2_sto3g_phi90p00",
+          "reference_difference_hartree": -0.009262560748283022,
+          "upper_bound_hartree": -0.010061764885023194,
+          "violation_hartree": 0.0007992041367401725
+        },
+        {
+          "from": "H2O2_sto3g_phi30p00",
+          "to": "H2O2_sto3g_phi105p00",
+          "reference_difference_hartree": -0.010078604047151885,
+          "upper_bound_hartree": -0.010974859723546615,
+          "violation_hartree": 0.0008962556763947305
+        },
+        {
+          "from": "H2O2_sto3g_phi30p00",
+          "to": "H2O2_sto3g_phi120p00",
+          "reference_difference_hartree": -0.01048053724181841,
+          "upper_bound_hartree": -0.011305339448767882,
+          "violation_hartree": 0.0008248022069494709
+        },
+        {
+          "from": "H2O2_sto3g_phi30p00",
+          "to": "H2O2_sto3g_phi135p00",
+          "reference_difference_hartree": -0.010651997454885986,
+          "upper_bound_hartree": -0.011312508216377637,
+          "violation_hartree": 0.0006605107614916506
+        },
+        {
+          "from": "H2O2_sto3g_phi30p00",
+          "to": "H2O2_sto3g_phi150p00",
+          "reference_difference_hartree": -0.010717835319582036,
+          "upper_bound_hartree": -0.011201420118226224,
+          "violation_hartree": 0.0004835847986441877
+        },
+        {
+          "from": "H2O2_sto3g_phi30p00",
+          "to": "H2O2_sto3g_phi165p00",
+          "reference_difference_hartree": -0.010742266113311416,
+          "upper_bound_hartree": -0.011091474557332504,
+          "violation_hartree": 0.0003492084440210874
+        },
+        {
+          "from": "H2O2_sto3g_phi30p00",
+          "to": "H2O2_sto3g_phi180p00",
+          "reference_difference_hartree": -0.010748814840610521,
+          "upper_bound_hartree": -0.01104791093592894,
+          "violation_hartree": 0.0002990960953184185
+        },
+        {
+          "from": "H2O2_sto3g_phi45p00",
+          "to": "H2O2_sto3g_phi60p00",
+          "reference_difference_hartree": -0.002765821091060161,
+          "upper_bound_hartree": -0.0029905468477693375,
+          "violation_hartree": 0.0002247257567091765
+        },
+        {
+          "from": "H2O2_sto3g_phi45p00",
+          "to": "H2O2_sto3g_phi75p00",
+          "reference_difference_hartree": -0.004920526123697755,
+          "upper_bound_hartree": -0.0053569304025984366,
+          "violation_hartree": 0.0004364042789006817
+        },
+        {
+          "from": "H2O2_sto3g_phi45p00",
+          "to": "H2O2_sto3g_phi90p00",
+          "reference_difference_hartree": -0.0063491206998094185,
+          "upper_bound_hartree": -0.006949964640483586,
+          "violation_hartree": 0.0006008439406741672
+        },
+        {
+          "from": "H2O2_sto3g_phi45p00",
+          "to": "H2O2_sto3g_phi105p00",
+          "reference_difference_hartree": -0.007165163998678281,
+          "upper_bound_hartree": -0.007803580999535598,
+          "violation_hartree": 0.0006384170008573165
+        },
+        {
+          "from": "H2O2_sto3g_phi45p00",
+          "to": "H2O2_sto3g_phi120p00",
+          "reference_difference_hartree": -0.007567097193344807,
+          "upper_bound_hartree": -0.008107129562546334,
+          "violation_hartree": 0.0005400323692015263
+        },
+        {
+          "from": "H2O2_sto3g_phi45p00",
+          "to": "H2O2_sto3g_phi135p00",
+          "reference_difference_hartree": -0.007738557406412383,
+          "upper_bound_hartree": -0.008114298330156089,
+          "violation_hartree": 0.00037574092374370593
+        },
+        {
+          "from": "H2O2_sto3g_phi45p00",
+          "to": "H2O2_sto3g_phi150p00",
+          "reference_difference_hartree": -0.007804395271108433,
+          "upper_bound_hartree": -0.008003210232004676,
+          "violation_hartree": 0.00019881496089624306
+        },
+        {
+          "from": "H2O2_sto3g_phi45p00",
+          "to": "H2O2_sto3g_phi165p00",
+          "reference_difference_hartree": -0.007828826064837813,
+          "upper_bound_hartree": -0.007893264671110956,
+          "violation_hartree": 6.44386062731428e-05
+        },
+        {
+          "from": "H2O2_sto3g_phi45p00",
+          "to": "H2O2_sto3g_phi180p00",
+          "reference_difference_hartree": -0.007835374792136918,
+          "upper_bound_hartree": -0.007849701049707392,
+          "violation_hartree": 1.43262575704739e-05
+        },
+        {
+          "from": "H2O2_sto3g_phi60p00",
+          "to": "H2O2_sto3g_phi75p00",
+          "reference_difference_hartree": -0.002154705032637594,
+          "upper_bound_hartree": -0.002366383554829099,
+          "violation_hartree": 0.00021167852219150518
+        },
+        {
+          "from": "H2O2_sto3g_phi60p00",
+          "to": "H2O2_sto3g_phi90p00",
+          "reference_difference_hartree": -0.0035832996087492575,
+          "upper_bound_hartree": -0.003930647813859878,
+          "violation_hartree": 0.00034734820511062026
+        },
+        {
+          "from": "H2O2_sto3g_phi60p00",
+          "to": "H2O2_sto3g_phi105p00",
+          "reference_difference_hartree": -0.00439934290761812,
+          "upper_bound_hartree": -0.004752139121791288,
+          "violation_hartree": 0.00035279621417316775
+        },
+        {
+          "from": "H2O2_sto3g_phi60p00",
+          "to": "H2O2_sto3g_phi120p00",
+          "reference_difference_hartree": -0.004801276102284646,
+          "upper_bound_hartree": -0.005055687684802024,
+          "violation_hartree": 0.0002544115825173776
+        },
+        {
+          "from": "H2O2_sto3g_phi60p00",
+          "to": "H2O2_sto3g_phi135p00",
+          "reference_difference_hartree": -0.004972736315352222,
+          "upper_bound_hartree": -0.005062856452411779,
+          "violation_hartree": 9.012013705955724e-05
+        },
+        {
+          "from": "H2O2_sto3g_phi75p00",
+          "to": "H2O2_sto3g_phi90p00",
+          "reference_difference_hartree": -0.0014285945761116636,
+          "upper_bound_hartree": -0.0015510112517915786,
+          "violation_hartree": 0.000122416675679915
+        },
+        {
+          "from": "H2O2_sto3g_phi75p00",
+          "to": "H2O2_sto3g_phi105p00",
+          "reference_difference_hartree": -0.0022446378749805262,
+          "upper_bound_hartree": -0.0023725025597229887,
+          "violation_hartree": 0.0001278646847424625
+        },
+        {
+          "from": "H2O2_sto3g_phi75p00",
+          "to": "H2O2_sto3g_phi120p00",
+          "reference_difference_hartree": -0.0026465710696470524,
+          "upper_bound_hartree": -0.0026760511227337247,
+          "violation_hartree": 2.9480053086672342e-05
+        },
+        {
+          "from": "H2O2_sto3g_phi90p00",
+          "to": "H2O2_sto3g_phi105p00",
+          "reference_difference_hartree": -0.0008160432988688626,
+          "upper_bound_hartree": -0.0008214913079314101,
+          "violation_hartree": 5.448009062547499e-06
+        },
+        {
+          "from": "H2O2_sto3g_phi135p00",
+          "to": "H2O2_sto3g_phi105p00",
+          "reference_difference_hartree": 0.0005733934077341019,
+          "upper_bound_hartree": 0.0005719370518590949,
+          "violation_hartree": 1.4563558750069205e-06
+        },
+        {
+          "from": "H2O2_sto3g_phi135p00",
+          "to": "H2O2_sto3g_phi120p00",
+          "reference_difference_hartree": 0.00017146021306757575,
+          "upper_bound_hartree": 0.00014318563808046747,
+          "violation_hartree": 2.827457498710828e-05
+        },
+        {
+          "from": "H2O2_sto3g_phi150p00",
+          "to": "H2O2_sto3g_phi105p00",
+          "reference_difference_hartree": 0.0006392312724301519,
+          "upper_bound_hartree": 0.0005823577839976224,
+          "violation_hartree": 5.6873488432529484e-05
+        },
+        {
+          "from": "H2O2_sto3g_phi150p00",
+          "to": "H2O2_sto3g_phi120p00",
+          "reference_difference_hartree": 0.00023729807776362577,
+          "upper_bound_hartree": 0.00015360637021899493,
+          "violation_hartree": 8.369170754463084e-05
+        },
+        {
+          "from": "H2O2_sto3g_phi150p00",
+          "to": "H2O2_sto3g_phi135p00",
+          "reference_difference_hartree": 6.583786469605002e-05,
+          "upper_bound_hartree": 1.0420732138527455e-05,
+          "violation_hartree": 5.5417132557522564e-05
+        },
+        {
+          "from": "H2O2_sto3g_phi165p00",
+          "to": "H2O2_sto3g_phi90p00",
+          "reference_difference_hartree": 0.0014797053650283942,
+          "upper_bound_hartree": 0.001469397042313858,
+          "violation_hartree": 1.0308322714536189e-05
+        },
+        {
+          "from": "H2O2_sto3g_phi165p00",
+          "to": "H2O2_sto3g_phi105p00",
+          "reference_difference_hartree": 0.0006636620661595316,
+          "upper_bound_hartree": 0.0005563022037904375,
+          "violation_hartree": 0.00010735986236909412
+        },
+        {
+          "from": "H2O2_sto3g_phi165p00",
+          "to": "H2O2_sto3g_phi120p00",
+          "reference_difference_hartree": 0.0002617288714930055,
+          "upper_bound_hartree": 0.00012755079001181002,
+          "violation_hartree": 0.00013417808148119548
+        },
+        {
+          "from": "H2O2_sto3g_phi165p00",
+          "to": "H2O2_sto3g_phi135p00",
+          "reference_difference_hartree": 9.026865842542975e-05,
+          "upper_bound_hartree": -1.5634848068657448e-05,
+          "violation_hartree": 0.0001059035064940872
+        },
+        {
+          "from": "H2O2_sto3g_phi165p00",
+          "to": "H2O2_sto3g_phi150p00",
+          "reference_difference_hartree": 2.443079372937973e-05,
+          "upper_bound_hartree": -2.6055580207184903e-05,
+          "violation_hartree": 5.048637393656463e-05
+        },
+        {
+          "from": "H2O2_sto3g_phi180p00",
+          "to": "H2O2_sto3g_phi90p00",
+          "reference_difference_hartree": 0.0014862540923274992,
+          "upper_bound_hartree": 0.0014557854421184402,
+          "violation_hartree": 3.046865020905898e-05
+        },
+        {
+          "from": "H2O2_sto3g_phi180p00",
+          "to": "H2O2_sto3g_phi105p00",
+          "reference_difference_hartree": 0.0006702107934586365,
+          "upper_bound_hartree": 0.0005426906035950196,
+          "violation_hartree": 0.0001275201898636169
+        },
+        {
+          "from": "H2O2_sto3g_phi180p00",
+          "to": "H2O2_sto3g_phi120p00",
+          "reference_difference_hartree": 0.00026827759879211044,
+          "upper_bound_hartree": 0.00011393918981639217,
+          "violation_hartree": 0.00015433840897571827
+        },
+        {
+          "from": "H2O2_sto3g_phi180p00",
+          "to": "H2O2_sto3g_phi135p00",
+          "reference_difference_hartree": 9.681738572453469e-05,
+          "upper_bound_hartree": -2.9246448264075298e-05,
+          "violation_hartree": 0.00012606383398860999
+        },
+        {
+          "from": "H2O2_sto3g_phi180p00",
+          "to": "H2O2_sto3g_phi150p00",
+          "reference_difference_hartree": 3.097952102848467e-05,
+          "upper_bound_hartree": -3.966718040260275e-05,
+          "violation_hartree": 7.064670143108742e-05
+        },
+        {
+          "from": "H2O2_sto3g_phi180p00",
+          "to": "H2O2_sto3g_phi165p00",
+          "reference_difference_hartree": 6.5487272991049394e-06,
+          "upper_bound_hartree": -1.361160019541785e-05,
+          "violation_hartree": 2.016032749452279e-05
+        }
+      ],
+      "screening_diagnostics": [
+        {
+          "delta_hartree": 0.0,
+          "retained_geometry_ids": [
+            "H2O2_sto3g_phi135p00",
+            "H2O2_sto3g_phi150p00"
+          ],
+          "reference_competitive_geometry_ids": [
+            "H2O2_sto3g_phi180p00"
+          ],
+          "excluded_reference_competitive_geometry_ids": [
+            "H2O2_sto3g_phi180p00"
+          ],
+          "complete_competitive_set_retained": false,
+          "conditional_certificate": {
+            "retained_nodes": [
+              9,
+              10
+            ],
+            "exclusions": [
+              {
+                "candidate": 0,
+                "competitor": 9,
+                "lower_relative_gap": 0.014766527647282146,
+                "path": [
+                  0,
+                  9
+                ],
+                "bound": -0.014766527647282146
+              },
+              {
+                "candidate": 1,
+                "competitor": 9,
+                "lower_relative_gap": 0.013811887709550774,
+                "path": [
+                  1,
+                  9
+                ],
+                "bound": -0.013811887709550774
+              },
+              {
+                "candidate": 2,
+                "competitor": 9,
+                "lower_relative_gap": 0.011312508216377637,
+                "path": [
+                  2,
+                  9
+                ],
+                "bound": -0.011312508216377637
+              },
+              {
+                "candidate": 3,
+                "competitor": 9,
+                "lower_relative_gap": 0.008114298330156089,
+                "path": [
+                  3,
+                  9
+                ],
+                "bound": -0.008114298330156089
+              },
+              {
+                "candidate": 4,
+                "competitor": 9,
+                "lower_relative_gap": 0.005062856452411779,
+                "path": [
+                  4,
+                  9
+                ],
+                "bound": -0.005062856452411779
+              },
+              {
+                "candidate": 5,
+                "competitor": 9,
+                "lower_relative_gap": 0.00268321989034348,
+                "path": [
+                  5,
+                  9
+                ],
+                "bound": -0.00268321989034348
+              },
+              {
+                "candidate": 6,
+                "competitor": 9,
+                "lower_relative_gap": 0.0011322086385519015,
+                "path": [
+                  6,
+                  9
+                ],
+                "bound": -0.0011322086385519015
+              },
+              {
+                "candidate": 7,
+                "competitor": 9,
+                "lower_relative_gap": 0.00031071733062049134,
+                "path": [
+                  7,
+                  9
+                ],
+                "bound": -0.00031071733062049134
+              },
+              {
+                "candidate": 8,
+                "competitor": 9,
+                "lower_relative_gap": 7.168767609755378e-06,
+                "path": [
+                  8,
+                  9
+                ],
+                "bound": -7.168767609755378e-06
+              },
+              {
+                "candidate": 11,
+                "competitor": 10,
+                "lower_relative_gap": 2.6055580207184903e-05,
+                "path": [
+                  11,
+                  10
+                ],
+                "bound": -2.6055580207184903e-05
+              },
+              {
+                "candidate": 12,
+                "competitor": 10,
+                "lower_relative_gap": 3.966718040260275e-05,
+                "path": [
+                  12,
+                  10
+                ],
+                "bound": -3.966718040260275e-05
+              }
+            ],
+            "delta": 0.0,
+            "validity": "Conditional on simultaneous validity of all supplied bounds",
+            "auxiliary_anchor_is_candidate": false
+          },
+          "physical_safety_established": false
+        },
+        {
+          "delta_hartree": 0.001,
+          "retained_geometry_ids": [
+            "H2O2_sto3g_phi105p00",
+            "H2O2_sto3g_phi120p00",
+            "H2O2_sto3g_phi135p00",
+            "H2O2_sto3g_phi150p00",
+            "H2O2_sto3g_phi165p00",
+            "H2O2_sto3g_phi180p00"
+          ],
+          "reference_competitive_geometry_ids": [
+            "H2O2_sto3g_phi105p00",
+            "H2O2_sto3g_phi120p00",
+            "H2O2_sto3g_phi135p00",
+            "H2O2_sto3g_phi150p00",
+            "H2O2_sto3g_phi165p00",
+            "H2O2_sto3g_phi180p00"
+          ],
+          "excluded_reference_competitive_geometry_ids": [],
+          "complete_competitive_set_retained": true,
+          "conditional_certificate": {
+            "retained_nodes": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "exclusions": [
+              {
+                "candidate": 0,
+                "competitor": 9,
+                "lower_relative_gap": 0.014766527647282146,
+                "path": [
+                  0,
+                  9
+                ],
+                "bound": -0.014766527647282146
+              },
+              {
+                "candidate": 1,
+                "competitor": 9,
+                "lower_relative_gap": 0.013811887709550774,
+                "path": [
+                  1,
+                  9
+                ],
+                "bound": -0.013811887709550774
+              },
+              {
+                "candidate": 2,
+                "competitor": 9,
+                "lower_relative_gap": 0.011312508216377637,
+                "path": [
+                  2,
+                  9
+                ],
+                "bound": -0.011312508216377637
+              },
+              {
+                "candidate": 3,
+                "competitor": 9,
+                "lower_relative_gap": 0.008114298330156089,
+                "path": [
+                  3,
+                  9
+                ],
+                "bound": -0.008114298330156089
+              },
+              {
+                "candidate": 4,
+                "competitor": 9,
+                "lower_relative_gap": 0.005062856452411779,
+                "path": [
+                  4,
+                  9
+                ],
+                "bound": -0.005062856452411779
+              },
+              {
+                "candidate": 5,
+                "competitor": 9,
+                "lower_relative_gap": 0.00268321989034348,
+                "path": [
+                  5,
+                  9
+                ],
+                "bound": -0.00268321989034348
+              },
+              {
+                "candidate": 6,
+                "competitor": 9,
+                "lower_relative_gap": 0.0011322086385519015,
+                "path": [
+                  6,
+                  9
+                ],
+                "bound": -0.0011322086385519015
+              }
+            ],
+            "delta": 0.001,
+            "validity": "Conditional on simultaneous validity of all supplied bounds",
+            "auxiliary_anchor_is_candidate": false
+          },
+          "physical_safety_established": false
+        },
+        {
+          "delta_hartree": 0.005,
+          "retained_geometry_ids": [
+            "H2O2_sto3g_phi75p00",
+            "H2O2_sto3g_phi90p00",
+            "H2O2_sto3g_phi105p00",
+            "H2O2_sto3g_phi120p00",
+            "H2O2_sto3g_phi135p00",
+            "H2O2_sto3g_phi150p00",
+            "H2O2_sto3g_phi165p00",
+            "H2O2_sto3g_phi180p00"
+          ],
+          "reference_competitive_geometry_ids": [
+            "H2O2_sto3g_phi75p00",
+            "H2O2_sto3g_phi90p00",
+            "H2O2_sto3g_phi105p00",
+            "H2O2_sto3g_phi120p00",
+            "H2O2_sto3g_phi135p00",
+            "H2O2_sto3g_phi150p00",
+            "H2O2_sto3g_phi165p00",
+            "H2O2_sto3g_phi180p00"
+          ],
+          "excluded_reference_competitive_geometry_ids": [],
+          "complete_competitive_set_retained": true,
+          "conditional_certificate": {
+            "retained_nodes": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "exclusions": [
+              {
+                "candidate": 0,
+                "competitor": 9,
+                "lower_relative_gap": 0.014766527647282146,
+                "path": [
+                  0,
+                  9
+                ],
+                "bound": -0.014766527647282146
+              },
+              {
+                "candidate": 1,
+                "competitor": 9,
+                "lower_relative_gap": 0.013811887709550774,
+                "path": [
+                  1,
+                  9
+                ],
+                "bound": -0.013811887709550774
+              },
+              {
+                "candidate": 2,
+                "competitor": 9,
+                "lower_relative_gap": 0.011312508216377637,
+                "path": [
+                  2,
+                  9
+                ],
+                "bound": -0.011312508216377637
+              },
+              {
+                "candidate": 3,
+                "competitor": 9,
+                "lower_relative_gap": 0.008114298330156089,
+                "path": [
+                  3,
+                  9
+                ],
+                "bound": -0.008114298330156089
+              },
+              {
+                "candidate": 4,
+                "competitor": 9,
+                "lower_relative_gap": 0.005062856452411779,
+                "path": [
+                  4,
+                  9
+                ],
+                "bound": -0.005062856452411779
+              }
+            ],
+            "delta": 0.005,
+            "validity": "Conditional on simultaneous validity of all supplied bounds",
+            "auxiliary_anchor_is_candidate": false
+          },
+          "physical_safety_established": false
+        }
+      ]
+    }
+  ],
+  "input_sha256": "3779bf115393f317370136b7faca8ef12a7a2b6979a0c8a50d94fafab19fe5cd",
+  "analysis_source_sha256": "859e8bdcb30c703f393ea635f8e964ef41a7bab0230f4a8b827d87a8503cc14a",
+  "analysis_protocol_sha256": "f16d76c4978da33d621cb1b9b80a9816975f50d61ffd0ec58010e4c99049507e"
+}

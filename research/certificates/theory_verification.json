@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "seed": 20261129,
+  "random_feasible_graphs": 160,
+  "independent_LP_candidate_feasibility_comparisons": 832,
+  "explicit_possible_energy_witnesses_checked": 351,
+  "additional_checks": [
+    "first-query gauge invariance",
+    "global energy-origin shift invariance",
+    "adaptive query retention safety conditional on initial bounds",
+    "full-query exact set",
+    "negative-cycle rejection",
+    "auxiliary anchor exclusion",
+    "inclusive tolerance boundary",
+    "unique-query accounting"
+  ],
+  "interpretation": "Numerical validation of an implementation of standard difference-constraint theory, not new chemistry or empirical uncertainty calibration"
+}

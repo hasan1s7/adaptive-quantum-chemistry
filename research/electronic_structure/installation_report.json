@@ -1,0 +1,192 @@
+{
+  "version": "1",
+  "pip_version": "25.0.1",
+  "install": [
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/45/c7/4e9bd6d02276c0f2b54ba9c15183eeae14b5efc283f6be7323c1ce7531f0/pyscf-2.15.1-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "archive_info": {
+          "hash": "sha256=29503e09014b2e71770ccefec33d7d558fe71b5d4fb1a2ab745c7e534857d5e4",
+          "hashes": {
+            "sha256": "29503e09014b2e71770ccefec33d7d558fe71b5d4fb1a2ab745c7e534857d5e4"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "pyscf",
+        "version": "2.15.1",
+        "dynamic": [
+          "license-file"
+        ],
+        "summary": "PySCF: Python-based Simulations of Chemistry Framework",
+        "description": "<div align=\"left\">\n  <img src=\"https://github.com/pyscf/pyscf-doc/blob/master/logo/pyscf-logo.png\" height=\"80px\"/>\n</div>\n\nPython-based Simulations of Chemistry Framework\n-----------------------------------------------\n[![Build Status](https://github.com/pyscf/pyscf/workflows/CI/badge.svg)](https://github.com/pyscf/pyscf/actions?query=workflow%3ACI)\n[![codecov](https://codecov.io/gh/pyscf/pyscf/branch/master/graph/badge.svg)](https://codecov.io/gh/pyscf/pyscf)\n\n2026-11-05\n\n* [Stable release 2.15.1](https://github.com/pyscf/pyscf/releases/tag/v2.15.1)\n* [Changelog](../master/CHANGELOG)\n* [Documentation](http://www.pyscf.org)\n* [Installation](#installation)\n* [Features](../master/FEATURES)\n* [News](https://pyscf.org/news.html): **3rd PySCF Developers Meeting!**\n\n\n# Installation\n\n* Install stable release:\n\n        pip install pyscf\n\n* New features developed in recent years are available in the pyscf-forge package:\n\n        pip install pyscf-forge\n\n* Certain modules are maintained as extensions of PySCF, such as dispersion,\n  dmrgscf, fciqmc, icmpspt, properties, semiempirical, shciscf ... (more on\n  https://github.com/pyscf) can be installed using pip:\n\n        pip install pyscf[all]\n\n  An individual extension can be installed:\n\n        pip install pyscf[dispersion]\n\n* More details of custom installation can be found in\n  [installation manual](http://pyscf.org/user/install.html#build-from-source)\n\n\n# Citing PySCF\n\n## Base PySCF\nThe following paper should be cited in publications utilizing the PySCF program package:\n\n[The Python simulations of chemistry framework: 10 years of an open-source quantum chemistry project](https://doi.org/10.1063/5.0337441),\nQiming Sun, Matthew R Hermes, Xiaojie Wu, Huanchen Zhai, Xing Zhang, Abdelrahman M. Ahmed, Juan José Aucar, Oliver J. Backhouse, Samragni Banerjee, Peng Bao, Nikolay A. Bogdanov, Kyle Bystrom, Frédéric Chapoton, Ning-Yuan Chen, Ivan Yu. Chernyshov, Helen S. Clifford, Sander Cohen-Janes, Zhi-Hao Cui, Yann D. Damour, Nike Dattani, Linus Bjarne Dittmer, Sebastian Ehlert, Janus Juul Eriksen, Francesco A. Evangelista, Simon A. Ewing, Ardavan Farahvash, Kevin Focke, Yang Gao, Kevin E. Gasperich, Nathan Gillispie, Jonas Greiner, Matthew R. Hennefarth, Jan Hermann, Christopher Hillenbrand, Joonatan Huhtasalo, Basil Ibrahim, Bhavnesh Jangid, Alireza Nejati Javaremi, Andrew J. Jenkins, Yu Jin, Daniel S. King, Derk Pieter Kooi, Jo S. Kurian, Henrik R. Larsson, Bryan Tak Gwong Lau, Seunghoon Lee, Susi Lehtola, Chenghan Li, Hao Li, Jiachen Li, Rui Li, Shuhang Li, Aleksandr O. Lykhin, Ankit Mahajan, Nastasia Mauger, Pablo del Mazo-Sevillano, Jonathan Moussa, Kousuke Nakano, Verena A. Neufeld, Linqing Peng, Hung Q. Pham, Peter Pinski, Pavel Pokhilko, Zhichen Pu, Yubing Qian, Stephen Jon Quiton, Wanja T. Schulze, Thais R. Scott, Aniruddha Seal, James D. Serna, James E. T. Smith, Kori E. Smyser, Terrence Stahl, Chong Sun, Kevin J. Sung, Egor Trushin, Shiv Upadhyay, Ethan A. Vo, Thijs Vogels, Shirong Wang, Tai Wang, Xiao Wang, Xubo Wang, Yuanheng Wang, Mark Williamson, Junjie Yang, Hong-Zhou Ye, Chia-Nan Yeh, Haiyang Yu, Jincheng Yu, Victor Wen-zhe Yu, Chaoqun Zhang, Dayou Zhang, Yichi Zhang, Zijun Zhao, Zehao Zhou, Andrew J. Zhu, Tianyu Zhu, Timothy C. Berkelbach, Laura Gagliardi , Sandeep Sharma, Alexander Sokolov, Garnet Kin-Lic Chan,\n*J. Chem. Phys.*, **165**, 102502 (2026). doi:[10.1063/5.0337441](https://doi.org/10.1063/5.0337441)\n\n## Density functional calculations\n\nAs PySCF does not implement density functionals, instead employing external libraries to handle their evaluation, these libraries should also be cited in publications employing PySCF for density functional calculations.\n\nIf your calculation employed Libxc, cite\n\n[Recent developments in libxc — A comprehensive library of functionals for density functional theory](https://doi.org/10.1016/j.softx.2017.11.002),\nSusi Lehtola, Conrad Steigemann, Micael J.T. Oliveira, and Miguel A.L. Marques,\n*SoftwareX* **7**, 1 (2018). doi:[10.1016/j.softx.2017.11.002](https://doi.org/10.1016/j.softx.2017.11.002)\n\nIf your calculation employed XCFun, cite\n\n[Arbitrary-order density functional response theory from automatic differentiation](https://doi.org/10.1021/ct100117s),\nUlf Ekström, Lucas Visscher, Radovan Bast, Andreas J. Thorvaldsen, and Kenneth Ruud,\n*J. Chem. Theory Comput.* **6**, 1971 (2010). doi:[10.1021/ct100117s](https://doi.org/10.1021/ct100117s)\n\n# Bug reports and feature requests\n\nPlease submit tickets on the [issues](https://github.com/pyscf/pyscf/issues) page.\n\n",
+        "description_content_type": "text/markdown",
+        "author_email": "Qiming Sun <osirpt.sun@gmail.com>",
+        "maintainer_email": "Qiming Sun <osirpt.sun@gmail.com>",
+        "license": "Apache-2.0",
+        "license_file": [
+          "LICENSE",
+          "NOTICE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Intended Audience :: Science/Research",
+          "Intended Audience :: Developers",
+          "License :: OSI Approved :: Apache Software License",
+          "Programming Language :: C",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 3.9",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Topic :: Software Development",
+          "Topic :: Scientific/Engineering",
+          "Operating System :: POSIX",
+          "Operating System :: Unix",
+          "Operating System :: MacOS",
+          "Operating System :: Microsoft :: Windows"
+        ],
+        "requires_dist": [
+          "numpy!=1.16,!=1.17,>=1.13",
+          "scipy>=1.6.0",
+          "h5py>=2.7",
+          "setuptools",
+          "psutil; sys_platform == \"win32\"",
+          "pyscf-forge; extra == \"forge\"",
+          "pyberny>=0.6.2; extra == \"geomopt\"",
+          "geometric>=0.9.7.2; extra == \"geomopt\"",
+          "pyscf-qsdopt; extra == \"geomopt\"",
+          "pyscf-doci; extra == \"doci\"",
+          "pyscf-properties; extra == \"properties\"",
+          "pyscf-semiempirical; extra == \"semiempirical\"",
+          "cppe; extra == \"cppe\"",
+          "pyqmc; extra == \"pyqmc\"",
+          "basis-set-exchange; extra == \"bse\"",
+          "pyscf-dispersion>=1.7.0; extra == \"dispersion\"",
+          "coupled-cluster-py; extra == \"ccpy\"",
+          "trexio; extra == \"trexio\"",
+          "pyscf[bse,ccpy,cppe,dispersion,doci,forge,geomopt,properties,pyqmc,semiempirical,trexio]; extra == \"all\"",
+          "pyscf-cornell-shci; extra == \"cornell-shci\"",
+          "pyscf-fciqmc; extra == \"fciqmcscf\"",
+          "pyscf-tblis; extra == \"tblis\"",
+          "pyscf-shciscf; extra == \"shciscf\""
+        ],
+        "requires_python": ">=3.9",
+        "project_url": [
+          "Homepage, http://www.pyscf.org",
+          "Repository, https://github.com/pyscf/pyscf",
+          "Documentation, http://www.pyscf.org"
+        ],
+        "provides_extra": [
+          "forge",
+          "geomopt",
+          "doci",
+          "properties",
+          "semiempirical",
+          "cppe",
+          "pyqmc",
+          "bse",
+          "dispersion",
+          "ccpy",
+          "trexio",
+          "all",
+          "cornell-shci",
+          "fciqmcscf",
+          "tblis",
+          "shciscf"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/9e/e9/1a19e42cd43cc1365e127db6aae85e1c671da1d9a5d746f4d34a50edb577/h5py-3.16.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+        "archive_info": {
+          "hash": "sha256=dfc21898ff025f1e8e67e194965a95a8d4754f452f83454538f98f8a3fcb207e",
+          "hashes": {
+            "sha256": "dfc21898ff025f1e8e67e194965a95a8d4754f452f83454538f98f8a3fcb207e"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "h5py",
+        "version": "3.16.0",
+        "dynamic": [
+          "license-file",
+          "requires-dist"
+        ],
+        "summary": "Read and write HDF5 files from Python",
+        "description": "The h5py package provides both a high- and low-level interface to the HDF5\nlibrary from Python. The low-level interface is intended to be a complete\nwrapping of the HDF5 API, while the high-level component supports  access to\nHDF5 files, datasets and groups using established Python and NumPy concepts.\n\nA strong emphasis on automatic conversion between Python (Numpy) datatypes and\ndata structures and their HDF5 equivalents vastly simplifies the process of\nreading and writing data from Python.\n\nWheels are provided for several popular platforms, with an included copy of\nthe HDF5 library (usually the latest version when h5py is released).\n\nYou can also `build h5py from source\n<https://docs.h5py.org/en/stable/build.html#source-installation>`_\nwith any HDF5 stable release from version 1.10.4 onwards, although naturally new\nHDF5 versions released after this version of h5py may not work.\nOdd-numbered minor versions of HDF5 (e.g. 1.13) are experimental, and may not\nbe supported.\n",
+        "description_content_type": "text/x-rst",
+        "author_email": "Andrew Collette <andrew.collette@gmail.com>",
+        "maintainer_email": "Thomas Kluyver <thomas@kluyver.me.uk>, Thomas A Caswell <tcaswell@bnl.gov>",
+        "license_expression": "BSD-3-Clause",
+        "license_file": [
+          "LICENSE",
+          "lzf/LICENSE.txt",
+          "licenses/hdf5.txt",
+          "licenses/license.txt",
+          "licenses/pytables.txt",
+          "licenses/python.txt",
+          "licenses/stdint.txt"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Intended Audience :: Developers",
+          "Intended Audience :: Information Technology",
+          "Intended Audience :: Science/Research",
+          "Operating System :: Unix",
+          "Operating System :: POSIX :: Linux",
+          "Operating System :: MacOS :: MacOS X",
+          "Operating System :: Microsoft :: Windows",
+          "Programming Language :: Cython",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Programming Language :: Python :: Free Threading :: 1 - Unstable",
+          "Programming Language :: Python :: Implementation :: CPython",
+          "Topic :: Scientific/Engineering",
+          "Topic :: Database",
+          "Topic :: Software Development :: Libraries :: Python Modules"
+        ],
+        "requires_dist": [
+          "numpy>=1.21.2"
+        ],
+        "requires_python": ">=3.10",
+        "project_url": [
+          "Homepage, https://www.h5py.org/",
+          "Source, https://github.com/h5py/h5py",
+          "Documentation, https://docs.h5py.org/en/stable/",
+          "Release notes, https://docs.h5py.org/en/stable/whatsnew/index.html",
+          "Discussion forum, https://forum.hdfgroup.org/c/hdf5/h5py"
+        ]
+      }
+    }
+  ],
+  "environment": {
+    "implementation_name": "cpython",
+    "implementation_version": "3.12.14",
+    "os_name": "posix",
+    "platform_machine": "x86_64",
+    "platform_release": "6.18.57",
+    "platform_system": "Linux",
+    "platform_version": "#1 SMP Tue Oct 20 21:56:04 UTC 2026",
+    "python_full_version": "3.12.14",
+    "platform_python_implementation": "CPython",
+    "python_version": "3.12",
+    "sys_platform": "linux"
+  }
+}

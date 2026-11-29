@@ -1,0 +1,1817 @@
+{
+  "b3lyp_convention": "PySCF B3LYP alias resolves to LibXC402, Gaussian-style B3LYP; distinct from B3LYP5/VWN5 alias. Exact library/version/ID retained.",
+  "claims_excluded": [
+    "chemical accuracy from STO-3G",
+    "complete-basis truth",
+    "experimental validation",
+    "MLIP validation",
+    "novel discovery of static correlation",
+    "calibrated confidence from the DFT envelope",
+    "guaranteed computational savings"
+  ],
+  "code_sha256": "8405913c07ef67568ed0c178d4e6adc995900e409fe2a634bf2f6c86d55f0874",
+  "fci_protocol": {
+    "conv_tol": 1e-12,
+    "conv_tol_residual": 1e-09,
+    "diagnostics": [
+      "spin_square",
+      "natural occupation spectrum",
+      "CI vector norm",
+      "explicit Hamiltonian residual norm"
+    ],
+    "max_cycle": 300,
+    "max_space": 40,
+    "orbital_basis": "Complete selected RHF molecular-orbital space",
+    "solver": "direct_spin0.FCI"
+  },
+  "frozen_utc": "2026-11-29T03:42:17.449967+00:00",
+  "functional_definitions": {
+    "B3LYP": {
+      "hybrid_coefficient": 0.2,
+      "input_string": "B3LYP",
+      "libxc_terms": [
+        [
+          402,
+          1.0
+        ]
+      ],
+      "parsed_hybrid_tuple": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "PBE": {
+      "hybrid_coefficient": 0.0,
+      "input_string": "PBE",
+      "libxc_terms": [
+        [
+          101,
+          1.0
+        ],
+        [
+          130,
+          1.0
+        ]
+      ],
+      "parsed_hybrid_tuple": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "PBE0": {
+      "hybrid_coefficient": 0.25,
+      "input_string": "PBE0",
+      "libxc_terms": [
+        [
+          406,
+          1.0
+        ]
+      ],
+      "parsed_hybrid_tuple": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "geometries": [
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            -0.25
+          ]
+        ],
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            0.25
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-H distance",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 0.5,
+      "geometry_id": "H2_sto3g_R0p50",
+      "panel_id": "H2_sto3g",
+      "spin": 0,
+      "system": "H2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            -0.3
+          ]
+        ],
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            0.3
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-H distance",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 0.6,
+      "geometry_id": "H2_sto3g_R0p60",
+      "panel_id": "H2_sto3g",
+      "spin": 0,
+      "system": "H2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            -0.37
+          ]
+        ],
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            0.37
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-H distance",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 0.74,
+      "geometry_id": "H2_sto3g_R0p74",
+      "panel_id": "H2_sto3g",
+      "spin": 0,
+      "system": "H2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            -0.45
+          ]
+        ],
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            0.45
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-H distance",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 0.9,
+      "geometry_id": "H2_sto3g_R0p90",
+      "panel_id": "H2_sto3g",
+      "spin": 0,
+      "system": "H2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            -0.55
+          ]
+        ],
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            0.55
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-H distance",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 1.1,
+      "geometry_id": "H2_sto3g_R1p10",
+      "panel_id": "H2_sto3g",
+      "spin": 0,
+      "system": "H2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            -0.65
+          ]
+        ],
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            0.65
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-H distance",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 1.3,
+      "geometry_id": "H2_sto3g_R1p30",
+      "panel_id": "H2_sto3g",
+      "spin": 0,
+      "system": "H2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            -0.8
+          ]
+        ],
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            0.8
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-H distance",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 1.6,
+      "geometry_id": "H2_sto3g_R1p60",
+      "panel_id": "H2_sto3g",
+      "spin": 0,
+      "system": "H2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-H distance",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 2.0,
+      "geometry_id": "H2_sto3g_R2p00",
+      "panel_id": "H2_sto3g",
+      "spin": 0,
+      "system": "H2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            -1.25
+          ]
+        ],
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            1.25
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-H distance",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 2.5,
+      "geometry_id": "H2_sto3g_R2p50",
+      "panel_id": "H2_sto3g",
+      "spin": 0,
+      "system": "H2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            -1.5
+          ]
+        ],
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            1.5
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-H distance",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 3.0,
+      "geometry_id": "H2_sto3g_R3p00",
+      "panel_id": "H2_sto3g",
+      "spin": 0,
+      "system": "H2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            -0.25
+          ]
+        ],
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            0.25
+          ]
+        ]
+      ],
+      "basis": "cc-pvdz",
+      "charge": 0,
+      "coordinate_name": "H-H distance",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 0.5,
+      "geometry_id": "H2_ccpvdz_R0p50",
+      "panel_id": "H2_ccpvdz",
+      "spin": 0,
+      "system": "H2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            -0.3
+          ]
+        ],
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            0.3
+          ]
+        ]
+      ],
+      "basis": "cc-pvdz",
+      "charge": 0,
+      "coordinate_name": "H-H distance",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 0.6,
+      "geometry_id": "H2_ccpvdz_R0p60",
+      "panel_id": "H2_ccpvdz",
+      "spin": 0,
+      "system": "H2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            -0.37
+          ]
+        ],
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            0.37
+          ]
+        ]
+      ],
+      "basis": "cc-pvdz",
+      "charge": 0,
+      "coordinate_name": "H-H distance",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 0.74,
+      "geometry_id": "H2_ccpvdz_R0p74",
+      "panel_id": "H2_ccpvdz",
+      "spin": 0,
+      "system": "H2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            -0.45
+          ]
+        ],
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            0.45
+          ]
+        ]
+      ],
+      "basis": "cc-pvdz",
+      "charge": 0,
+      "coordinate_name": "H-H distance",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 0.9,
+      "geometry_id": "H2_ccpvdz_R0p90",
+      "panel_id": "H2_ccpvdz",
+      "spin": 0,
+      "system": "H2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            -0.55
+          ]
+        ],
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            0.55
+          ]
+        ]
+      ],
+      "basis": "cc-pvdz",
+      "charge": 0,
+      "coordinate_name": "H-H distance",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 1.1,
+      "geometry_id": "H2_ccpvdz_R1p10",
+      "panel_id": "H2_ccpvdz",
+      "spin": 0,
+      "system": "H2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            -0.65
+          ]
+        ],
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            0.65
+          ]
+        ]
+      ],
+      "basis": "cc-pvdz",
+      "charge": 0,
+      "coordinate_name": "H-H distance",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 1.3,
+      "geometry_id": "H2_ccpvdz_R1p30",
+      "panel_id": "H2_ccpvdz",
+      "spin": 0,
+      "system": "H2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            -0.8
+          ]
+        ],
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            0.8
+          ]
+        ]
+      ],
+      "basis": "cc-pvdz",
+      "charge": 0,
+      "coordinate_name": "H-H distance",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 1.6,
+      "geometry_id": "H2_ccpvdz_R1p60",
+      "panel_id": "H2_ccpvdz",
+      "spin": 0,
+      "system": "H2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "basis": "cc-pvdz",
+      "charge": 0,
+      "coordinate_name": "H-H distance",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 2.0,
+      "geometry_id": "H2_ccpvdz_R2p00",
+      "panel_id": "H2_ccpvdz",
+      "spin": 0,
+      "system": "H2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            -1.25
+          ]
+        ],
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            1.25
+          ]
+        ]
+      ],
+      "basis": "cc-pvdz",
+      "charge": 0,
+      "coordinate_name": "H-H distance",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 2.5,
+      "geometry_id": "H2_ccpvdz_R2p50",
+      "panel_id": "H2_ccpvdz",
+      "spin": 0,
+      "system": "H2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            -1.5
+          ]
+        ],
+        [
+          "H",
+          [
+            0.0,
+            0.0,
+            1.5
+          ]
+        ]
+      ],
+      "basis": "cc-pvdz",
+      "charge": 0,
+      "coordinate_name": "H-H distance",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 3.0,
+      "geometry_id": "H2_ccpvdz_R3p00",
+      "panel_id": "H2_ccpvdz",
+      "spin": 0,
+      "system": "H2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            -0.4,
+            -0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.4,
+            -0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.4,
+            0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.4,
+            0.6,
+            0.0
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "Rectangle width a; height b=1.2 \u00c5",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 0.8,
+      "geometry_id": "H4_sto3g_a0p80",
+      "panel_id": "H4_sto3g",
+      "spin": 0,
+      "system": "H4"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            -0.45,
+            -0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.45,
+            -0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.45,
+            0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.45,
+            0.6,
+            0.0
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "Rectangle width a; height b=1.2 \u00c5",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 0.9,
+      "geometry_id": "H4_sto3g_a0p90",
+      "panel_id": "H4_sto3g",
+      "spin": 0,
+      "system": "H4"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            -0.5,
+            -0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.5,
+            -0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.5,
+            0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.5,
+            0.6,
+            0.0
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "Rectangle width a; height b=1.2 \u00c5",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 1.0,
+      "geometry_id": "H4_sto3g_a1p00",
+      "panel_id": "H4_sto3g",
+      "spin": 0,
+      "system": "H4"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            -0.55,
+            -0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.55,
+            -0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.55,
+            0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.55,
+            0.6,
+            0.0
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "Rectangle width a; height b=1.2 \u00c5",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 1.1,
+      "geometry_id": "H4_sto3g_a1p10",
+      "panel_id": "H4_sto3g",
+      "spin": 0,
+      "system": "H4"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            -0.6,
+            -0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.6,
+            -0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.6,
+            0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.6,
+            0.6,
+            0.0
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "Rectangle width a; height b=1.2 \u00c5",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 1.2,
+      "geometry_id": "H4_sto3g_a1p20",
+      "panel_id": "H4_sto3g",
+      "spin": 0,
+      "system": "H4"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            -0.65,
+            -0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.65,
+            -0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.65,
+            0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.65,
+            0.6,
+            0.0
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "Rectangle width a; height b=1.2 \u00c5",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 1.3,
+      "geometry_id": "H4_sto3g_a1p30",
+      "panel_id": "H4_sto3g",
+      "spin": 0,
+      "system": "H4"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            -0.7,
+            -0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.7,
+            -0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.7,
+            0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.7,
+            0.6,
+            0.0
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "Rectangle width a; height b=1.2 \u00c5",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 1.4,
+      "geometry_id": "H4_sto3g_a1p40",
+      "panel_id": "H4_sto3g",
+      "spin": 0,
+      "system": "H4"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            -0.8,
+            -0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.8,
+            -0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.8,
+            0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.8,
+            0.6,
+            0.0
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "Rectangle width a; height b=1.2 \u00c5",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 1.6,
+      "geometry_id": "H4_sto3g_a1p60",
+      "panel_id": "H4_sto3g",
+      "spin": 0,
+      "system": "H4"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            -0.9,
+            -0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.9,
+            -0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.9,
+            0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.9,
+            0.6,
+            0.0
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "Rectangle width a; height b=1.2 \u00c5",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 1.8,
+      "geometry_id": "H4_sto3g_a1p80",
+      "panel_id": "H4_sto3g",
+      "spin": 0,
+      "system": "H4"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "H",
+          [
+            -1.0,
+            -0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            1.0,
+            -0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            1.0,
+            0.6,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -1.0,
+            0.6,
+            0.0
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "Rectangle width a; height b=1.2 \u00c5",
+      "coordinate_unit": "Angstrom",
+      "coordinate_value": 2.0,
+      "geometry_id": "H4_sto3g_a2p00",
+      "panel_id": "H4_sto3g",
+      "spin": 0,
+      "system": "H4"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 0,
+      "geometry_id": "H2O2_sto3g_phi0p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            0.922713705287,
+            0.247240392177
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 15,
+      "geometry_id": "H2O2_sto3g_phi15p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            0.827282475994,
+            0.477631760211
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 30,
+      "geometry_id": "H2O2_sto3g_phi30p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            0.67547331311,
+            0.67547331311
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 45,
+      "geometry_id": "H2O2_sto3g_phi45p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            0.477631760211,
+            0.827282475994
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 60,
+      "geometry_id": "H2O2_sto3g_phi60p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            0.247240392177,
+            0.922713705287
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 75,
+      "geometry_id": "H2O2_sto3g_phi75p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            0.0,
+            0.955263520422
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 90,
+      "geometry_id": "H2O2_sto3g_phi90p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            -0.247240392177,
+            0.922713705287
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 105,
+      "geometry_id": "H2O2_sto3g_phi105p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            -0.477631760211,
+            0.827282475994
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 120,
+      "geometry_id": "H2O2_sto3g_phi120p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            -0.67547331311,
+            0.67547331311
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 135,
+      "geometry_id": "H2O2_sto3g_phi135p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            -0.827282475994,
+            0.477631760211
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 150,
+      "geometry_id": "H2O2_sto3g_phi150p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            -0.922713705287,
+            0.247240392177
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 165,
+      "geometry_id": "H2O2_sto3g_phi165p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            -0.955263520422,
+            0.0
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 180,
+      "geometry_id": "H2O2_sto3g_phi180p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    }
+  ],
+  "grid_check_geometry_ids": [
+    "H2_sto3g_R0p74",
+    "H2_ccpvdz_R3p00",
+    "H4_sto3g_a1p20",
+    "H2O2_sto3g_phi0p00",
+    "H2O2_sto3g_phi90p00",
+    "H2O2_sto3g_phi180p00"
+  ],
+  "grid_check_level": 5,
+  "h2o2_internal_coordinates": {
+    "HOO_angle_degrees": 100,
+    "OH_Angstrom": 0.97,
+    "OO_Angstrom": 1.45,
+    "geometry_optimization": false,
+    "torsion_degrees": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75,
+      90,
+      105,
+      120,
+      135,
+      150,
+      165,
+      180
+    ]
+  },
+  "hamiltonian": "Nonrelativistic all-electron clamped-nuclei Coulomb Hamiltonian; neutral molecules; spin-singlet FCI; no pseudopotentials or frozen core.",
+  "independent_integral_export_geometries": [
+    "H2_sto3g_R0p74",
+    "H4_sto3g_a1p20",
+    "H4_sto3g_a0p80"
+  ],
+  "libxc_version": "7.1.2",
+  "methods": [
+    "RHF",
+    "PBE",
+    "PBE0",
+    "B3LYP",
+    "FCI"
+  ],
+  "official_sources": [
+    "https://pyscf.org/user/install.html",
+    "https://pyscf.org/user/ci.html",
+    "https://pyscf.org/pyscf_api_docs/pyscf.fci.html",
+    "https://pyscf.org/user/dft.html"
+  ],
+  "panels": [
+    {
+      "anchor_geometry_id": "H2_sto3g_R0p74",
+      "basis": "sto-3g",
+      "coordinate_name": "H-H distance",
+      "coordinate_unit": "Angstrom",
+      "panel_id": "H2_sto3g",
+      "system": "H2",
+      "title": "H\u2082 bond stretch / sto-3g"
+    },
+    {
+      "anchor_geometry_id": "H2_ccpvdz_R0p74",
+      "basis": "cc-pvdz",
+      "coordinate_name": "H-H distance",
+      "coordinate_unit": "Angstrom",
+      "panel_id": "H2_ccpvdz",
+      "system": "H2",
+      "title": "H\u2082 bond stretch / cc-pvdz"
+    },
+    {
+      "anchor_geometry_id": "H4_sto3g_a0p80",
+      "basis": "sto-3g",
+      "coordinate_name": "Rectangle width a; height b=1.2 \u00c5",
+      "coordinate_unit": "Angstrom",
+      "panel_id": "H4_sto3g",
+      "system": "H4",
+      "title": "H\u2084 rectangle distortion / sto-3g"
+    },
+    {
+      "anchor_geometry_id": "H2O2_sto3g_phi90p00",
+      "basis": "sto-3g",
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "panel_id": "H2O2_sto3g",
+      "system": "H2O2",
+      "title": "H\u2082O\u2082 unrelaxed torsion / sto-3g"
+    }
+  ],
+  "primary_dft_grid_level": 4,
+  "primary_endpoint": "Matched-geometry relative-energy error against spin-singlet FCI in the same finite basis, with a fixed coordinate anchor per panel.",
+  "protocol_id": "erkidu-real-electronic-structure-v1",
+  "pyscf_version": "2.15.1",
+  "scf_protocol": {
+    "ansatz": "Restricted closed-shell for RHF and primary RKS DFT",
+    "conv_tol": 1e-10,
+    "conv_tol_grad": 1e-07,
+    "initial_guesses": [
+      "minao",
+      "atom"
+    ],
+    "max_cycle": 160,
+    "selection": "lowest-energy converged restricted result; if no start converges, one Newton fallback",
+    "stability": "Assess internal and external stability; at most two internal follow-and-reoptimize attempts. External instabilities are flagged, not silently changed to unrestricted solutions."
+  },
+  "secondary_endpoint": "Whether the anchored FCI curve lies between the minimum and maximum of the three anchored RKS DFT curves. This ensemble envelope is descriptive, not a confidence interval; exclude anchors from counts.",
+  "status": "Locally frozen before primary 43-geometry scan, after explicitly labeled timing/implementation feasibility. No claim of external preregistration or independent validation.",
+  "threads": 2,
+  "timing_protocol": "Record wall time, SCF attempts, stability work, FCI orbital transform, FCI kernel, and FCI diagnostics separately. FCI depends on recorded RHF orbitals; report combined RHF+FCI wall cost as well as incremental FCI cost. Fixed-order local timings, not generalized scaling benchmarks.",
+  "uks_sensitivity_geometry_ids": [
+    "H2_sto3g_R3p00",
+    "H4_sto3g_a1p20",
+    "H2O2_sto3g_phi90p00"
+  ],
+  "uks_sensitivity_protocol": "Separate UKS PBE/PBE0/B3LYP single points with opposite alpha/beta HOMO-LUMO rotations +/-0.2 radians from fresh RHF orbitals, Sz=0. Report spin_square and convergence. Never replace primary RKS curves.",
+  "verification_gates": {
+    "FCI_le_RHF_Hartree_tolerance": 1e-08,
+    "FCI_residual_norm_max": 1e-07,
+    "FCI_spin_square_abs_max": 1e-06,
+    "grid_difference_review_threshold_Hartree": 1e-05,
+    "natural_occupation_sum_error_max": 1e-08
+  }
+}

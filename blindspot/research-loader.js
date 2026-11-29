@@ -5,7 +5,6 @@
   const detail = document.getElementById('data-load-detail');
   const retry = document.getElementById('data-load-retry');
   const main = document.getElementById('top');
-  const startButton = document.getElementById('start-route');
   retry.addEventListener('click', () => location.reload());
 
   function message(heading, description, isError = false) {
@@ -57,6 +56,13 @@
       Array.isArray(data.synthetic?.scenarios) && data.synthetic.scenarios.length > 0;
   }
 
+  function validElectronic(data) {
+    return data && Array.isArray(data.records) && data.records.length > 0 &&
+      Array.isArray(data.curves) && data.curves.length > 0 &&
+      data.records.every(record => Number.isFinite(record.energy_hartree) &&
+        Number.isFinite(record.reference_energy_hartree));
+  }
+
   function startApplication() {
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
@@ -68,15 +74,17 @@
   }
 
   async function load() {
-    message('Loading the research laboratory…', 'Preparing the recorded candidate pools and executed research results.');
+    message('Loading the research workbench…', 'Preparing the recorded candidate pools and executed electronic-structure results.');
     const results = await Promise.allSettled([
       readArchive('lab-data.json.gz'),
-      readArchive('research-results.json.gz')
+      readArchive('research-results.json.gz'),
+      readArchive('electronic-study.json.gz')
     ]);
     const caseResult = results[0];
     const researchResult = results[1];
+    const electronicResult = results[2];
     if (caseResult.status !== 'fulfilled' || !validCases(caseResult.value)) {
-      message('The candidate data could not be loaded.', 'The interactive challenge is unavailable. Retry loading, or open the readable research report below.', true);
+      message('The candidate data could not be loaded.', 'The candidate-data workbench is unavailable. Retry loading, or open the readable research report below.', true);
       return { ready: false, cases: false, research: false };
     }
 
@@ -84,22 +92,24 @@
     const researchReady = researchResult.status === 'fulfilled' && validResearch(researchResult.value);
     if (researchReady) window.ERKIDU_RESEARCH = researchResult.value;
     else delete window.ERKIDU_RESEARCH;
+    const electronicReady = electronicResult.status === 'fulfilled' && validElectronic(electronicResult.value);
+    if (electronicReady) window.ERKIDU_ELECTRONIC_STRUCTURE = electronicResult.value;
+    else delete window.ERKIDU_ELECTRONIC_STRUCTURE;
 
     try {
       await startApplication();
       main.inert = false;
       main.removeAttribute('aria-busy');
-      startButton.disabled = false;
-      if (researchReady) status.hidden = true;
-      else message('The challenge is ready; research charts are unavailable.', 'The recorded candidate pools and analytic landscape are available. Retry for the complete evidence board, or read the research report.', true);
-      return { ready: true, cases: true, research: researchReady };
+      if (researchReady && electronicReady) status.hidden = true;
+      else message('Some research data could not be loaded.', 'Available datasets remain interactive. Retry for the complete workbench, or read the methods paper and archived report.', true);
+      return { ready: true, cases: true, research: researchReady, electronic: electronicReady };
     } catch {
-      message('The interactive laboratory could not start.', 'Retry loading, or open the readable research report below. Your research data have not been changed.', true);
+      message('The interactive workbench could not start.', 'Retry loading, or open the readable research report below.', true);
       return { ready: false, cases: true, research: researchReady };
     }
   }
 
-  // A completion promise supports deployment checks without exposing hidden
-  // reference values or changing the challenge's decision logic.
+  // A completion promise supports deployment checks. All displayed reference
+  // values are recorded research outputs, available for direct inspection.
   window.ERKIDU_DATA_READY = load();
 })();

@@ -1,0 +1,7 @@
+{
+  "geometry_basis_cases": 43,
+  "distinct_nuclear_geometries": 33,
+  "all_distance_angle_torsion_checks_passed": true,
+  "max_numeric_deviation_distance_or_degree": 1.2718714970105793e-11,
+  "geometry_optimization_performed": false
+}

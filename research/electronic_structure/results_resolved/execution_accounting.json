@@ -1,0 +1,50 @@
+{
+  "all_recorded_workflows_including_sensitivities_seconds": 191.8518572549999,
+  "counts": {
+    "geometry_basis_cases": 43,
+    "grid5_method_records": 18,
+    "grid5_scf_attempts": 36,
+    "original_fci_nonconverged_records": 13,
+    "original_primary_method_records": 215,
+    "primary_scf_attempts_including_failed_attempts_and_stability_following": 345,
+    "primary_scf_failed_attempts": 1,
+    "retry_fci_attempts": 13,
+    "retry_fresh_rhf_dependencies": 13,
+    "retry_rhf_scf_attempts": 26,
+    "uks_fresh_rhf_dependencies": 9,
+    "uks_method_records": 9
+  },
+  "excluded_from_run_totals": "Package installation, prior development feasibility runs, independent dense verification, browser work, and this postprocessing step.",
+  "grid5_sensitivity_workflow_seconds": 41.92725034199907,
+  "interpretation": "Cumulative executed work, including unsuccessful originals. Per-record workflow sums are nested within whole-run wall time; do not add the sums to the run totals.",
+  "primary_and_retry_all_method_work_seconds": 143.49915505200056,
+  "primary_and_retry_reference_rhf_fci_work_seconds": 21.3404489119996,
+  "primary_original_all_method_work_plus_fci_diagnostics_seconds": 131.95064113199965,
+  "primary_original_fci_diagnostics_seconds": 2.52888589999975,
+  "primary_original_method_workflow_seconds": {
+    "B3LYP": 37.69992156400076,
+    "FCI": 5.430641393999622,
+    "PBE": 44.808647429000075,
+    "PBE0": 39.65013714700012,
+    "RHF": 1.8324076979993151
+  },
+  "primary_run_unallocated_overhead_seconds": 0.4361005500009014,
+  "primary_run_wall_seconds": 180.7394438849999,
+  "retry_fci_diagnostics_seconds": 3.2738358930000686,
+  "retry_fci_transform_and_kernel_seconds": 7.229316578999942,
+  "retry_fresh_rhf_workflow_seconds": 1.0453614480009037,
+  "retry_run_unallocated_overhead_seconds": 0.11330803699911485,
+  "retry_run_wall_seconds": 11.66182195700003,
+  "timing_definitions": {
+    "FCI_diagnostics_seconds": "Spin, one-particle occupations, CI norm and explicit Hamiltonian-residual diagnostics.",
+    "FCI_wall_seconds": "Orbital transformation plus FCI kernel and small intervening overhead; excludes separate diagnostics and upstream RHF.",
+    "SCF_wall_seconds": "Includes all recorded initial guesses, permitted recovery attempts and stability checks for that workflow.",
+    "UKS_wall_seconds": "Includes the fresh single-start RHF used for initial orbitals, UKS solve, and spin calculation; these components were not separately timed.",
+    "selected_timing_summary": "Successful selected records only. It substitutes successful retries and is not cumulative execution cost. FCI diagnostic time is outside its total_wall_seconds.",
+    "unallocated_overhead": "Geometry and object setup, integral export, JSON/checkpoint writing, derivation, logging, and remaining unseparated code time."
+  },
+  "total_measured_run_wall_seconds": 192.40126584199993,
+  "total_retry_recorded_work_seconds": 11.548513920000914,
+  "uks_sensitivity_workflow_seconds_including_fresh_rhf": 6.425451861000283,
+  "units": "wall-clock seconds on this host; two CPU threads"
+}

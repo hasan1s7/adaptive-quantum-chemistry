@@ -1,0 +1,65 @@
+{
+  "method": "Independent fermionic creation/annihilation algebra; NumPy dense diagonalization; no PySCF solver calls",
+  "limits": "Cross-checks eigensolver/fermion conventions on exported integrals, not independent integral evaluation or complete-basis chemical accuracy",
+  "operator_self_checks": {
+    "one_orbital_two_electron": "passed",
+    "one_electron_hopping": "passed",
+    "two_site_Hubbard_singlet": "passed"
+  },
+  "fixtures": [
+    {
+      "determinants": 4,
+      "electronic_energy_hartree": -1.852388173569583,
+      "nuclear_repulsion_hartree": 0.7151043390810812,
+      "total_energy_hartree": -1.137283834488502,
+      "eigen_residual_norm": 6.171322374502455e-17,
+      "hermiticity_error": 2.973609548254152e-16,
+      "ground_spin_square": 3.367331904515304e-35,
+      "dense_construction_and_diagonalization_seconds": 0.0004189730000234704,
+      "fixture": "quantum_study/results/integral_exports/H2_sto3g_R0p74.json",
+      "fixture_sha256": "1a5eb0fd276bf9b8fab59cdc8efe16caf363b0b10f6c825f06753435d9384d05",
+      "reference_total_energy_hartree": -1.1372838344885028,
+      "absolute_difference_hartree": 8.881784197001252e-16,
+      "mo_orthonormality_error": 9.624736439113047e-17,
+      "reference_spin_square": 0.0,
+      "spin_square_difference": 3.367331904515304e-35,
+      "passed": true
+    },
+    {
+      "determinants": 36,
+      "electronic_energy_hartree": -5.030981057550931,
+      "nuclear_repulsion_hartree": 2.938741802338109,
+      "total_energy_hartree": -2.0922392552128217,
+      "eigen_residual_norm": 2.7654058216179076e-15,
+      "hermiticity_error": 2.517279980952719e-16,
+      "ground_spin_square": 4.435554196298121e-31,
+      "dense_construction_and_diagonalization_seconds": 0.03180064699995455,
+      "fixture": "quantum_study/results/integral_exports/H4_sto3g_a0p80.json",
+      "fixture_sha256": "2c5faccec5dc4d0cb5c1a2f74b47e5e2a0900d976e7a212c8d0ee2a0752026f6",
+      "reference_total_energy_hartree": -2.0922392552128217,
+      "absolute_difference_hartree": 0.0,
+      "mo_orthonormality_error": 1.537878897726016e-15,
+      "reference_spin_square": 6.661338147750939e-16,
+      "spin_square_difference": 6.661338147750935e-16,
+      "passed": true
+    },
+    {
+      "determinants": 36,
+      "electronic_energy_hartree": -4.355115240509854,
+      "nuclear_repulsion_hartree": 2.387565360218193,
+      "total_energy_hartree": -1.9675498802916613,
+      "eigen_residual_norm": 1.214927015119289e-15,
+      "hermiticity_error": 2.0651849471829888e-16,
+      "ground_spin_square": 3.0806744358065723e-30,
+      "dense_construction_and_diagonalization_seconds": 0.030332900999837875,
+      "fixture": "quantum_study/results/integral_exports/H4_sto3g_a1p20.json",
+      "fixture_sha256": "4ff70029efec6f3e623c5d558ee07926974da5d04d0bdc36d5de6dd63d3075a1",
+      "reference_total_energy_hartree": -1.9675498802916658,
+      "absolute_difference_hartree": 4.440892098500626e-15,
+      "mo_orthonormality_error": 3.5013219233186277e-15,
+      "reference_spin_square": -6.661338147750939e-16,
+      "spin_square_difference": 6.66133814775097e-16,
+      "passed": true
+    }
+  ]
+}
