@@ -1,4 +1,46 @@
-# Adaptive Quantum Chemistry · v0.4 comparison workbench
+# Erkidu · Adaptive Quantum Chemistry
+
+## Executed research: basis sensitivity and exact exclusion
+
+The current research release asks when an energy-based screening decision is justified, how that decision changes with the orbital basis, and whether the complete computation costs less than evaluating every reference.
+
+**[Open the interactive research page](https://hasan1s7.github.io/adaptive-quantum-chemistry/blindspot/)** · **[Read the report](https://hasan1s7.github.io/adaptive-quantum-chemistry/blindspot/decision-evidence.html)** · **[Download the PDF](https://hasan1s7.github.io/adaptive-quantum-chemistry/blindspot/download.html?asset=paper)** · **[Source archive — pending public release](https://hasan1s7.github.io/adaptive-quantum-chemistry/blindspot/download.html?asset=reproduction)**
+
+### Results from 29 November 2026
+
+- **Actual electronic-structure calculations:** 195 new primary method-energy records across 39 matched peroxide geometry–basis cases. The sampled correlated minimum moves from 180° in STO-3G FCI to 120° in both cc-pVDZ and cc-pVTZ CCSD(T). The coordinates are fixed; these are not optimized geometries or complete-basis results.
+- **Consequential screening endpoints:** the complete competitive set is inspected at every declared tolerance. Cross-basis unanimous and union screens omit competitive inputs at some 0.1 and 0.5 kcal/mol settings, while retaining the full competitive set at 1.0 kcal/mol. Every policy and tolerance remains in the export.
+- **A useful simple-policy operating point:** cc-pVDZ PBE0 top-two retains both cc-pVTZ-competitive inputs at 0.1 kcal/mol for a measured component-cost replay of 80.158 s versus 131.852 s for all references (39.21% less). The same rule retains only two of four competitors at 0.5 kcal/mol and two of five at 1.0 kcal/mol. This is a declared-policy replay on an exposed scan, not a measured end-to-end adaptive speedup.
+- **Working exact exclusion certificates:** at 1 mHartree, a valid singlet incumbent and positive-definiteness proofs exclude six of ten stored H₄ matrices. The initial HF incumbent is 0.8 Å; the later FCI audit finds its minimum at 2.0 Å. Both are retained.
+- **An implemented, faster verifier:** an exact integer-congruence amendment preserves those six exclusions and takes 0.22248 s for the observed policy and independent verification. The composed workflow still costs 1.93818 s against 1.32814 s for all numerical FCI references: **1.459 times as much**, with no demonstrated total compute saving.
+
+The exact guarantee concerns explicitly stored symmetric binary64 matrices interpreted as rational numbers. It does not enclose integral, basis or physical-model error. The new studies use exposed development geometries; they do not establish generalization to new chemical families. The integer amendment was developed after the original rational proof-cost result, and its full-workflow estimate reuses original setup/reference components.
+
+### Inspect or reproduce the research
+
+| Evidence | Source |
+|---|---|
+| Peroxide basis protocol, raw calculations, diagnostics and screening endpoints | [Basis study](research/basis_stress_2026_11_29/) |
+| Exact matrices, two proof implementations, incumbent witnesses and verification | [Hamiltonian certificates](research/hamiltonian_certificates_2026_11_29/) |
+| Report, public data generation and local-package restoration | [Integrated research release](research/decision_study_2026_11_29/) |
+| Prior adversarial audit, including terminal verification and fallback | [Earlier research audit](research/referee_audit_2026_11_29/) |
+
+The complete source archive is awaiting public release. The paper, page data, individual analysis and proof records, and published source files remain available. If you have this release’s ZIP, restore missing research records from your local file and verify the algebraic claim without chemistry software:
+
+```bash
+python research/decision_study_2026_11_29/restore_records.py --zip /path/to/Erkidu-Decision-Evidence-Source.zip
+python -S research/hamiltonian_certificates_2026_11_29/verify_release_certificate.py
+```
+
+The second command checks the trial vector, its singlet support, exact Rayleigh quotient, threshold, matrix identities, integer products and positive strict row margins using only the Python standard library.
+
+Public download validation is documented in `qa/PUBLIC_RELEASE_SCOPE.md`. Earlier complete-release QA records refer to the complete Site/source snapshot; they do not claim that the current source archive is publicly available.
+
+---
+
+## Historical v0.4 comparison workbench
+
+The documentation below describes the frozen v0.4 application and earlier benchmark releases. Their evidence and commands remain available separately from the new executed research above.
 
 **Open the local conformer workbench:** extract the complete repository, then
 run the following command from its folder with Python 3.10 or newer:
@@ -634,3 +676,4 @@ are not wall-clock or monetary savings.
 
 No neural networks, new shape probes, live quantum jobs, paid compute,
 deployment, or outreach are part of these experiments.
+

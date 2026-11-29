@@ -1,0 +1,33 @@
+{
+  "scope": "Independent Node VM application-event tests; not browser/render verification",
+  "app_sha256": "0be7d68ad5bdda7b8449d19e8d6a96380fbbe69ab1351e05a89323d2c066c9f9",
+  "cases": 105,
+  "passed": 6,
+  "total": 6,
+  "results": [
+    {
+      "name": "Hidden references do not alter initial decisions, rendered rows, or partial exports",
+      "pass": true
+    },
+    {
+      "name": "Evaluation is invariant to reference energy zero and independent model offsets",
+      "pass": true
+    },
+    {
+      "name": "Retain-all is a zero-reference baseline and remains separate from nominee success",
+      "pass": true
+    },
+    {
+      "name": "Repeated querying is idempotent and budget exhaustion blocks a third reference",
+      "pass": true
+    },
+    {
+      "name": "Finish freezes the decision; exports label reveal provenance; reset clears observations",
+      "pass": true
+    },
+    {
+      "name": "An evaluated nominee must be retained; analytic force/Hessian match finite differences",
+      "pass": true
+    }
+  ]
+}

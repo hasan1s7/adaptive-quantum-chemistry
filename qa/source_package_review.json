@@ -1,0 +1,108 @@
+{
+  "reviewed_utc": "2026-11-29T18:35:34.345626+00:00",
+  "archive": "/workspace/sites/erkidu-research-20261129/.sites-checkout/output/release/Erkidu-Decision-Evidence-Source.zip",
+  "scratch": "/workspace/scratch/794895689605/erkidu-source-package-review-ipixj4rq",
+  "passed": true,
+  "zip_sha256": "f7ce25f894233aa5060a9518c9b648c31404a75191635533fa31f8f8e52eaef3",
+  "zip_bytes": 9706881,
+  "source_manifest": {
+    "sha256": "085c283c36d76f059549e7f4671a3133ec11d5b25e51fc070264d3eb0fa2ea35",
+    "declared_files": 489,
+    "verified_files": 489,
+    "all_archive_entries_accounted_for": true,
+    "zip_crc_passed": true
+  },
+  "portable_certificate_checker": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-I",
+      "-S",
+      "/workspace/scratch/794895689605/erkidu-source-package-review-ipixj4rq/extracted/research/hamiltonian_certificates_2026_11_29/verify_release_certificate.py"
+    ],
+    "runtime": {
+      "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+      "no_site": true,
+      "isolated": true,
+      "site_imported": false
+    },
+    "result": {
+      "verified": true,
+      "scope": "Exact exclusion for the ten recorded symmetric binary64 matrices interpreted as dyadic rationals, with target equal to the minimum Rayleigh quotient on the declared singlet subspace. No enclosure of integral, basis, geometry or physical-model error.",
+      "matrix_count": 10,
+      "policies": [
+        {
+          "mode": "paired_incumbent",
+          "incumbent_rayleigh_verified": true,
+          "spin_raise_exactly_zero": true,
+          "threshold_equals_upper_plus_delta": true,
+          "upper_exact": "-770265157858622792383134590807756714717131898282727/374144419156711020696362422731636797742672804577280",
+          "delta_exact": "1/1000",
+          "threshold_exact": "-19247275335986652034060955709625626947984730636953743/9353610478917775517409060568290919943566820114432000",
+          "certified_exclusions": [
+            "H4_sto3g_a1p00",
+            "H4_sto3g_a1p10",
+            "H4_sto3g_a1p20",
+            "H4_sto3g_a1p30",
+            "H4_sto3g_a1p40",
+            "H4_sto3g_a1p60"
+          ],
+          "unresolved_retained": [
+            "H4_sto3g_a0p80",
+            "H4_sto3g_a0p90",
+            "H4_sto3g_a1p80",
+            "H4_sto3g_a2p00"
+          ]
+        },
+        {
+          "mode": "rhf_incumbent",
+          "incumbent_rayleigh_verified": true,
+          "spin_raise_exactly_zero": true,
+          "threshold_equals_upper_plus_delta": true,
+          "upper_exact": "-286436181957633/140737488355328",
+          "delta_exact": "1/1000",
+          "threshold_exact": "-35786930558659709/17592186044416000",
+          "certified_exclusions": [
+            "H4_sto3g_a1p00",
+            "H4_sto3g_a1p10",
+            "H4_sto3g_a1p20",
+            "H4_sto3g_a1p30",
+            "H4_sto3g_a1p40"
+          ],
+          "unresolved_retained": [
+            "H4_sto3g_a0p80",
+            "H4_sto3g_a0p90",
+            "H4_sto3g_a1p60",
+            "H4_sto3g_a1p80",
+            "H4_sto3g_a2p00"
+          ]
+        }
+      ],
+      "certificate_count": 11,
+      "verification_seconds": 0.21909585000003062,
+      "timing_scope": "Additional post-result portability audit; frozen operational timings are unchanged."
+    }
+  },
+  "local_restore": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-I",
+      "-S",
+      "/workspace/scratch/794895689605/erkidu-source-package-review-ipixj4rq/minimal-restore/research/decision_study_2026_11_29/restore_records.py",
+      "--zip",
+      "/workspace/sites/erkidu-research-20261129/.sites-checkout/output/release/Erkidu-Decision-Evidence-Source.zip"
+    ],
+    "initial_files": [
+      "research/decision_study_2026_11_29/restore_records.py",
+      "research/decision_study_2026_11_29/release_manifest.json"
+    ],
+    "initial_file_count": 2,
+    "research_manifest_files": 419,
+    "restored_missing_files": 418,
+    "existing_matching_files": 1,
+    "existing_different_files_preserved": [],
+    "all_research_hashes_verified": true,
+    "seed_files_unchanged": true,
+    "network_required": false
+  },
+  "scope": "Finalized local ZIP only; independent extraction, full content-hash review, isolated standard-library certificate execution, and minimal-directory local-ZIP restoration. No scientific records, archive, commits or publication were modified."
+}

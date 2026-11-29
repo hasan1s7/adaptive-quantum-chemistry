@@ -1,0 +1,43 @@
+{
+  "kind": "Internal public-release asset integrity QA with one explicitly pending source archive; not external peer review or browser/visual validation.",
+  "reproduction_command": "node qa/verify_asset_references.mjs",
+  "checks": [
+    {
+      "name": "Every authored and immutable asset has matching source, content, size, and filename hashes",
+      "passed": true
+    },
+    {
+      "name": "Current page, historical workbench, and download page reference their versioned scripts and styles",
+      "passed": true
+    },
+    {
+      "name": "Scientific-record chunks reconstruct the exact canonical bytes and the legacy archives remain SHA-pinned",
+      "passed": true
+    },
+    {
+      "name": "All seven available downloads reconstruct fully; only reproduction is explicitly pending with no source-archive transport",
+      "passed": true
+    },
+    {
+      "name": "A repeated build preserves every checked published byte",
+      "passed": true
+    }
+  ],
+  "scientific_record_parts": 5,
+  "scientific_record_bytes": 621691,
+  "available_download_asset_count": 7,
+  "pending_download_asset_count": 1,
+  "pending_source_archive": {
+    "filename": "Erkidu-Decision-Evidence-Source.zip",
+    "bytes": 9706881,
+    "sha256": "f7ce25f894233aa5060a9518c9b648c31404a75191635533fa31f8f8e52eaef3",
+    "status": "pending_publication"
+  },
+  "status": "passed",
+  "asset_count": 8,
+  "page_count": 6,
+  "download_asset_count": 8,
+  "published_files_checked": 78,
+  "asset_manifest_sha256": "fe48a00a47a137e1743c66cf2e347ebb8631d92e54fbdc871e78b165e05b1308",
+  "harness_sha256": "878f002b72848f1ac796699e16b48b644aeea7b9a62a3069590ff48ca7ee8744"
+}

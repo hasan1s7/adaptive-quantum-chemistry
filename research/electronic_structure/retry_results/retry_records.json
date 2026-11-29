@@ -1,0 +1,2134 @@
+[
+  {
+    "energy_change_hartree": -5.684341886080802e-14,
+    "fresh_rhf_dependency": {
+      "ansatz": "restricted closed-shell",
+      "attempts": [
+        {
+          "converged": true,
+          "cycles": 9,
+          "energy_hartree": -148.74443930982034,
+          "initialization": "minao",
+          "wall_seconds": 0.16017218399997546
+        },
+        {
+          "converged": true,
+          "cycles": 9,
+          "energy_hartree": -148.7444393098204,
+          "initialization": "atom",
+          "wall_seconds": 0.031279900999834354
+        }
+      ],
+      "converged": true,
+      "energy_hartree": -148.7444393098204,
+      "grid_level": null,
+      "grid_points": null,
+      "homo_lumo_gap_hartree": 0.8045708589478882,
+      "method": "RHF",
+      "orbital_energies_hartree": [
+        -20.323012218870197,
+        -20.322170571709346,
+        -1.402546007525285,
+        -1.1297342031092272,
+        -0.6569385509746367,
+        -0.5140779223476054,
+        -0.47237395007210614,
+        -0.46768001502593426,
+        -0.34734120618754016,
+        0.457229652760348,
+        0.5349250135730287,
+        0.7068691833462902
+      ],
+      "solver_seconds": 0.1914520849998098,
+      "spin_square": 0.0,
+      "spin_square_note": "Restricted closed-shell determinant by construction.",
+      "stability": {
+        "external": true,
+        "internal": true,
+        "internal_follow_attempts": 0,
+        "status": "checked"
+      },
+      "stability_seconds": 0.02197168799989413,
+      "wall_seconds": 0.21361689200011824
+    },
+    "geometry_id": "H2O2_sto3g_phi0p00",
+    "original_primary_result": {
+      "ansatz": "full configuration interaction, spin-singlet solver",
+      "attempts": [],
+      "basis": "sto-3g",
+      "ci_vector_norm": 1.0,
+      "combined_rhf_fci_wall_seconds": 0.4921553030001178,
+      "combined_solver_workflow_seconds": 0.4712399860000005,
+      "converged": false,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 0,
+      "dependency_rhf_solver_seconds": 0.050499265999860654,
+      "dependency_rhf_wall_seconds": 0.07141458299997794,
+      "determinants_ms0": 48400,
+      "diagnostics_seconds": 0.162204680999821,
+      "energy_hartree": -148.85479590925848,
+      "fci_residual_norm": 4.462641954325997e-08,
+      "geometry_id": "H2O2_sto3g_phi0p00",
+      "method": "FCI",
+      "multiplicity_from_spin_square": 0.9999999999999911,
+      "natural_occupations": [
+        1.9999985661181516,
+        1.9999983160898929,
+        1.9990374837623393,
+        1.9981075018512533,
+        1.9965586765594525,
+        1.9961616369549338,
+        1.9748422944132877,
+        1.9693987796813301,
+        1.9292946201936605,
+        0.07658471196296376,
+        0.031800477112124304,
+        0.028216935300521866
+      ],
+      "nelec": [
+        9,
+        9
+      ],
+      "norb": 12,
+      "orbital_transform_seconds": 0.013513940000166258,
+      "panel_id": "H2O2_sto3g",
+      "solver_seconds": 0.4071296220001841,
+      "spin_square": -4.440892098500626e-15,
+      "stability": {
+        "external": null,
+        "internal": null,
+        "status": "not_applicable"
+      },
+      "system": "H2O2",
+      "wall_seconds": 0.42074072000013985
+    },
+    "resolved": true,
+    "retry_attempts": [
+      {
+        "ansatz": "full configuration interaction, spin-singlet solver",
+        "attempts": [],
+        "basis": "sto-3g",
+        "ci_vector_norm": 0.9999999999999998,
+        "combined_rhf_fci_wall_seconds": 0.7645317500000601,
+        "combined_solver_workflow_seconds": 0.7423669429997517,
+        "converged": true,
+        "coordinate_name": "H-O-O-H torsion",
+        "coordinate_unit": "degree",
+        "coordinate_value": 0,
+        "dependency_rhf_solver_seconds": 0.1914520849998098,
+        "dependency_rhf_wall_seconds": 0.21361689200011824,
+        "determinants_ms0": 48400,
+        "diagnostics_seconds": 0.25114126300013595,
+        "energy_hartree": -148.85479590925854,
+        "fci_residual_norm": 8.658227730500955e-10,
+        "geometry_id": "H2O2_sto3g_phi0p00",
+        "method": "FCI",
+        "multiplicity_from_spin_square": 0.9999999999999911,
+        "natural_occupations": [
+          1.9999985661185298,
+          1.9999983160901589,
+          1.9990374840198684,
+          1.9981075019378944,
+          1.9965586764980827,
+          1.9961616371510995,
+          1.97484229473061,
+          1.969398780318215,
+          1.9292946183474171,
+          0.07658471322367634,
+          0.03180047661833574,
+          0.02821693494609077
+        ],
+        "nelec": [
+          9,
+          9
+        ],
+        "norb": 12,
+        "numerical_retry_setting": {
+          "lindep": 1e-20,
+          "max_space": 40
+        },
+        "orbital_transform_seconds": 0.011474593000002642,
+        "panel_id": "H2O2_sto3g",
+        "solver_seconds": 0.5394291929999326,
+        "spin_square": -4.440892098500626e-15,
+        "stability": {
+          "external": null,
+          "internal": null,
+          "status": "not_applicable"
+        },
+        "system": "H2O2",
+        "wall_seconds": 0.5509148579999419
+      }
+    ],
+    "total_retry_wall_seconds": 1.015673013000196
+  },
+  {
+    "energy_change_hartree": -5.684341886080802e-14,
+    "fresh_rhf_dependency": {
+      "ansatz": "restricted closed-shell",
+      "attempts": [
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -148.74532948052206,
+          "initialization": "minao",
+          "wall_seconds": 0.02395835800007262
+        },
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -148.7453294805219,
+          "initialization": "atom",
+          "wall_seconds": 0.023539298000059716
+        }
+      ],
+      "converged": true,
+      "energy_hartree": -148.74532948052206,
+      "grid_level": null,
+      "grid_points": null,
+      "homo_lumo_gap_hartree": 0.8057487999966699,
+      "method": "RHF",
+      "orbital_energies_hartree": [
+        -20.322988777523513,
+        -20.322153408207807,
+        -1.4023250661387379,
+        -1.1296913561909911,
+        -0.6556066068831664,
+        -0.5191953264189056,
+        -0.4725441820033912,
+        -0.4623049733012682,
+        -0.34857062235655756,
+        0.4571781776401123,
+        0.5389363103141064,
+        0.7027813445797226
+      ],
+      "solver_seconds": 0.04749765600013234,
+      "spin_square": 0.0,
+      "spin_square_note": "Restricted closed-shell determinant by construction.",
+      "stability": {
+        "external": true,
+        "internal": true,
+        "internal_follow_attempts": 0,
+        "status": "checked"
+      },
+      "stability_seconds": 0.026485183999966466,
+      "wall_seconds": 0.07420488500019928
+    },
+    "geometry_id": "H2O2_sto3g_phi15p00",
+    "original_primary_result": {
+      "ansatz": "full configuration interaction, spin-singlet solver",
+      "attempts": [],
+      "basis": "sto-3g",
+      "ci_vector_norm": 1.0,
+      "combined_rhf_fci_wall_seconds": 0.4857243690000814,
+      "combined_solver_workflow_seconds": 0.4439561789997697,
+      "converged": false,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 15,
+      "dependency_rhf_solver_seconds": 0.05044074499983253,
+      "dependency_rhf_wall_seconds": 0.09220893500014427,
+      "determinants_ms0": 48400,
+      "diagnostics_seconds": 0.16910388499991313,
+      "energy_hartree": -148.8556704677045,
+      "fci_residual_norm": 5.0837602267708866e-08,
+      "geometry_id": "H2O2_sto3g_phi15p00",
+      "method": "FCI",
+      "multiplicity_from_spin_square": 1.000000000000016,
+      "natural_occupations": [
+        1.9999985711920436,
+        1.9999983254785463,
+        1.9990083525799236,
+        1.9981213687485853,
+        1.9966156478303256,
+        1.9961514398778235,
+        1.9747123928404111,
+        1.9695093400349166,
+        1.9292724656031284,
+        0.0765815507100153,
+        0.03169667527649045,
+        0.0283338698275962
+      ],
+      "nelec": [
+        9,
+        9
+      ],
+      "norb": 12,
+      "orbital_transform_seconds": 0.015746718999935183,
+      "panel_id": "H2O2_sto3g",
+      "solver_seconds": 0.37770848599984674,
+      "spin_square": 7.993605777301127e-15,
+      "stability": {
+        "external": null,
+        "internal": null,
+        "status": "not_applicable"
+      },
+      "system": "H2O2",
+      "wall_seconds": 0.39351543399993716
+    },
+    "resolved": true,
+    "retry_attempts": [
+      {
+        "ansatz": "full configuration interaction, spin-singlet solver",
+        "attempts": [],
+        "basis": "sto-3g",
+        "ci_vector_norm": 1.0,
+        "combined_rhf_fci_wall_seconds": 0.6291607450000356,
+        "combined_solver_workflow_seconds": 0.6024535159999687,
+        "converged": true,
+        "coordinate_name": "H-O-O-H torsion",
+        "coordinate_unit": "degree",
+        "coordinate_value": 15,
+        "dependency_rhf_solver_seconds": 0.04749765600013234,
+        "dependency_rhf_wall_seconds": 0.07420488500019928,
+        "determinants_ms0": 48400,
+        "diagnostics_seconds": 0.2508245020001141,
+        "energy_hartree": -148.85567046770456,
+        "fci_residual_norm": 5.039844459063837e-10,
+        "geometry_id": "H2O2_sto3g_phi15p00",
+        "method": "FCI",
+        "multiplicity_from_spin_square": 1.000000000000048,
+        "natural_occupations": [
+          1.9999985711918793,
+          1.99999832547838,
+          1.9990083525353213,
+          1.9981213688010495,
+          1.9966156483594804,
+          1.996151439675762,
+          1.9747123930131851,
+          1.9695093403738728,
+          1.929272464405131,
+          0.07658155163270805,
+          0.031696674697888394,
+          0.028333869835184843
+        ],
+        "nelec": [
+          9,
+          9
+        ],
+        "norb": 12,
+        "numerical_retry_setting": {
+          "lindep": 1e-20,
+          "max_space": 40
+        },
+        "orbital_transform_seconds": 0.011523508999971455,
+        "panel_id": "H2O2_sto3g",
+        "solver_seconds": 0.5434202720000485,
+        "spin_square": 2.398081733190338e-14,
+        "stability": {
+          "external": null,
+          "internal": null,
+          "status": "not_applicable"
+        },
+        "system": "H2O2",
+        "wall_seconds": 0.5549558599998363
+      }
+    ],
+    "total_retry_wall_seconds": 0.8799852470001497
+  },
+  {
+    "energy_change_hartree": 0.0,
+    "fresh_rhf_dependency": {
+      "ansatz": "restricted closed-shell",
+      "attempts": [
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -148.74766838870408,
+          "initialization": "minao",
+          "wall_seconds": 0.024546363999888854
+        },
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -148.747668388704,
+          "initialization": "atom",
+          "wall_seconds": 0.024498472999994192
+        }
+      ],
+      "converged": true,
+      "energy_hartree": -148.74766838870408,
+      "grid_level": null,
+      "grid_points": null,
+      "homo_lumo_gap_hartree": 0.8092261693319744,
+      "method": "RHF",
+      "orbital_energies_hartree": [
+        -20.322803015118502,
+        -20.32198431977154,
+        -1.4016420905708873,
+        -1.1295251457876516,
+        -0.6517111765263872,
+        -0.5304496455518757,
+        -0.4730095383244519,
+        -0.4501220823371259,
+        -0.3521130310798033,
+        0.45711313825217115,
+        0.5499209250113843,
+        0.6920682751587289
+      ],
+      "solver_seconds": 0.049044836999883046,
+      "spin_square": 0.0,
+      "spin_square_note": "Restricted closed-shell determinant by construction.",
+      "stability": {
+        "external": true,
+        "internal": true,
+        "internal_follow_attempts": 0,
+        "status": "checked"
+      },
+      "stability_seconds": 0.02418816199997309,
+      "wall_seconds": 0.07340624200014645
+    },
+    "geometry_id": "H2O2_sto3g_phi30p00",
+    "original_primary_result": {
+      "ansatz": "full configuration interaction, spin-singlet solver",
+      "attempts": [],
+      "basis": "sto-3g",
+      "ci_vector_norm": 1.0,
+      "combined_rhf_fci_wall_seconds": 0.45156648700003643,
+      "combined_solver_workflow_seconds": 0.4287959129999308,
+      "converged": false,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 30,
+      "dependency_rhf_solver_seconds": 0.05197651499997846,
+      "dependency_rhf_wall_seconds": 0.07474708900008409,
+      "determinants_ms0": 48400,
+      "diagnostics_seconds": 0.1508951519999755,
+      "energy_hartree": -148.8579563586171,
+      "fci_residual_norm": 5.868078592934604e-08,
+      "geometry_id": "H2O2_sto3g_phi30p00",
+      "method": "FCI",
+      "multiplicity_from_spin_square": 1.0000000000000107,
+      "natural_occupations": [
+        1.9999985833676317,
+        1.9999983480781591,
+        1.9989247875291314,
+        1.9981584203880243,
+        1.9967734677378641,
+        1.9961257128454628,
+        1.974364158755051,
+        1.9698245760762336,
+        1.9292074987053613,
+        0.07657927136295219,
+        0.03141337358894947,
+        0.028631801565151972
+      ],
+      "nelec": [
+        9,
+        9
+      ],
+      "norb": 12,
+      "orbital_transform_seconds": 0.011334513000065272,
+      "panel_id": "H2O2_sto3g",
+      "solver_seconds": 0.3654767620000712,
+      "spin_square": 5.329070518200751e-15,
+      "stability": {
+        "external": null,
+        "internal": null,
+        "status": "not_applicable"
+      },
+      "system": "H2O2",
+      "wall_seconds": 0.37681939799995234
+    },
+    "resolved": true,
+    "retry_attempts": [
+      {
+        "ansatz": "full configuration interaction, spin-singlet solver",
+        "attempts": [],
+        "basis": "sto-3g",
+        "ci_vector_norm": 1.0,
+        "combined_rhf_fci_wall_seconds": 0.6412450310001532,
+        "combined_solver_workflow_seconds": 0.6168836259998898,
+        "converged": true,
+        "coordinate_name": "H-O-O-H torsion",
+        "coordinate_unit": "degree",
+        "coordinate_value": 30,
+        "dependency_rhf_solver_seconds": 0.049044836999883046,
+        "dependency_rhf_wall_seconds": 0.07340624200014645,
+        "determinants_ms0": 48400,
+        "diagnostics_seconds": 0.25110170599987214,
+        "energy_hartree": -148.8579563586171,
+        "fci_residual_norm": 5.199009876660745e-10,
+        "geometry_id": "H2O2_sto3g_phi30p00",
+        "method": "FCI",
+        "multiplicity_from_spin_square": 0.9999999999999609,
+        "natural_occupations": [
+          1.9999985833674894,
+          1.9999983480779955,
+          1.9989247873398281,
+          1.9981584204643539,
+          1.9967734690886594,
+          1.9961257126344443,
+          1.974364158905224,
+          1.969824576665442,
+          1.9292074966003634,
+          0.07657927258386733,
+          0.03141337274657152,
+          0.02863180152569976
+        ],
+        "nelec": [
+          9,
+          9
+        ],
+        "norb": 12,
+        "numerical_retry_setting": {
+          "lindep": 1e-20,
+          "max_space": 40
+        },
+        "orbital_transform_seconds": 0.01025828700016973,
+        "panel_id": "H2O2_sto3g",
+        "solver_seconds": 0.557573026,
+        "spin_square": -1.9539925233402755e-14,
+        "stability": {
+          "external": null,
+          "internal": null,
+          "status": "not_applicable"
+        },
+        "system": "H2O2",
+        "wall_seconds": 0.5678387890000067
+      }
+    ],
+    "total_retry_wall_seconds": 0.8923467370000253
+  },
+  {
+    "energy_change_hartree": -2.842170943040401e-14,
+    "fresh_rhf_dependency": {
+      "ansatz": "restricted closed-shell",
+      "attempts": [
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -148.75068231356488,
+          "initialization": "minao",
+          "wall_seconds": 0.024343839000039225
+        },
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -148.75068231356502,
+          "initialization": "atom",
+          "wall_seconds": 0.023341483999956836
+        }
+      ],
+      "converged": true,
+      "energy_hartree": -148.75068231356502,
+      "grid_level": null,
+      "grid_points": null,
+      "homo_lumo_gap_hartree": 0.8148349244673019,
+      "method": "RHF",
+      "orbital_energies_hartree": [
+        -20.322214425199668,
+        -20.321417649842743,
+        -1.4004681890595962,
+        -1.1291583111344352,
+        -0.6455232637295678,
+        -0.5433204415135806,
+        -0.47369483447289507,
+        -0.43532181750665133,
+        -0.3575995766074256,
+        0.4572353478598763,
+        0.5651862602787602,
+        0.6783261068210238
+      ],
+      "solver_seconds": 0.04768532299999606,
+      "spin_square": 0.0,
+      "spin_square_note": "Restricted closed-shell determinant by construction.",
+      "stability": {
+        "external": true,
+        "internal": true,
+        "internal_follow_attempts": 0,
+        "status": "checked"
+      },
+      "stability_seconds": 0.02130645499983075,
+      "wall_seconds": 0.0691567890000897
+    },
+    "geometry_id": "H2O2_sto3g_phi45p00",
+    "original_primary_result": {
+      "ansatz": "full configuration interaction, spin-singlet solver",
+      "attempts": [],
+      "basis": "sto-3g",
+      "ci_vector_norm": 1.0,
+      "combined_rhf_fci_wall_seconds": 0.48292724599991743,
+      "combined_solver_workflow_seconds": 0.4623245829998268,
+      "converged": false,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 45,
+      "dependency_rhf_solver_seconds": 0.07805451399985941,
+      "dependency_rhf_wall_seconds": 0.09865717699995002,
+      "determinants_ms0": 48400,
+      "diagnostics_seconds": 0.16179083799988803,
+      "energy_hartree": -148.86086979866553,
+      "fci_residual_norm": 5.6706428643915534e-08,
+      "geometry_id": "H2O2_sto3g_phi45p00",
+      "method": "FCI",
+      "multiplicity_from_spin_square": 1.000000000000048,
+      "natural_occupations": [
+        1.9999985957687787,
+        1.9999983736761668,
+        1.9987946259343534,
+        1.9982091758881215,
+        1.9970003025471843,
+        1.9960959583850144,
+        1.9738867390376897,
+        1.9703051376193566,
+        1.9291053510912446,
+        0.07659393336657828,
+        0.031025843342333825,
+        0.028985963343053017
+      ],
+      "nelec": [
+        9,
+        9
+      ],
+      "norb": 12,
+      "orbital_transform_seconds": 0.012566818000095736,
+      "panel_id": "H2O2_sto3g",
+      "solver_seconds": 0.37162342300007367,
+      "spin_square": 2.398081733190338e-14,
+      "stability": {
+        "external": null,
+        "internal": null,
+        "status": "not_applicable"
+      },
+      "system": "H2O2",
+      "wall_seconds": 0.3842700689999674
+    },
+    "resolved": true,
+    "retry_attempts": [
+      {
+        "ansatz": "full configuration interaction, spin-singlet solver",
+        "attempts": [],
+        "basis": "sto-3g",
+        "ci_vector_norm": 1.0,
+        "combined_rhf_fci_wall_seconds": 0.6256458029999976,
+        "combined_solver_workflow_seconds": 0.604174336999904,
+        "converged": true,
+        "coordinate_name": "H-O-O-H torsion",
+        "coordinate_unit": "degree",
+        "coordinate_value": 45,
+        "dependency_rhf_solver_seconds": 0.04768532299999606,
+        "dependency_rhf_wall_seconds": 0.0691567890000897,
+        "determinants_ms0": 48400,
+        "diagnostics_seconds": 0.251312764999966,
+        "energy_hartree": -148.86086979866556,
+        "fci_residual_norm": 4.3619078560484667e-10,
+        "geometry_id": "H2O2_sto3g_phi45p00",
+        "method": "FCI",
+        "multiplicity_from_spin_square": 1.000000000000039,
+        "natural_occupations": [
+          1.9999985957686752,
+          1.9999983736760163,
+          1.9987946255955835,
+          1.9982091759866136,
+          1.9970003044329327,
+          1.9960959582445779,
+          1.9738867393287798,
+          1.9703051381510843,
+          1.929105348484189,
+          0.0765939348079061,
+          0.03102584229197647,
+          0.028985963231587645
+        ],
+        "nelec": [
+          9,
+          9
+        ],
+        "norb": 12,
+        "numerical_retry_setting": {
+          "lindep": 1e-20,
+          "max_space": 40
+        },
+        "orbital_transform_seconds": 0.012048830999901838,
+        "panel_id": "H2O2_sto3g",
+        "solver_seconds": 0.5444326490001004,
+        "spin_square": 1.9539925233402755e-14,
+        "stability": {
+          "external": null,
+          "internal": null,
+          "status": "not_applicable"
+        },
+        "system": "H2O2",
+        "wall_seconds": 0.5564890139999079
+      }
+    ],
+    "total_retry_wall_seconds": 0.8769585679999636
+  },
+  {
+    "energy_change_hartree": -5.684341886080802e-14,
+    "fresh_rhf_dependency": {
+      "ansatz": "restricted closed-shell",
+      "attempts": [
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -148.75359830226387,
+          "initialization": "minao",
+          "wall_seconds": 0.025470158000189258
+        },
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -148.75359830226392,
+          "initialization": "atom",
+          "wall_seconds": 0.021735064000040438
+        }
+      ],
+      "converged": true,
+      "energy_hartree": -148.75359830226392,
+      "grid_level": null,
+      "grid_points": null,
+      "homo_lumo_gap_hartree": 0.8222907724665665,
+      "method": "RHF",
+      "orbital_energies_hartree": [
+        -20.321059337551816,
+        -20.320284262548366,
+        -1.3988253590923705,
+        -1.1285436479689723,
+        -0.6374145038276163,
+        -0.5558979726536301,
+        -0.47461170034027933,
+        -0.4195867260556144,
+        -0.3645688124960472,
+        0.4577219599705193,
+        0.5814665330514529,
+        0.6651361471788693
+      ],
+      "solver_seconds": 0.047205222000229696,
+      "spin_square": 0.0,
+      "spin_square_note": "Restricted closed-shell determinant by construction.",
+      "stability": {
+        "external": true,
+        "internal": true,
+        "internal_follow_attempts": 0,
+        "status": "checked"
+      },
+      "stability_seconds": 0.021866266999950312,
+      "wall_seconds": 0.069250731000011
+    },
+    "geometry_id": "H2O2_sto3g_phi60p00",
+    "original_primary_result": {
+      "ansatz": "full configuration interaction, spin-singlet solver",
+      "attempts": [],
+      "basis": "sto-3g",
+      "ci_vector_norm": 0.9999999999999999,
+      "combined_rhf_fci_wall_seconds": 0.43088300300019,
+      "combined_solver_workflow_seconds": 0.41152484100007314,
+      "converged": false,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 60,
+      "dependency_rhf_solver_seconds": 0.04815891699990971,
+      "dependency_rhf_wall_seconds": 0.06751707900002657,
+      "determinants_ms0": 48400,
+      "diagnostics_seconds": 0.1448725159998503,
+      "energy_hartree": -148.86363561975656,
+      "fci_residual_norm": 5.984579367370463e-08,
+      "geometry_id": "H2O2_sto3g_phi60p00",
+      "method": "FCI",
+      "multiplicity_from_spin_square": 0.9999999999999982,
+      "natural_occupations": [
+        1.9999986019422495,
+        1.9999983959512078,
+        1.998624296283391,
+        1.9982670204823318,
+        1.9972592921584318,
+        1.9960740107368193,
+        1.9733602173091145,
+        1.9709058889446236,
+        1.9289766913386417,
+        0.0766408705468679,
+        0.030625975154177087,
+        0.02926873915206525
+      ],
+      "nelec": [
+        9,
+        9
+      ],
+      "norb": 12,
+      "orbital_transform_seconds": 0.012074642000015956,
+      "panel_id": "H2O2_sto3g",
+      "solver_seconds": 0.35124976600013724,
+      "spin_square": -8.881784197001252e-16,
+      "stability": {
+        "external": null,
+        "internal": null,
+        "status": "not_applicable"
+      },
+      "system": "H2O2",
+      "wall_seconds": 0.36336592400016343
+    },
+    "resolved": true,
+    "retry_attempts": [
+      {
+        "ansatz": "full configuration interaction, spin-singlet solver",
+        "attempts": [],
+        "basis": "sto-3g",
+        "ci_vector_norm": 1.0,
+        "combined_rhf_fci_wall_seconds": 0.626215540000203,
+        "combined_solver_workflow_seconds": 0.6041700310004217,
+        "converged": true,
+        "coordinate_name": "H-O-O-H torsion",
+        "coordinate_unit": "degree",
+        "coordinate_value": 60,
+        "dependency_rhf_solver_seconds": 0.047205222000229696,
+        "dependency_rhf_wall_seconds": 0.069250731000011,
+        "determinants_ms0": 48400,
+        "diagnostics_seconds": 0.2514117979999355,
+        "energy_hartree": -148.86363561975662,
+        "fci_residual_norm": 4.107537675813587e-10,
+        "geometry_id": "H2O2_sto3g_phi60p00",
+        "method": "FCI",
+        "multiplicity_from_spin_square": 1.0000000000000338,
+        "natural_occupations": [
+          1.9999986019420872,
+          1.9999983959510155,
+          1.998624295789997,
+          1.9982670206332276,
+          1.9972592941987029,
+          1.996074010717897,
+          1.9733602177897558,
+          1.9709058893026554,
+          1.9289766884508686,
+          0.07664087228001577,
+          0.03062597407864165,
+          0.029268738864957556
+        ],
+        "nelec": [
+          9,
+          9
+        ],
+        "norb": 12,
+        "numerical_retry_setting": {
+          "lindep": 1e-20,
+          "max_space": 40
+        },
+        "orbital_transform_seconds": 0.011436835000040446,
+        "panel_id": "H2O2_sto3g",
+        "solver_seconds": 0.5455199400000765,
+        "spin_square": 1.687538997430238e-14,
+        "stability": {
+          "external": null,
+          "internal": null,
+          "status": "not_applicable"
+        },
+        "system": "H2O2",
+        "wall_seconds": 0.556964809000192
+      }
+    ],
+    "total_retry_wall_seconds": 0.8776273380001385
+  },
+  {
+    "energy_change_hartree": 5.684341886080802e-14,
+    "fresh_rhf_dependency": {
+      "ansatz": "restricted closed-shell",
+      "attempts": [
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -148.75594533021297,
+          "initialization": "minao",
+          "wall_seconds": 0.023751092000111385
+        },
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -148.75594533021297,
+          "initialization": "atom",
+          "wall_seconds": 0.023369354000124076
+        }
+      ],
+      "converged": true,
+      "energy_hartree": -148.75594533021297,
+      "grid_level": null,
+      "grid_points": null,
+      "homo_lumo_gap_hartree": 0.8311720322194905,
+      "method": "RHF",
+      "orbital_energies_hartree": [
+        -20.31936823883797,
+        -20.31861079880089,
+        -1.3968190467839499,
+        -1.127706777012376,
+        -0.627790217558769,
+        -0.5673656039519953,
+        -0.47592787538039694,
+        -0.4037970804158738,
+        -0.3725413651910833,
+        0.45863066702840727,
+        0.5959970580653013,
+        0.654735490925213
+      ],
+      "solver_seconds": 0.04712044600023546,
+      "spin_square": 0.0,
+      "spin_square_note": "Restricted closed-shell determinant by construction.",
+      "stability": {
+        "external": true,
+        "internal": true,
+        "internal_follow_attempts": 0,
+        "status": "checked"
+      },
+      "stability_seconds": 0.021290835999934643,
+      "wall_seconds": 0.06864230500013946
+    },
+    "geometry_id": "H2O2_sto3g_phi75p00",
+    "original_primary_result": {
+      "ansatz": "full configuration interaction, spin-singlet solver",
+      "attempts": [],
+      "basis": "sto-3g",
+      "ci_vector_norm": 1.0,
+      "combined_rhf_fci_wall_seconds": 0.4187373209999805,
+      "combined_solver_workflow_seconds": 0.397959081999943,
+      "converged": false,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 75,
+      "dependency_rhf_solver_seconds": 0.050246781999931045,
+      "dependency_rhf_wall_seconds": 0.07102502099996855,
+      "determinants_ms0": 48400,
+      "diagnostics_seconds": 0.14437142299993866,
+      "energy_hartree": -148.86579032478932,
+      "fci_residual_norm": 6.517722019199159e-08,
+      "geometry_id": "H2O2_sto3g_phi75p00",
+      "method": "FCI",
+      "multiplicity_from_spin_square": 1.0000000000000178,
+      "natural_occupations": [
+        1.9999985982144308,
+        1.9999984133031625,
+        1.9984178162346227,
+        1.9983333357162185,
+        1.9975159816481538,
+        1.9960675559287306,
+        1.9728357908642205,
+        1.971584209947584,
+        1.928835008990686,
+        0.07672995035652468,
+        0.030283750426798095,
+        0.02939958836874653
+      ],
+      "nelec": [
+        9,
+        9
+      ],
+      "norb": 12,
+      "orbital_transform_seconds": 0.009941421000121409,
+      "panel_id": "H2O2_sto3g",
+      "solver_seconds": 0.3377626929998314,
+      "spin_square": 8.881784197001252e-15,
+      "stability": {
+        "external": null,
+        "internal": null,
+        "status": "not_applicable"
+      },
+      "system": "H2O2",
+      "wall_seconds": 0.34771230000001196
+    },
+    "resolved": true,
+    "retry_attempts": [
+      {
+        "ansatz": "full configuration interaction, spin-singlet solver",
+        "attempts": [],
+        "basis": "sto-3g",
+        "ci_vector_norm": 1.0,
+        "combined_rhf_fci_wall_seconds": 0.6304782720001185,
+        "combined_solver_workflow_seconds": 0.6089564130002145,
+        "converged": true,
+        "coordinate_name": "H-O-O-H torsion",
+        "coordinate_unit": "degree",
+        "coordinate_value": 75,
+        "dependency_rhf_solver_seconds": 0.04712044600023546,
+        "dependency_rhf_wall_seconds": 0.06864230500013946,
+        "determinants_ms0": 48400,
+        "diagnostics_seconds": 0.251634648000163,
+        "energy_hartree": -148.86579032478926,
+        "fci_residual_norm": 4.666117968297103e-10,
+        "geometry_id": "H2O2_sto3g_phi75p00",
+        "method": "FCI",
+        "multiplicity_from_spin_square": 1.0000000000000266,
+        "natural_occupations": [
+          1.9999985982142352,
+          1.9999984133029662,
+          1.9984178154694099,
+          1.9983333360109263,
+          1.997515983594757,
+          1.9960675559488676,
+          1.9728357913833052,
+          1.9715842101672318,
+          1.9288350061884412,
+          0.07672995220143439,
+          0.03028374953920232,
+          0.029399587979078292
+        ],
+        "nelec": [
+          9,
+          9
+        ],
+        "norb": 12,
+        "numerical_retry_setting": {
+          "lindep": 1e-20,
+          "max_space": 40
+        },
+        "orbital_transform_seconds": 0.012254569999868181,
+        "panel_id": "H2O2_sto3g",
+        "solver_seconds": 0.5495731869998508,
+        "spin_square": 1.3322676295501878e-14,
+        "stability": {
+          "external": null,
+          "internal": null,
+          "status": "not_applicable"
+        },
+        "system": "H2O2",
+        "wall_seconds": 0.5618359669999791
+      }
+    ],
+    "total_retry_wall_seconds": 0.8821129200002815
+  },
+  {
+    "energy_change_hartree": 0.0,
+    "fresh_rhf_dependency": {
+      "ansatz": "restricted closed-shell",
+      "attempts": [
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -148.7575940175177,
+          "initialization": "minao",
+          "wall_seconds": 0.025280370000018593
+        },
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -148.75759401751768,
+          "initialization": "atom",
+          "wall_seconds": 0.022041022000166777
+        }
+      ],
+      "converged": true,
+      "energy_hartree": -148.7575940175177,
+      "grid_level": null,
+      "grid_points": null,
+      "homo_lumo_gap_hartree": 0.8408945637759591,
+      "method": "RHF",
+      "orbital_energies_hartree": [
+        -20.317348227044867,
+        -20.316602673623994,
+        -1.3946265890119944,
+        -1.1267415855054177,
+        -0.6170511897544371,
+        -0.5773812046213405,
+        -0.477955972082039,
+        -0.3886561279922822,
+        -0.38101264672771085,
+        0.45988191704824816,
+        0.6071371866330458,
+        0.6478631286413562
+      ],
+      "solver_seconds": 0.04732139200018537,
+      "spin_square": 0.0,
+      "spin_square_note": "Restricted closed-shell determinant by construction.",
+      "stability": {
+        "external": true,
+        "internal": true,
+        "internal_follow_attempts": 0,
+        "status": "checked"
+      },
+      "stability_seconds": 0.024010395999994216,
+      "wall_seconds": 0.07149320500002432
+    },
+    "geometry_id": "H2O2_sto3g_phi90p00",
+    "original_primary_result": {
+      "ansatz": "full configuration interaction, spin-singlet solver",
+      "attempts": [],
+      "basis": "sto-3g",
+      "ci_vector_norm": 1.0,
+      "combined_rhf_fci_wall_seconds": 0.42575539499989645,
+      "combined_solver_workflow_seconds": 0.40450759500004096,
+      "converged": false,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 90,
+      "dependency_rhf_solver_seconds": 0.04523660500012738,
+      "dependency_rhf_wall_seconds": 0.06648440499998287,
+      "determinants_ms0": 48400,
+      "diagnostics_seconds": 0.14544942699990315,
+      "energy_hartree": -148.86721891936537,
+      "fci_residual_norm": 6.955539706011075e-08,
+      "geometry_id": "H2O2_sto3g_phi90p00",
+      "method": "FCI",
+      "multiplicity_from_spin_square": 1.000000000000048,
+      "natural_occupations": [
+        1.999998583424848,
+        1.9999984261433008,
+        1.9984187773809703,
+        1.9981789351096393,
+        1.9977381516762676,
+        1.9960794786816518,
+        1.9723452083252313,
+        1.9722997228211643,
+        1.9286930230149844,
+        0.07686466229246927,
+        0.030028119198403536,
+        0.029356911930943443
+      ],
+      "nelec": [
+        9,
+        9
+      ],
+      "norb": 12,
+      "orbital_transform_seconds": 0.009938482000052318,
+      "panel_id": "H2O2_sto3g",
+      "solver_seconds": 0.3493244769999819,
+      "spin_square": 2.398081733190338e-14,
+      "stability": {
+        "external": null,
+        "internal": null,
+        "status": "not_applicable"
+      },
+      "system": "H2O2",
+      "wall_seconds": 0.3592709899999136
+    },
+    "resolved": true,
+    "retry_attempts": [
+      {
+        "ansatz": "full configuration interaction, spin-singlet solver",
+        "attempts": [],
+        "basis": "sto-3g",
+        "ci_vector_norm": 1.0,
+        "combined_rhf_fci_wall_seconds": 0.6302925830000277,
+        "combined_solver_workflow_seconds": 0.6061207700001887,
+        "converged": true,
+        "coordinate_name": "H-O-O-H torsion",
+        "coordinate_unit": "degree",
+        "coordinate_value": 90,
+        "dependency_rhf_solver_seconds": 0.04732139200018537,
+        "dependency_rhf_wall_seconds": 0.07149320500002432,
+        "determinants_ms0": 48400,
+        "diagnostics_seconds": 0.2520798079999622,
+        "energy_hartree": -148.86721891936537,
+        "fci_residual_norm": 5.19342845067905e-10,
+        "geometry_id": "H2O2_sto3g_phi90p00",
+        "method": "FCI",
+        "multiplicity_from_spin_square": 1.0000000000000178,
+        "natural_occupations": [
+          1.99999858342465,
+          1.9999984261431265,
+          1.9984187779731934,
+          1.9981789339506215,
+          1.9977381533188028,
+          1.9960794786303884,
+          1.9723452087164464,
+          1.972299722983893,
+          1.9286930205525368,
+          0.0768646641626326,
+          0.030028118551315153,
+          0.029356911592328328
+        ],
+        "nelec": [
+          9,
+          9
+        ],
+        "norb": 12,
+        "numerical_retry_setting": {
+          "lindep": 1e-20,
+          "max_space": 40
+        },
+        "orbital_transform_seconds": 0.01026161000004322,
+        "panel_id": "H2O2_sto3g",
+        "solver_seconds": 0.5485303820000809,
+        "spin_square": 8.881784197001252e-15,
+        "stability": {
+          "external": null,
+          "internal": null,
+          "status": "not_applicable"
+        },
+        "system": "H2O2",
+        "wall_seconds": 0.5587993780000033
+      }
+    ],
+    "total_retry_wall_seconds": 0.8823723909999899
+  },
+  {
+    "energy_change_hartree": -2.842170943040401e-14,
+    "fresh_rhf_dependency": {
+      "ansatz": "restricted closed-shell",
+      "attempts": [
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -148.7586392552116,
+          "initialization": "minao",
+          "wall_seconds": 0.023325590000013108
+        },
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -148.75863925521156,
+          "initialization": "atom",
+          "wall_seconds": 0.023331054999971457
+        }
+      ],
+      "converged": true,
+      "energy_hartree": -148.7586392552116,
+      "grid_level": null,
+      "grid_points": null,
+      "homo_lumo_gap_hartree": 0.8361014859539505,
+      "method": "RHF",
+      "orbital_energies_hartree": [
+        -20.31528626551377,
+        -20.314546963492468,
+        -1.392456475026786,
+        -1.1257741201097309,
+        -0.6055846058138422,
+        -0.5858454210425711,
+        -0.48107596713048195,
+        -0.3894176041394214,
+        -0.37480029187956154,
+        0.46130119407438896,
+        0.61444565943158,
+        0.6442238817711691
+      ],
+      "solver_seconds": 0.046656644999984564,
+      "spin_square": 0.0,
+      "spin_square_note": "Restricted closed-shell determinant by construction.",
+      "stability": {
+        "external": true,
+        "internal": true,
+        "internal_follow_attempts": 0,
+        "status": "checked"
+      },
+      "stability_seconds": 0.02297593399998732,
+      "wall_seconds": 0.06979712399993332
+    },
+    "geometry_id": "H2O2_sto3g_phi105p00",
+    "original_primary_result": {
+      "ansatz": "full configuration interaction, spin-singlet solver",
+      "attempts": [],
+      "basis": "sto-3g",
+      "ci_vector_norm": 1.0,
+      "combined_rhf_fci_wall_seconds": 0.43051714700004595,
+      "combined_solver_workflow_seconds": 0.4097745379999651,
+      "converged": false,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 105,
+      "dependency_rhf_solver_seconds": 0.044269831000065096,
+      "dependency_rhf_wall_seconds": 0.06501244000014594,
+      "determinants_ms0": 48400,
+      "diagnostics_seconds": 0.23757456900011675,
+      "energy_hartree": -148.8680349626642,
+      "fci_residual_norm": 7.122983810456474e-08,
+      "geometry_id": "H2O2_sto3g_phi105p00",
+      "method": "FCI",
+      "multiplicity_from_spin_square": 0.999999999999984,
+      "natural_occupations": [
+        1.99999855778901,
+        1.9999984351542812,
+        1.9985362413720602,
+        1.9979134538149186,
+        1.9978991405046518,
+        1.9961098781426099,
+        1.9730114222883206,
+        1.9719119121611517,
+        1.9285606500498618,
+        0.07704092157216455,
+        0.02985339633630546,
+        0.029165990814597174
+      ],
+      "nelec": [
+        9,
+        9
+      ],
+      "norb": 12,
+      "orbital_transform_seconds": 0.01003005799998391,
+      "panel_id": "H2O2_sto3g",
+      "solver_seconds": 0.3554668290000791,
+      "spin_square": -7.993605777301127e-15,
+      "stability": {
+        "external": null,
+        "internal": null,
+        "status": "not_applicable"
+      },
+      "system": "H2O2",
+      "wall_seconds": 0.3655047069999
+    },
+    "resolved": true,
+    "retry_attempts": [
+      {
+        "ansatz": "full configuration interaction, spin-singlet solver",
+        "attempts": [],
+        "basis": "sto-3g",
+        "ci_vector_norm": 1.0,
+        "combined_rhf_fci_wall_seconds": 0.6393819549998625,
+        "combined_solver_workflow_seconds": 0.6162414759999137,
+        "converged": true,
+        "coordinate_name": "H-O-O-H torsion",
+        "coordinate_unit": "degree",
+        "coordinate_value": 105,
+        "dependency_rhf_solver_seconds": 0.046656644999984564,
+        "dependency_rhf_wall_seconds": 0.06979712399993332,
+        "determinants_ms0": 48400,
+        "diagnostics_seconds": 0.25310251099995185,
+        "energy_hartree": -148.86803496266424,
+        "fci_residual_norm": 5.502658387214531e-10,
+        "geometry_id": "H2O2_sto3g_phi105p00",
+        "method": "FCI",
+        "multiplicity_from_spin_square": 1.000000000000023,
+        "natural_occupations": [
+          1.99999855778883,
+          1.9999984351541245,
+          1.9985362423245017,
+          1.997913452336182,
+          1.9978991416367409,
+          1.9961098779737323,
+          1.9730114224041682,
+          1.9719119123568336,
+          1.9285606479909403,
+          0.07704092349859967,
+          0.02985339590504954,
+          0.029165990630142167
+        ],
+        "nelec": [
+          9,
+          9
+        ],
+        "norb": 12,
+        "numerical_retry_setting": {
+          "lindep": 1e-20,
+          "max_space": 40
+        },
+        "orbital_transform_seconds": 0.011879473999897527,
+        "panel_id": "H2O2_sto3g",
+        "solver_seconds": 0.5576974959999461,
+        "spin_square": 1.1546319456101628e-14,
+        "stability": {
+          "external": null,
+          "internal": null,
+          "status": "not_applicable"
+        },
+        "system": "H2O2",
+        "wall_seconds": 0.5695848309999292
+      }
+    ],
+    "total_retry_wall_seconds": 0.8924844659998143
+  },
+  {
+    "energy_change_hartree": 2.842170943040401e-14,
+    "fresh_rhf_dependency": {
+      "ansatz": "restricted closed-shell",
+      "attempts": [
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -148.75925918284346,
+          "initialization": "minao",
+          "wall_seconds": 0.024159669999789912
+        },
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -148.7592591828433,
+          "initialization": "atom",
+          "wall_seconds": 0.022102150000137044
+        }
+      ],
+      "converged": true,
+      "energy_hartree": -148.75925918284346,
+      "grid_level": null,
+      "grid_points": null,
+      "homo_lumo_gap_hartree": 0.8254695319536609,
+      "method": "RHF",
+      "orbital_energies_hartree": [
+        -20.313444254025324,
+        -20.31270679397889,
+        -1.390501378696086,
+        -1.1249196846336962,
+        -0.5937861866898969,
+        -0.5927645822868527,
+        -0.48559579604278535,
+        -0.39713875825775957,
+        -0.36278258513618666,
+        0.46268694681747424,
+        0.6183842517676627,
+        0.6430137656130588
+      ],
+      "solver_seconds": 0.046261819999926956,
+      "spin_square": 0.0,
+      "spin_square_note": "Restricted closed-shell determinant by construction.",
+      "stability": {
+        "external": true,
+        "internal": true,
+        "internal_follow_attempts": 0,
+        "status": "checked"
+      },
+      "stability_seconds": 0.02562486099986927,
+      "wall_seconds": 0.07206577600004493
+    },
+    "geometry_id": "H2O2_sto3g_phi120p00",
+    "original_primary_result": {
+      "ansatz": "full configuration interaction, spin-singlet solver",
+      "attempts": [],
+      "basis": "sto-3g",
+      "ci_vector_norm": 1.0,
+      "combined_rhf_fci_wall_seconds": 0.5390799609999704,
+      "combined_solver_workflow_seconds": 0.523012731000108,
+      "converged": false,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 120,
+      "dependency_rhf_solver_seconds": 0.044104888000219944,
+      "dependency_rhf_wall_seconds": 0.060172118000082264,
+      "determinants_ms0": 48400,
+      "diagnostics_seconds": 0.2533951729999444,
+      "energy_hartree": -148.86843689585893,
+      "fci_residual_norm": 5.9011630867792183e-08,
+      "geometry_id": "H2O2_sto3g_phi120p00",
+      "method": "FCI",
+      "multiplicity_from_spin_square": 0.9999999999999591,
+      "natural_occupations": [
+        1.9999985224879049,
+        1.9999984409500606,
+        1.9986804156172013,
+        1.9979947011523103,
+        1.9976307152619035,
+        1.9961587329720145,
+        1.973676090734939,
+        1.971553897524245,
+        1.9284449413199611,
+        0.07724515903574347,
+        0.029737688870385304,
+        0.028880694073157853
+      ],
+      "nelec": [
+        9,
+        9
+      ],
+      "norb": 12,
+      "orbital_transform_seconds": 0.01769485199997689,
+      "panel_id": "H2O2_sto3g",
+      "solver_seconds": 0.4611247249999906,
+      "spin_square": -2.042810365310288e-14,
+      "stability": {
+        "external": null,
+        "internal": null,
+        "status": "not_applicable"
+      },
+      "system": "H2O2",
+      "wall_seconds": 0.4789078429998881
+    },
+    "resolved": true,
+    "retry_attempts": [
+      {
+        "ansatz": "full configuration interaction, spin-singlet solver",
+        "attempts": [],
+        "basis": "sto-3g",
+        "ci_vector_norm": 1.0,
+        "combined_rhf_fci_wall_seconds": 0.6290694640001675,
+        "combined_solver_workflow_seconds": 0.6032655080000495,
+        "converged": true,
+        "coordinate_name": "H-O-O-H torsion",
+        "coordinate_unit": "degree",
+        "coordinate_value": 120,
+        "dependency_rhf_solver_seconds": 0.046261819999926956,
+        "dependency_rhf_wall_seconds": 0.07206577600004493,
+        "determinants_ms0": 48400,
+        "diagnostics_seconds": 0.2530585689999043,
+        "energy_hartree": -148.8684368958589,
+        "fci_residual_norm": 5.350752741409358e-10,
+        "geometry_id": "H2O2_sto3g_phi120p00",
+        "method": "FCI",
+        "multiplicity_from_spin_square": 0.9999999999999716,
+        "natural_occupations": [
+          1.99999852248786,
+          1.9999984409500327,
+          1.9986804163370215,
+          1.9979947016876338,
+          1.9976307143434602,
+          1.9961587329269252,
+          1.9736760907465316,
+          1.97155389766393,
+          1.928444939732897,
+          0.07724516050135469,
+          0.029737688541768392,
+          0.028880694080507047
+        ],
+        "nelec": [
+          9,
+          9
+        ],
+        "norb": 12,
+        "numerical_retry_setting": {
+          "lindep": 1e-20,
+          "max_space": 40
+        },
+        "orbital_transform_seconds": 0.010239248000061707,
+        "panel_id": "H2O2_sto3g",
+        "solver_seconds": 0.5467565449998801,
+        "spin_square": -1.4210854715202004e-14,
+        "stability": {
+          "external": null,
+          "internal": null,
+          "status": "not_applicable"
+        },
+        "system": "H2O2",
+        "wall_seconds": 0.5570036880001226
+      }
+    ],
+    "total_retry_wall_seconds": 0.8821280330000718
+  },
+  {
+    "energy_change_hartree": 0.0,
+    "fresh_rhf_dependency": {
+      "ansatz": "restricted closed-shell",
+      "attempts": [
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -148.75961863816252,
+          "initialization": "minao",
+          "wall_seconds": 0.0237916739999946
+        },
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -148.75961863816266,
+          "initialization": "atom",
+          "wall_seconds": 0.023562876999903892
+        }
+      ],
+      "converged": true,
+      "energy_hartree": -148.75961863816266,
+      "grid_level": null,
+      "grid_points": null,
+      "homo_lumo_gap_hartree": 0.8169136473295453,
+      "method": "RHF",
+      "orbital_energies_hartree": [
+        -20.311991121503258,
+        -20.31125277606636,
+        -1.3889035751635763,
+        -1.1242523324096152,
+        -0.5981642008762699,
+        -0.5821391709766747,
+        -0.49153451153919414,
+        -0.4035955791525251,
+        -0.3530425829621199,
+        0.4638710643674254,
+        0.6198981779051772,
+        0.6432893723497659
+      ],
+      "solver_seconds": 0.04735455099989849,
+      "spin_square": 0.0,
+      "spin_square_note": "Restricted closed-shell determinant by construction.",
+      "stability": {
+        "external": true,
+        "internal": true,
+        "internal_follow_attempts": 0,
+        "status": "checked"
+      },
+      "stability_seconds": 0.020338555000080305,
+      "wall_seconds": 0.067884911000192
+    },
+    "geometry_id": "H2O2_sto3g_phi135p00",
+    "original_primary_result": {
+      "ansatz": "full configuration interaction, spin-singlet solver",
+      "attempts": [],
+      "basis": "sto-3g",
+      "ci_vector_norm": 1.0,
+      "combined_rhf_fci_wall_seconds": 0.5283751329998267,
+      "combined_solver_workflow_seconds": 0.5062061250000625,
+      "converged": false,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 135,
+      "dependency_rhf_solver_seconds": 0.047194206000085615,
+      "dependency_rhf_wall_seconds": 0.0693632139998499,
+      "determinants_ms0": 48400,
+      "diagnostics_seconds": 0.26046687199982443,
+      "energy_hartree": -148.86860835607197,
+      "fci_residual_norm": 5.968973364413359e-08,
+      "geometry_id": "H2O2_sto3g_phi135p00",
+      "method": "FCI",
+      "multiplicity_from_spin_square": 1.0000000000000089,
+      "natural_occupations": [
+        1.9999984804889899,
+        1.9999984442169214,
+        1.998824668380721,
+        1.9980441729815832,
+        1.9973440802252036,
+        1.9962278919078338,
+        1.9742498393110972,
+        1.9712813971259664,
+        1.9283507898416081,
+        0.0774538627496786,
+        0.029659478899042524,
+        0.02856689387120669
+      ],
+      "nelec": [
+        9,
+        9
+      ],
+      "norb": 12,
+      "orbital_transform_seconds": 0.014506278999988353,
+      "panel_id": "H2O2_sto3g",
+      "solver_seconds": 0.4444973160000245,
+      "spin_square": 4.440892098500626e-15,
+      "stability": {
+        "external": null,
+        "internal": null,
+        "status": "not_applicable"
+      },
+      "system": "H2O2",
+      "wall_seconds": 0.45901191899997684
+    },
+    "resolved": true,
+    "retry_attempts": [
+      {
+        "ansatz": "full configuration interaction, spin-singlet solver",
+        "attempts": [],
+        "basis": "sto-3g",
+        "ci_vector_norm": 1.0,
+        "combined_rhf_fci_wall_seconds": 0.626871673000096,
+        "combined_solver_workflow_seconds": 0.6063413129998025,
+        "converged": true,
+        "coordinate_name": "H-O-O-H torsion",
+        "coordinate_unit": "degree",
+        "coordinate_value": 135,
+        "dependency_rhf_solver_seconds": 0.04735455099989849,
+        "dependency_rhf_wall_seconds": 0.067884911000192,
+        "determinants_ms0": 48400,
+        "diagnostics_seconds": 0.25160817999994833,
+        "energy_hartree": -148.86860835607197,
+        "fci_residual_norm": 4.367599414493973e-10,
+        "geometry_id": "H2O2_sto3g_phi135p00",
+        "method": "FCI",
+        "multiplicity_from_spin_square": 1.0000000000000195,
+        "natural_occupations": [
+          1.9999984804890207,
+          1.999998444216937,
+          1.9988246690392575,
+          1.9980441734044927,
+          1.9973440792463393,
+          1.9962278917757847,
+          1.9742498392818137,
+          1.9712813972983347,
+          1.9283507881701072,
+          0.07745386458497669,
+          0.029659478541457895,
+          0.02856689395137326
+        ],
+        "nelec": [
+          9,
+          9
+        ],
+        "norb": 12,
+        "numerical_retry_setting": {
+          "lindep": 1e-20,
+          "max_space": 40
+        },
+        "orbital_transform_seconds": 0.010368455999923754,
+        "panel_id": "H2O2_sto3g",
+        "solver_seconds": 0.5486107270000957,
+        "spin_square": 9.769962616701378e-15,
+        "stability": {
+          "external": null,
+          "internal": null,
+          "status": "not_applicable"
+        },
+        "system": "H2O2",
+        "wall_seconds": 0.558986761999904
+      }
+    ],
+    "total_retry_wall_seconds": 0.8784798530000444
+  },
+  {
+    "energy_change_hartree": 5.684341886080802e-14,
+    "fresh_rhf_dependency": {
+      "ansatz": "restricted closed-shell",
+      "attempts": [
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -148.75982779985281,
+          "initialization": "minao",
+          "wall_seconds": 0.02329642699987744
+        },
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -148.7598277998527,
+          "initialization": "atom",
+          "wall_seconds": 0.02289798200013138
+        }
+      ],
+      "converged": true,
+      "energy_hartree": -148.75982779985281,
+      "grid_level": null,
+      "grid_points": null,
+      "homo_lumo_gap_hartree": 0.8106443168552252,
+      "method": "RHF",
+      "orbital_energies_hartree": [
+        -20.310987443721285,
+        -20.310247133920235,
+        -1.387742783931587,
+        -1.1237963353413112,
+        -0.6020485265757932,
+        -0.5714163706349048,
+        -0.4983188718886803,
+        -0.40837122468868425,
+        -0.3458944865559248,
+        0.4647498302993004,
+        0.620044756030615,
+        0.6441803848564358
+      ],
+      "solver_seconds": 0.04619440900000882,
+      "spin_square": 0.0,
+      "spin_square_note": "Restricted closed-shell determinant by construction.",
+      "stability": {
+        "external": true,
+        "internal": true,
+        "internal_follow_attempts": 0,
+        "status": "checked"
+      },
+      "stability_seconds": 0.020191262000025745,
+      "wall_seconds": 0.06658272200002102
+    },
+    "geometry_id": "H2O2_sto3g_phi150p00",
+    "original_primary_result": {
+      "ansatz": "full configuration interaction, spin-singlet solver",
+      "attempts": [],
+      "basis": "sto-3g",
+      "ci_vector_norm": 1.0,
+      "combined_rhf_fci_wall_seconds": 0.5215272240000104,
+      "combined_solver_workflow_seconds": 0.5008735940000406,
+      "converged": false,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 150,
+      "dependency_rhf_solver_seconds": 0.04799878499989063,
+      "dependency_rhf_wall_seconds": 0.06865241499986041,
+      "determinants_ms0": 48400,
+      "diagnostics_seconds": 0.2663844680000693,
+      "energy_hartree": -148.86867419393673,
+      "fci_residual_norm": 5.479324911549992e-08,
+      "geometry_id": "H2O2_sto3g_phi150p00",
+      "method": "FCI",
+      "multiplicity_from_spin_square": 0.9999999999999858,
+      "natural_occupations": [
+        1.9999984457483932,
+        1.9999984380836882,
+        1.9989429997665251,
+        1.9980679839906939,
+        1.9970698263617435,
+        1.996321887779355,
+        1.9746923170798347,
+        1.9710951822458616,
+        1.9282815177631454,
+        0.07763647819668942,
+        0.02960595371758709,
+        0.028288969266227246
+      ],
+      "nelec": [
+        9,
+        9
+      ],
+      "norb": 12,
+      "orbital_transform_seconds": 0.01173130699999092,
+      "panel_id": "H2O2_sto3g",
+      "solver_seconds": 0.4411347149998619,
+      "spin_square": -7.105427357601002e-15,
+      "stability": {
+        "external": null,
+        "internal": null,
+        "status": "not_applicable"
+      },
+      "system": "H2O2",
+      "wall_seconds": 0.45287480900015
+    },
+    "resolved": true,
+    "retry_attempts": [
+      {
+        "ansatz": "full configuration interaction, spin-singlet solver",
+        "attempts": [],
+        "basis": "sto-3g",
+        "ci_vector_norm": 1.0,
+        "combined_rhf_fci_wall_seconds": 0.6282101480001074,
+        "combined_solver_workflow_seconds": 0.6078218350000952,
+        "converged": true,
+        "coordinate_name": "H-O-O-H torsion",
+        "coordinate_unit": "degree",
+        "coordinate_value": 150,
+        "dependency_rhf_solver_seconds": 0.04619440900000882,
+        "dependency_rhf_wall_seconds": 0.06658272200002102,
+        "determinants_ms0": 48400,
+        "diagnostics_seconds": 0.2505112599999393,
+        "energy_hartree": -148.86867419393667,
+        "fci_residual_norm": 3.685231816751421e-10,
+        "geometry_id": "H2O2_sto3g_phi150p00",
+        "method": "FCI",
+        "multiplicity_from_spin_square": 1.0000000000000107,
+        "natural_occupations": [
+          1.999998445748418,
+          1.999998438083742,
+          1.9989429997772543,
+          1.9980679842507632,
+          1.9970698265577917,
+          1.9963218881684408,
+          1.974692317049548,
+          1.97109518231686,
+          1.9282815164333904,
+          0.07763647857869335,
+          0.029605953473737623,
+          0.028288969561129723
+        ],
+        "nelec": [
+          9,
+          9
+        ],
+        "norb": 12,
+        "numerical_retry_setting": {
+          "lindep": 1e-20,
+          "max_space": 40
+        },
+        "orbital_transform_seconds": 0.011350897000056648,
+        "panel_id": "H2O2_sto3g",
+        "solver_seconds": 0.5502678409998225,
+        "spin_square": 5.329070518200751e-15,
+        "stability": {
+          "external": null,
+          "internal": null,
+          "status": "not_applicable"
+        },
+        "system": "H2O2",
+        "wall_seconds": 0.5616274260000864
+      }
+    ],
+    "total_retry_wall_seconds": 0.8787214080000467
+  },
+  {
+    "energy_change_hartree": -2.842170943040401e-14,
+    "fresh_rhf_dependency": {
+      "ansatz": "restricted closed-shell",
+      "attempts": [
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -148.75994140878169,
+          "initialization": "minao",
+          "wall_seconds": 0.023453255000049467
+        },
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -148.75994140878183,
+          "initialization": "atom",
+          "wall_seconds": 0.021981578999884732
+        }
+      ],
+      "converged": true,
+      "energy_hartree": -148.75994140878183,
+      "grid_level": null,
+      "grid_points": null,
+      "homo_lumo_gap_hartree": 0.8068173474033484,
+      "method": "RHF",
+      "orbital_energies_hartree": [
+        -20.310415353273406,
+        -20.30967331320002,
+        -1.3870467573338643,
+        -1.123539215937258,
+        -0.6043973672735438,
+        -0.5631134259874945,
+        -0.5043801163636911,
+        -0.41126584481643824,
+        -0.3415365783208275,
+        0.465280769082521,
+        0.6197316662414664,
+        0.645003948669952
+      ],
+      "solver_seconds": 0.0454348339999342,
+      "spin_square": 0.0,
+      "spin_square_note": "Restricted closed-shell determinant by construction.",
+      "stability": {
+        "external": true,
+        "internal": true,
+        "internal_follow_attempts": 0,
+        "status": "checked"
+      },
+      "stability_seconds": 0.018803036999997857,
+      "wall_seconds": 0.0644305710000026
+    },
+    "geometry_id": "H2O2_sto3g_phi165p00",
+    "original_primary_result": {
+      "ansatz": "full configuration interaction, spin-singlet solver",
+      "attempts": [],
+      "basis": "sto-3g",
+      "ci_vector_norm": 1.0,
+      "combined_rhf_fci_wall_seconds": 0.5166136399998322,
+      "combined_solver_workflow_seconds": 0.4960640549998061,
+      "converged": false,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 165,
+      "dependency_rhf_solver_seconds": 0.05151401899979646,
+      "dependency_rhf_wall_seconds": 0.07206360399982259,
+      "determinants_ms0": 48400,
+      "diagnostics_seconds": 0.2530040269998608,
+      "energy_hartree": -148.86869862473037,
+      "fci_residual_norm": 5.4160356683885254e-08,
+      "geometry_id": "H2O2_sto3g_phi165p00",
+      "method": "FCI",
+      "multiplicity_from_spin_square": 1.0000000000000036,
+      "natural_occupations": [
+        1.9999984463039966,
+        1.9999984053291733,
+        1.9990193389970898,
+        1.9980783615430067,
+        1.996824259545749,
+        1.9964470976236854,
+        1.9749714354005656,
+        1.9709888480702686,
+        1.9282392194409197,
+        0.07776185969407456,
+        0.029573217676185815,
+        0.02809951037507429
+      ],
+      "nelec": [
+        9,
+        9
+      ],
+      "norb": 12,
+      "orbital_transform_seconds": 0.01188914600015778,
+      "panel_id": "H2O2_sto3g",
+      "solver_seconds": 0.4326526400000148,
+      "spin_square": 1.7763568394002505e-15,
+      "stability": {
+        "external": null,
+        "internal": null,
+        "status": "not_applicable"
+      },
+      "system": "H2O2",
+      "wall_seconds": 0.44455003600000964
+    },
+    "resolved": true,
+    "retry_attempts": [
+      {
+        "ansatz": "full configuration interaction, spin-singlet solver",
+        "attempts": [],
+        "basis": "sto-3g",
+        "ci_vector_norm": 0.9999999999999999,
+        "combined_rhf_fci_wall_seconds": 0.6317065210000692,
+        "combined_solver_workflow_seconds": 0.6127107840000008,
+        "converged": true,
+        "coordinate_name": "H-O-O-H torsion",
+        "coordinate_unit": "degree",
+        "coordinate_value": 165,
+        "dependency_rhf_solver_seconds": 0.0454348339999342,
+        "dependency_rhf_wall_seconds": 0.0644305710000026,
+        "determinants_ms0": 48400,
+        "diagnostics_seconds": 0.25408331500011627,
+        "energy_hartree": -148.8686986247304,
+        "fci_residual_norm": 3.8361214333332136e-10,
+        "geometry_id": "H2O2_sto3g_phi165p00",
+        "method": "FCI",
+        "multiplicity_from_spin_square": 1.0000000000000409,
+        "natural_occupations": [
+          1.9999984463039862,
+          1.9999984053292028,
+          1.999019338662266,
+          1.998078361732675,
+          1.9968242603444153,
+          1.9964470985936165,
+          1.97497143549959,
+          1.9709888480684696,
+          1.9282392180243964,
+          0.07776185930880208,
+          0.029573217386719364,
+          0.028099510745667862
+        ],
+        "nelec": [
+          9,
+          9
+        ],
+        "norb": 12,
+        "numerical_retry_setting": {
+          "lindep": 1e-20,
+          "max_space": 40
+        },
+        "orbital_transform_seconds": 0.012394819000064672,
+        "panel_id": "H2O2_sto3g",
+        "solver_seconds": 0.5548723350000273,
+        "spin_square": 2.042810365310288e-14,
+        "stability": {
+          "external": null,
+          "internal": null,
+          "status": "not_applicable"
+        },
+        "system": "H2O2",
+        "wall_seconds": 0.5672759500000666
+      }
+    ],
+    "total_retry_wall_seconds": 0.8857898360001855
+  },
+  {
+    "energy_change_hartree": 0.0,
+    "fresh_rhf_dependency": {
+      "ansatz": "restricted closed-shell",
+      "attempts": [
+        {
+          "converged": true,
+          "cycles": 9,
+          "energy_hartree": -148.75997815439962,
+          "initialization": "minao",
+          "wall_seconds": 0.02337177399999746
+        },
+        {
+          "converged": true,
+          "cycles": 9,
+          "energy_hartree": -148.7599781543997,
+          "initialization": "atom",
+          "wall_seconds": 0.022093509000114864
+        }
+      ],
+      "converged": true,
+      "energy_hartree": -148.7599781543997,
+      "grid_level": null,
+      "grid_points": null,
+      "homo_lumo_gap_hartree": 0.8055305095290273,
+      "method": "RHF",
+      "orbital_energies_hartree": [
+        -20.3102315832011,
+        -20.30948887305393,
+        -1.386815807188757,
+        -1.1234572225669819,
+        -0.6051842459619733,
+        -0.5597811586905189,
+        -0.5069932816670194,
+        -0.41223102387715216,
+        -0.34007330317126283,
+        0.4654572063577644,
+        0.619557941508373,
+        0.6453277399006314
+      ],
+      "solver_seconds": 0.04546528300011232,
+      "spin_square": 0.0,
+      "spin_square_note": "Restricted closed-shell determinant by construction.",
+      "stability": {
+        "external": true,
+        "internal": true,
+        "internal_follow_attempts": 0,
+        "status": "checked"
+      },
+      "stability_seconds": 0.01919646500005001,
+      "wall_seconds": 0.06482929499998136
+    },
+    "geometry_id": "H2O2_sto3g_phi180p00",
+    "original_primary_result": {
+      "ansatz": "full configuration interaction, spin-singlet solver",
+      "attempts": [],
+      "basis": "sto-3g",
+      "ci_vector_norm": 1.0,
+      "combined_rhf_fci_wall_seconds": 0.38794679800002996,
+      "combined_solver_workflow_seconds": 0.3676715310000418,
+      "converged": false,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 180,
+      "dependency_rhf_solver_seconds": 0.04615876000002572,
+      "dependency_rhf_wall_seconds": 0.06643402700001388,
+      "determinants_ms0": 48400,
+      "diagnostics_seconds": 0.1461500640000395,
+      "energy_hartree": -148.8687051734577,
+      "fci_residual_norm": 6.304426615218305e-08,
+      "geometry_id": "H2O2_sto3g_phi180p00",
+      "method": "FCI",
+      "multiplicity_from_spin_square": 1.0000000000000462,
+      "natural_occupations": [
+        1.9999984464241154,
+        1.9999983928325775,
+        1.9990455979079405,
+        1.9980812337713822,
+        1.9966428582342965,
+        1.9965860773814377,
+        1.9750667958567576,
+        1.9709545468727878,
+        1.9282250057957868,
+        0.07780656165855934,
+        0.02956201825796012,
+        0.02803246500624592
+      ],
+      "nelec": [
+        9,
+        9
+      ],
+      "norb": 12,
+      "orbital_transform_seconds": 0.010931192000043666,
+      "panel_id": "H2O2_sto3g",
+      "solver_seconds": 0.3105730469999344,
+      "spin_square": 2.3092638912203256e-14,
+      "stability": {
+        "external": null,
+        "internal": null,
+        "status": "not_applicable"
+      },
+      "system": "H2O2",
+      "wall_seconds": 0.3215127710000161
+    },
+    "resolved": true,
+    "retry_attempts": [
+      {
+        "ansatz": "full configuration interaction, spin-singlet solver",
+        "attempts": [],
+        "basis": "sto-3g",
+        "ci_vector_norm": 1.0,
+        "combined_rhf_fci_wall_seconds": 0.5718685419999474,
+        "combined_solver_workflow_seconds": 0.5525045300000784,
+        "converged": true,
+        "coordinate_name": "H-O-O-H torsion",
+        "coordinate_unit": "degree",
+        "coordinate_value": 180,
+        "dependency_rhf_solver_seconds": 0.04546528300011232,
+        "dependency_rhf_wall_seconds": 0.06482929499998136,
+        "determinants_ms0": 48400,
+        "diagnostics_seconds": 0.25196556800005965,
+        "energy_hartree": -148.8687051734577,
+        "fci_residual_norm": 6.567738242569768e-10,
+        "geometry_id": "H2O2_sto3g_phi180p00",
+        "method": "FCI",
+        "multiplicity_from_spin_square": 0.9999999999999876,
+        "natural_occupations": [
+          1.999998446424343,
+          1.9999983928330494,
+          1.99904559848433,
+          1.9980812340571226,
+          1.996642858310154,
+          1.9965860756851919,
+          1.9750667962210842,
+          1.9709545468915752,
+          1.9282250048874476,
+          0.07780656333684557,
+          0.02956201760182986,
+          0.028032465266941774
+        ],
+        "nelec": [
+          9,
+          9
+        ],
+        "norb": 12,
+        "numerical_retry_setting": {
+          "lindep": 1e-20,
+          "max_space": 40
+        },
+        "orbital_transform_seconds": 0.011046226999951614,
+        "panel_id": "H2O2_sto3g",
+        "solver_seconds": 0.4959848860000875,
+        "spin_square": -6.217248937900877e-15,
+        "stability": {
+          "external": null,
+          "internal": null,
+          "status": "not_applicable"
+        },
+        "system": "H2O2",
+        "wall_seconds": 0.507039246999966
+      }
+    ],
+    "total_retry_wall_seconds": 0.8238341100000071
+  }
+]

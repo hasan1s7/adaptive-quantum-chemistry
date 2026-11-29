@@ -1,0 +1,27 @@
+{
+  "standard_library_only": true,
+  "full_certificate_verified": true,
+  "certificate_count": 11,
+  "negative_checks": [
+    {
+      "case": "zero_vector",
+      "rejected": true,
+      "reason": "Zero incumbent vector"
+    },
+    {
+      "case": "altered_coefficient",
+      "rejected": true,
+      "reason": "Stored norm mismatch"
+    },
+    {
+      "case": "altered_threshold",
+      "rejected": true,
+      "reason": "U + delta threshold mismatch"
+    },
+    {
+      "case": "altered_paired_support",
+      "rejected": true,
+      "reason": "Paired support does not match the determinant basis"
+    }
+  ]
+}

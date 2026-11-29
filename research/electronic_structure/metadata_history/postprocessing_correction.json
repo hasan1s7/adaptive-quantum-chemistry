@@ -1,0 +1,12 @@
+{
+  "changes": [
+    "Clarified that primary DFT calculations are restricted, while nine separately labeled UKS sensitivities are unrestricted.",
+    "Added full cumulative execution accounting; original failed FCI work and diagnostics are charged.",
+    "Preserved the frozen retry amendment's early approximate residual description; exact completed-run failed residual range is 4.462641954325997e-8 through 7.122983810456474e-8 Hartree.",
+    "Added selected timing-summary scope, independently checked QA, and a 215-row flat CSV."
+  ],
+  "input_resolved_before_metadata_sha256": "27cf2a446edc4c45d965024af1b1423d013b57888945e3f2416c6f8140cd2969",
+  "kind": "Descriptive metadata correction and cumulative-cost accounting; no new electronic-structure calculation or scientific-value change",
+  "source_sha256": "fb724fbf58461c0e0b551804f0f2b28b179849f247b138b3afd4f596245db049",
+  "unchanged": "All absolute energies, geometries, methods, convergence flags, relative energies, curves, envelope outcomes, primary/retry protocols and their source files."
+}

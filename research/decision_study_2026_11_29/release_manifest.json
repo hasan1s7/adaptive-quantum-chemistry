@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-29",
+  "source_file_count": 489,
+  "source_zip": "output/release/Erkidu-Decision-Evidence-Source.zip",
+  "source_zip_sha256": "f7ce25f894233aa5060a9518c9b648c31404a75191635533fa31f8f8e52eaef3",
+  "downloads": [
+    {
+      "asset": "paper",
+      "bytes": 547469,
+      "sha256": "2402497bc14e0407622b42b3037014d377a1d8261cc7c2d42e5834a232bd551b",
+      "verified": true
+    },
+    {
+      "asset": "reproduction",
+      "bytes": 9706881,
+      "sha256": "f7ce25f894233aa5060a9518c9b648c31404a75191635533fa31f8f8e52eaef3",
+      "verified": true
+    },
+    {
+      "asset": "paper-original",
+      "bytes": 719827,
+      "sha256": "45eecdfe8b2022dafe822e830faeb9544f7d788a63ee600e4e58fc7523583467",
+      "verified": true
+    },
+    {
+      "asset": "reproduction-original",
+      "bytes": 1464276,
+      "sha256": "3b885c39e2c14e75f9af75d440c84d589e2d40dc84dd3cbc0420a8fa3db73beb",
+      "verified": true
+    },
+    {
+      "asset": "page-data",
+      "bytes": 621691,
+      "sha256": "8b04e6cef6200d5e235cc2b6ee17639105d21ad33b99802250742a33c09e52b7",
+      "verified": true
+    },
+    {
+      "asset": "basis-analysis",
+      "bytes": 901375,
+      "sha256": "787f267377d06fa501b715546f3d274d6d0905768fe7ae6c135ea07557f3e052",
+      "verified": true
+    },
+    {
+      "asset": "certificate-records",
+      "bytes": 2890025,
+      "sha256": "1d8d293b2fe76bd47fd6a407a537ed9949e3aef8812f171f356406a4f2e7f921",
+      "verified": true
+    },
+    {
+      "asset": "integer-records",
+      "bytes": 710941,
+      "sha256": "fd85735eecebe085061a374a33f76ffdce877a2e2c1ef3d280a048759a1bb224",
+      "verified": true
+    }
+  ],
+  "canonical_page_data_sha256": "8b04e6cef6200d5e235cc2b6ee17639105d21ad33b99802250742a33c09e52b7"
+}

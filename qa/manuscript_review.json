@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-29",
+  "artifact": "dist/Erkidu-Decision-Evidence.pdf",
+  "sha256": "2402497bc14e0407622b42b3037014d377a1d8261cc7c2d42e5834a232bd551b",
+  "pages": 15,
+  "review": "All fifteen rendered pages inspected. Revised pages 8 and 13 inspected again after removing an unsupported mathematical glyph and narrowing the tolerance-column heading.",
+  "scope": "Visual and editorial review; independent numerical review is in research/decision_study_2026_11_29/BASIS_NUMERIC_REVIEW.json.",
+  "issues_remaining": []
+}

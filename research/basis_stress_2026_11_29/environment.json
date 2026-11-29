@@ -1,0 +1,13 @@
+{
+  "python": "3.12.14",
+  "pyscf": "2.15.1",
+  "libxc": "7.1.2",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "h5py": "3.16.0",
+  "cpu_count": 9,
+  "source": "PySCF2.15.1 and h5py3.16.0 from officialPyPI; NumPy/SciPy inherited from primary runtime",
+  "isolated_runtime_path": "/workspace/scratch/794895689605/quantum-runtime",
+  "installation_wall_seconds": null,
+  "timing_note": "Installation was not instrumented and is excluded from measured experiment totals."
+}

@@ -1,0 +1,3785 @@
+"
+              },
+              "total_energy_hartree": -151.53725325213674
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.022298381010430073,
+                "T1": 0.008355809736517013,
+                "max_abs_t1": 0.013544760182506568,
+                "max_abs_t2": 0.07115556074959084,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 8.323420330169402,
+              "relative_error_kcal_mol": 0.06303192312919847,
+              "relative_kcal_mol": 7.697580035107694,
+              "stability": null,
+              "total_energy_hartree": -151.17521972439903
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.022298381010430073,
+                "T1": 0.008355809736517013,
+                "max_abs_t1": 0.013544760182506568,
+                "max_abs_t2": 0.07115556074959084,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 8.231522071250533,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 7.6345481119784955,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.18460901609942
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 8.24539879067746,
+              "relative_error_kcal_mol": 0.019511419041149836,
+              "relative_kcal_mol": 7.654059531019645,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.38263890960815
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 8.346929042038518,
+              "relative_error_kcal_mol": 0.041430788961593024,
+              "relative_kcal_mol": 7.6759789009400885,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.37829875036357
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 8.73687858813028,
+              "relative_error_kcal_mol": 0.2445492607183306,
+              "relative_kcal_mol": 7.879097372696826,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.7698537659536
+            }
+          },
+          "reference_gap_kcal_mol": 8.231522071250533,
+          "reference_relative_kcal_mol": 7.6345481119784955,
+          "reference_total_energy_hartree": -151.18460901609942
+        },
+        {
+          "angle_deg": 30,
+          "envelope_contains_reference": false,
+          "envelope_high_kcal_mol": 6.332123709539224,
+          "envelope_low_kcal_mol": 6.287661836622981,
+          "envelope_miss_kcal_mol": 0.012829164826753114,
+          "envelope_width_kcal_mol": 0.04446187291624337,
+          "is_anchor": false,
+          "methods": {
+            "B3LYP": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 7.032215390224237,
+              "relative_error_kcal_mol": 0.05729103774299649,
+              "relative_kcal_mol": 6.332123709539224,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.5394285487931
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.022267441914322204,
+                "T1": 0.008374593175974467,
+                "max_abs_t1": 0.011581312989797787,
+                "max_abs_t2": 0.07202013060596076,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 6.9546902514375875,
+              "relative_error_kcal_mol": 0.05401728457965227,
+              "relative_kcal_mol": 6.32884995637588,
+              "stability": null,
+              "total_energy_hartree": -151.17740093462024
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.022267441914322204,
+                "T1": 0.008374593175974467,
+                "max_abs_t1": 0.011581312989797787,
+                "max_abs_t2": 0.07202013060596076,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 6.871806631068265,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 6.2748326717962275,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.18677586057967
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 6.879001096280794,
+              "relative_error_kcal_mol": 0.012829164826753114,
+              "relative_kcal_mol": 6.287661836622981,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.38481640293833
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 6.989905197661966,
+              "relative_error_kcal_mol": 0.04412238476731023,
+              "relative_kcal_mol": 6.318955056563538,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.38046130551288
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 7.3585919440315655,
+              "relative_error_kcal_mol": 0.22597805680188543,
+              "relative_kcal_mol": 6.500810728598113,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.77205020553112
+            }
+          },
+          "reference_gap_kcal_mol": 6.871806631068265,
+          "reference_relative_kcal_mol": 6.2748326717962275,
+          "reference_total_energy_hartree": -151.18677586057967
+        },
+        {
+          "angle_deg": 45,
+          "envelope_contains_reference": false,
+          "envelope_high_kcal_mol": 4.508753241961171,
+          "envelope_low_kcal_mol": 4.4640273120554745,
+          "envelope_miss_kcal_mol": 0.006172052352509283,
+          "envelope_width_kcal_mol": 0.04472592990569613,
+          "is_anchor": false,
+          "methods": {
+            "B3LYP": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 5.208844922646184,
+              "relative_error_kcal_mol": 0.05089798225820541,
+              "relative_kcal_mol": 4.508753241961171,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.54233427459158
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.022242606524299758,
+                "T1": 0.008397685710718222,
+                "max_abs_t1": 0.012342793668898117,
+                "max_abs_t2": 0.0729286836969277,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 5.125237520271726,
+              "relative_error_kcal_mol": 0.04154196550705347,
+              "relative_kcal_mol": 4.499397225210019,
+              "stability": null,
+              "total_energy_hartree": -151.18031635312272
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.022242606524299758,
+                "T1": 0.008397685710718222,
+                "max_abs_t1": 0.012342793668898117,
+                "max_abs_t2": 0.0729286836969277,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 5.0548292189750015,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 4.457855259702965,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.18967139839575
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 5.0553665717132885,
+              "relative_error_kcal_mol": 0.006172052352509283,
+              "relative_kcal_mol": 4.4640273120554745,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.3877225495384
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 5.173700877393889,
+              "relative_error_kcal_mol": 0.0448954765924956,
+              "relative_kcal_mol": 4.502750736295461,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.3833556113287
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 5.510026503962772,
+              "relative_error_kcal_mol": 0.19439002882635315,
+              "relative_kcal_mol": 4.652245288529318,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.77499608207398
+            }
+          },
+          "reference_gap_kcal_mol": 5.0548292189750015,
+          "reference_relative_kcal_mol": 4.457855259702965,
+          "reference_total_energy_hartree": -151.18967139839575
+        },
+        {
+          "angle_deg": 60,
+          "envelope_contains_reference": false,
+          "envelope_high_kcal_mol": 2.654466234529889,
+          "envelope_low_kcal_mol": 2.6135907946756314,
+          "envelope_miss_kcal_mol": 0.002177532333027976,
+          "envelope_width_kcal_mol": 0.04087543985425768,
+          "is_anchor": false,
+          "methods": {
+            "B3LYP": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 3.3545579152149023,
+              "relative_error_kcal_mol": 0.043052972187285654,
+              "relative_kcal_mol": 2.654466234529889,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.54528926903242
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.022238687837410856,
+                "T1": 0.008416761183761258,
+                "max_abs_t1": 0.013666803610849015,
+                "max_abs_t2": 0.07324481343318462,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 3.2651229302967186,
+              "relative_error_kcal_mol": 0.02786937289240754,
+              "relative_kcal_mol": 2.639282635235011,
+              "stability": null,
+              "total_energy_hartree": -151.18328063440748
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.022238687837410856,
+                "T1": 0.008416761183761258,
+                "max_abs_t1": 0.013666803610849015,
+                "max_abs_t2": 0.07324481343318462,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 3.2083872216146396,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 2.6114132623426034,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.19261389101726
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 3.2049300543334454,
+              "relative_error_kcal_mol": 0.002177532333027976,
+              "relative_kcal_mol": 2.6135907946756314,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.39067140783277
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 3.3223176541479447,
+              "relative_error_kcal_mol": 0.03995425070691283,
+              "relative_kcal_mol": 2.6513675130495162,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.3863059782949
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 3.618691511057401,
+              "relative_error_kcal_mol": 0.14949703328134412,
+              "relative_kcal_mol": 2.7609102956239475,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.77801011623774
+            }
+          },
+          "reference_gap_kcal_mol": 3.2083872216146396,
+          "reference_relative_kcal_mol": 2.6114132623426034,
+          "reference_total_energy_hartree": -151.19261389101726
+        },
+        {
+          "angle_deg": 75,
+          "envelope_contains_reference": false,
+          "envelope_high_kcal_mol": 1.0913370703065868,
+          "envelope_low_kcal_mol": 1.0634243956698437,
+          "envelope_miss_kcal_mol": 0.0004631645816004504,
+          "envelope_width_kcal_mol": 0.027912674636743073,
+          "is_anchor": false,
+          "methods": {
+            "B3LYP": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 1.7914287509915998,
+              "relative_error_kcal_mol": 0.028375839218343524,
+              "relative_kcal_mol": 1.0913370703065868,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.54778027391575
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.022257392685237323,
+                "T1": 0.008424179531192896,
+                "max_abs_t1": 0.014453093395496547,
+                "max_abs_t2": 0.07232966421830356,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 1.7028451401260725,
+              "relative_error_kcal_mol": 0.014043613976121305,
+              "relative_kcal_mol": 1.0770048450643646,
+              "stability": null,
+              "total_energy_hartree": -151.1857702825399
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.022257392685237323,
+                "T1": 0.008424179531192896,
+                "max_abs_t1": 0.014453093395496547,
+                "max_abs_t2": 0.07232966421830356,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 1.6599351903602797,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 1.0629612310882433,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.19508150640038
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 1.6547636553276575,
+              "relative_error_kcal_mol": 0.0004631645816004504,
+              "relative_kcal_mol": 1.0634243956698437,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.3931417552348
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 1.7594287691864767,
+              "relative_error_kcal_mol": 0.025517396999805042,
+              "relative_kcal_mol": 1.0884786280880483,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.38879660026885
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 2.007993359836714,
+              "relative_error_kcal_mol": 0.08725091331501766,
+              "relative_kcal_mol": 1.150212144403261,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.78057692712713
+            }
+          },
+          "reference_gap_kcal_mol": 1.6599351903602797,
+          "reference_relative_kcal_mol": 1.0629612310882433,
+          "reference_total_energy_hartree": -151.19508150640038
+        },
+        {
+          "angle_deg": 90,
+          "envelope_contains_reference": true,
+          "envelope_high_kcal_mol": 0.0,
+          "envelope_low_kcal_mol": 0.0,
+          "envelope_miss_kcal_mol": 0.0,
+          "envelope_width_kcal_mol": 0.0,
+          "is_anchor": true,
+          "methods": {
+            "B3LYP": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.7000916806850132,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 0.0,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.54951943023994
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.02229222526482045,
+                "T1": 0.00841441027185928,
+                "max_abs_t1": 0.014879935566592102,
+                "max_abs_t2": 0.06960258051589399,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.6258402950617079,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 0.0,
+              "stability": null,
+              "total_energy_hartree": -151.18748659900933
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.02229222526482045,
+                "T1": 0.00841441027185928,
+                "max_abs_t1": 0.014879935566592102,
+                "max_abs_t2": 0.06960258051589399,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.5969739592720363,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 0.0,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.1967754429464
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.5913392596578138,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 0.0,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.39483642988057
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.6709501410984284,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 0.0,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.3905312013754
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.857781215433453,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 0.0,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.78240990685404
+            }
+          },
+          "reference_gap_kcal_mol": 0.5969739592720363,
+          "reference_relative_kcal_mol": 0.0,
+          "reference_total_energy_hartree": -151.1967754429464
+        },
+        {
+          "angle_deg": 105,
+          "envelope_contains_reference": true,
+          "envelope_high_kcal_mol": -0.5276296465544953,
+          "envelope_low_kcal_mol": -0.5738296222887231,
+          "envelope_miss_kcal_mol": 0.0,
+          "envelope_width_kcal_mol": 0.04619997573422785,
+          "is_anchor": false,
+          "methods": {
+            "B3LYP": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.12626205839629007,
+              "relative_error_kcal_mol": -0.04497400997091461,
+              "relative_kcal_mol": -0.5738296222887231,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.55043388595098
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.022334148758489845,
+                "T1": 0.008384878147034931,
+                "max_abs_t1": 0.015073801976511435,
+                "max_abs_t2": 0.06450885258510003,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.08255629795306228,
+              "relative_error_kcal_mol": -0.014428384790837079,
+              "relative_kcal_mol": -0.5432839971086456,
+              "stability": null,
+              "total_energy_hartree": -151.18835237716817
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.022334148758489845,
+                "T1": 0.008384878147034931,
+                "max_abs_t1": 0.015073801976511435,
+                "max_abs_t2": 0.06450885258510003,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.06811834695422782,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": -0.5288556123178085,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.1976182280105
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.06370961310331844,
+              "relative_error_kcal_mol": 0.0012259657633132415,
+              "relative_kcal_mol": -0.5276296465544953,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.39567726124386
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.10738518606577512,
+              "relative_error_kcal_mol": -0.034709342714844826,
+              "relative_kcal_mol": -0.5635649550326534,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.39142929929795
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.21163682955847188,
+              "relative_error_kcal_mol": -0.1172887735571726,
+              "relative_kcal_mol": -0.6461443858749811,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.7834396034763
+            }
+          },
+          "reference_gap_kcal_mol": 0.06811834695422782,
+          "reference_relative_kcal_mol": -0.5288556123178085,
+          "reference_total_energy_hartree": -151.1976182280105
+        },
+        {
+          "angle_deg": 120,
+          "envelope_contains_reference": true,
+          "envelope_high_kcal_mol": -0.5913392596578138,
+          "envelope_low_kcal_mol": -0.7000916806850132,
+          "envelope_miss_kcal_mol": 0.0,
+          "envelope_width_kcal_mol": 0.1087524210271994,
+          "is_anchor": false,
+          "methods": {
+            "B3LYP": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.0,
+              "relative_error_kcal_mol": -0.10311772141297681,
+              "relative_kcal_mol": -0.7000916806850132,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.55063509734876
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.02237526456772894,
+                "T1": 0.008336705915095211,
+                "max_abs_t1": 0.015128653943878032,
+                "max_abs_t2": 0.05655269218019786,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.0,
+              "relative_error_kcal_mol": -0.02886633578967157,
+              "relative_kcal_mol": -0.6258402950617079,
+              "stability": null,
+              "total_energy_hartree": -151.18848393900328
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.02237526456772894,
+                "T1": 0.008336705915095211,
+                "max_abs_t1": 0.015128653943878032,
+                "max_abs_t2": 0.05655269218019786,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.0,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": -0.5969739592720363,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.19772678150613
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.0,
+              "relative_error_kcal_mol": 0.0056346996142225825,
+              "relative_kcal_mol": -0.5913392596578138,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.3957787889749
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.0,
+              "relative_error_kcal_mol": -0.0739761818263921,
+              "relative_kcal_mol": -0.6709501410984284,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.39160042848485
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.0,
+              "relative_error_kcal_mol": -0.26080725616141665,
+              "relative_kcal_mol": -0.857781215433453,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.78377686823214
+            }
+          },
+          "reference_gap_kcal_mol": 0.0,
+          "reference_relative_kcal_mol": -0.5969739592720363,
+          "reference_total_energy_hartree": -151.19772678150613
+        },
+        {
+          "angle_deg": 135,
+          "envelope_contains_reference": true,
+          "envelope_high_kcal_mol": -0.3483513240029072,
+          "envelope_low_kcal_mol": -0.5279794865205807,
+          "envelope_miss_kcal_mol": 0.0,
+          "envelope_width_kcal_mol": 0.1796281625176735,
+          "is_anchor": false,
+          "methods": {
+            "B3LYP": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.17211219416443252,
+              "relative_error_kcal_mol": -0.16591411622802943,
+              "relative_kcal_mol": -0.5279794865205807,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.5503608191087
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.022410293205428256,
+                "T1": 0.008276066671858987,
+                "max_abs_t1": 0.015112312693374985,
+                "max_abs_t2": 0.04553938317664066,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.22139539701346997,
+              "relative_error_kcal_mol": -0.04237952775568665,
+              "relative_kcal_mol": -0.4044448980482379,
+              "stability": null,
+              "total_energy_hartree": -151.1881311229803
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.022410293205428256,
+                "T1": 0.008276066671858987,
+                "max_abs_t1": 0.015112312693374985,
+                "max_abs_t2": 0.04553938317664066,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.23490858897948508,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": -0.36206537029255126,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.19735243084102
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.24298793565490653,
+              "relative_error_kcal_mol": 0.013714046289644066,
+              "relative_kcal_mol": -0.3483513240029072,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.3953915630513
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.19664661501345138,
+              "relative_error_kcal_mol": -0.1122381557924258,
+              "relative_kcal_mol": -0.47430352608497706,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.39128705215646
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.08012713782027668,
+              "relative_error_kcal_mol": -0.41558870732062514,
+              "relative_kcal_mol": -0.7776540776131764,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.7836491775101
+            }
+          },
+          "reference_gap_kcal_mol": 0.23490858897948508,
+          "reference_relative_kcal_mol": -0.36206537029255126,
+          "reference_total_energy_hartree": -151.19735243084102
+        },
+        {
+          "angle_deg": 150,
+          "envelope_contains_reference": true,
+          "envelope_high_kcal_mol": 0.009551386381803542,
+          "envelope_low_kcal_mol": -0.2365123705560453,
+          "envelope_miss_kcal_mol": 0.0,
+          "envelope_width_kcal_mol": 0.24606375693784882,
+          "is_anchor": false,
+          "methods": {
+            "B3LYP": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.4635793101289679,
+              "relative_error_kcal_mol": -0.22228515203893207,
+              "relative_kcal_mol": -0.2365123705560453,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.54989633669368
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.02243640718786497,
+                "T1": 0.008214931254659035,
+                "max_abs_t1": 0.015071363117714504,
+                "max_abs_t2": 0.052459018602940374,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.5579547006882194,
+              "relative_error_kcal_mol": -0.053658375856375284,
+              "relative_kcal_mol": -0.06788559437348853,
+              "stability": null,
+              "total_energy_hartree": -151.18759478159012
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.02243640718786497,
+                "T1": 0.008214931254659035,
+                "max_abs_t1": 0.015071363117714504,
+                "max_abs_t2": 0.052459018602940374,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.5827467407549232,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": -0.014227218517113237,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.1967981154623
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.6008906460396173,
+              "relative_error_kcal_mol": 0.02377860489891678,
+              "relative_kcal_mol": 0.009551386381803542,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.3948212087775
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.5125875400894381,
+              "relative_error_kcal_mol": -0.14413538249187716,
+              "relative_kcal_mol": -0.15836260100899038,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.39078356824405
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.2862966013017506,
+              "relative_error_kcal_mol": -0.5572573956145892,
+              "relative_kcal_mol": -0.5714846141317025,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.7833206255567
+            }
+          },
+          "reference_gap_kcal_mol": 0.5827467407549232,
+          "reference_relative_kcal_mol": -0.014227218517113237,
+          "reference_total_energy_hartree": -151.1967981154623
+        },
+        {
+          "angle_deg": 165,
+          "envelope_contains_reference": true,
+          "envelope_high_kcal_mol": 0.3061408873238712,
+          "envelope_low_kcal_mol": 0.012412037754901429,
+          "envelope_miss_kcal_mol": 0.0,
+          "envelope_width_kcal_mol": 0.2937288495689698,
+          "is_anchor": false,
+          "methods": {
+            "B3LYP": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.7125037184399146,
+              "relative_error_kcal_mol": -0.26139474194269774,
+              "relative_kcal_mol": 0.012412037754901429,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.54949965039873
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.02245235224441673,
+                "T1": 0.008168914329261225,
+                "max_abs_t1": 0.015035678947168627,
+                "max_abs_t2": 0.061998683578942344,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.8384001767646664,
+              "relative_error_kcal_mol": -0.0612468979946407,
+              "relative_kcal_mol": 0.21255988170295845,
+              "stability": null,
+              "total_energy_hartree": -151.18714786327627
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.02245235224441673,
+                "T1": 0.008168914329261225,
+                "max_abs_t1": 0.015035678947168627,
+                "max_abs_t2": 0.061998683578942344,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.8707807389696355,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 0.27380677969759915,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.19633910406864
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.8974801469816849,
+              "relative_error_kcal_mol": 0.032334107626272035,
+              "relative_kcal_mol": 0.3061408873238712,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.3943485633224
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.7795502758510603,
+              "relative_error_kcal_mol": -0.16520664494496723,
+              "relative_kcal_mol": 0.10860013475263192,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.39035813604454
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.47384857170670525,
+              "relative_error_kcal_mol": -0.657739423424347,
+              "relative_kcal_mol": -0.3839326437267478,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.78302174246704
+            }
+          },
+          "reference_gap_kcal_mol": 0.8707807389696355,
+          "reference_relative_kcal_mol": 0.27380677969759915,
+          "reference_total_energy_hartree": -151.19633910406864
+        },
+        {
+          "angle_deg": 180,
+          "envelope_contains_reference": true,
+          "envelope_high_kcal_mol": 0.41946469773622413,
+          "envelope_low_kcal_mol": 0.1083679300776078,
+          "envelope_miss_kcal_mol": 0.0,
+          "envelope_width_kcal_mol": 0.3110967676586163,
+          "is_anchor": false,
+          "methods": {
+            "B3LYP": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.808459610762621,
+              "relative_error_kcal_mol": -0.2753953604887524,
+              "relative_kcal_mol": 0.1083679300776078,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.54934673495077
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.02245769397951453,
+                "T1": 0.008151737455772549,
+                "max_abs_t1": 0.015021985941242409,
+                "max_abs_t2": 0.06777825256085027,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.9456674593561102,
+              "relative_error_kcal_mol": -0.06393612627195794,
+              "relative_kcal_mol": 0.3198271642944023,
+              "stability": null,
+              "total_energy_hartree": -151.18697692198052
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.02245769397951453,
+                "T1": 0.008151737455772549,
+                "max_abs_t1": 0.015021985941242409,
+                "max_abs_t2": 0.06777825256085027,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.9807372498383966,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 0.3837632905663602,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.19616387721484
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 1.010803957394038,
+              "relative_error_kcal_mol": 0.03570140716986392,
+              "relative_kcal_mol": 0.41946469773622413,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.39416797033522
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.8821453674073927,
+              "relative_error_kcal_mol": -0.17256806425739596,
+              "relative_kcal_mol": 0.21119522630896426,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.39019464035914
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.5473583886049831,
+              "relative_error_kcal_mol": -0.69418611739483,
+              "relative_kcal_mol": -0.3104228268284699,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.78290459711715
+            }
+          },
+          "reference_gap_kcal_mol": 0.9807372498383966,
+          "reference_relative_kcal_mol": 0.3837632905663602,
+          "reference_total_energy_hartree": -151.19616387721484
+        }
+      ],
+      "reference_method": "CCSD(T)",
+      "reference_qualification": "Approximate correlated comparator; nonvariational, not certified/CBS/experimental truth",
+      "summary": {
+        "available_skew_angles_deg": [
+          90,
+          105,
+          120,
+          135
+        ],
+        "complete_declared_roster": true,
+        "envelope_exclusions": 6,
+        "method_statistics": {
+          "B3LYP": {
+            "max_abs_relative_error_kcal_mol": 0.2753953604887524,
+            "mean_abs_relative_error_kcal_mol": 0.11500112261177653,
+            "sampled_minimum_angles_deg": [
+              120
+            ]
+          },
+          "CCSD": {
+            "max_abs_relative_error_kcal_mol": 0.06633771294841395,
+            "mean_abs_relative_error_kcal_mol": 0.04427979345766802,
+            "sampled_minimum_angles_deg": [
+              120
+            ]
+          },
+          "CCSD(T)": {
+            "max_abs_relative_error_kcal_mol": 0.0,
+            "mean_abs_relative_error_kcal_mol": 0.0,
+            "sampled_minimum_angles_deg": [
+              120
+            ]
+          },
+          "PBE": {
+            "max_abs_relative_error_kcal_mol": 0.03570140716986392,
+            "mean_abs_relative_error_kcal_mol": 0.014656708985743512,
+            "sampled_minimum_angles_deg": [
+              120
+            ]
+          },
+          "PBE0": {
+            "max_abs_relative_error_kcal_mol": 0.17256806425739596,
+            "mean_abs_relative_error_kcal_mol": 0.07823414243619511,
+            "sampled_minimum_angles_deg": [
+              120
+            ]
+          },
+          "RHF": {
+            "max_abs_relative_error_kcal_mol": 0.69418611739483,
+            "mean_abs_relative_error_kcal_mol": 0.3212536399984988,
+            "sampled_minimum_angles_deg": [
+              120
+            ]
+          }
+        },
+        "nonanchor_points": 12,
+        "sampled_minimum_angles_deg": [
+          120
+        ],
+        "skew_minus_trans_kcal_mol": -0.9807372498383966
+      }
+    },
+    {
+      "anchor_angle_deg": 90,
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "basis": "cc-pvtz",
+      "points": [
+        {
+          "angle_deg": 0,
+          "envelope_contains_reference": false,
+          "envelope_high_kcal_mol": 8.08661079512545,
+          "envelope_low_kcal_mol": 8.009740730100475,
+          "envelope_miss_kcal_mol": 0.13190411349447917,
+          "envelope_width_kcal_mol": 0.07687006502497518,
+          "is_anchor": false,
+          "methods": {
+            "B3LYP": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 8.657844655242256,
+              "relative_error_kcal_mol": 0.20877417851945435,
+              "relative_kcal_mol": 8.08661079512545,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.59780201412286
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.022476254619506506,
+                "T1": 0.00887321835443543,
+                "max_abs_t1": 0.014527986367866974,
+                "max_abs_t2": 0.07486719474133728,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 8.439589374689527,
+              "relative_error_kcal_mol": 0.06793919375257396,
+              "relative_kcal_mol": 7.94577581035857,
+              "stability": null,
+              "total_energy_hartree": -151.35202546703778
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.022476254619506506,
+                "T1": 0.00887321835443543,
+                "max_abs_t1": 0.014527986367866974,
+                "max_abs_t2": 0.07486719474133728,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 8.337695224616448,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 7.877836616605996,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.37098550139973
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 8.490305687385508,
+              "relative_error_kcal_mol": 0.150914703836869,
+              "relative_kcal_mol": 8.028751320442865,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.44349260858087
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 8.527398127487016,
+              "relative_error_kcal_mol": 0.13190411349447917,
+              "relative_kcal_mol": 8.009740730100475,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.43466374447166
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 8.878176487290895,
+              "relative_error_kcal_mol": 0.30259636269095846,
+              "relative_kcal_mol": 8.180432979296954,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.82133027668067
+            }
+          },
+          "reference_gap_kcal_mol": 8.337695224616448,
+          "reference_relative_kcal_mol": 7.877836616605996,
+          "reference_total_energy_hartree": -151.37098550139973
+        },
+        {
+          "angle_deg": 15,
+          "envelope_contains_reference": false,
+          "envelope_high_kcal_mol": 7.582097058234653,
+          "envelope_low_kcal_mol": 7.5071683202695665,
+          "envelope_miss_kcal_mol": 0.1390124513207791,
+          "envelope_width_kcal_mol": 0.07492873796508626,
+          "is_anchor": false,
+          "methods": {
+            "B3LYP": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 8.153330918351458,
+              "relative_error_kcal_mol": 0.21394118928586536,
+              "relative_kcal_mol": 7.582097058234653,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.59860600793928
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.022446265275088733,
+                "T1": 0.00887967062843984,
+                "max_abs_t1": 0.013682645385723263,
+                "max_abs_t2": 0.07486230393952649,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 7.929935801771805,
+              "relative_error_kcal_mol": 0.06796636849206017,
+              "relative_kcal_mol": 7.4361222374408475,
+              "stability": null,
+              "total_energy_hartree": -151.35283765170428
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.022446265275088733,
+                "T1": 0.00887967062843984,
+                "max_abs_t1": 0.013682645385723263,
+                "max_abs_t2": 0.07486230393952649,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 7.828014476959239,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 7.368155868948787,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.37179772937193
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 7.984982981055654,
+              "relative_error_kcal_mol": 0.15527274516422462,
+              "relative_kcal_mol": 7.523428614113012,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.44429789157215
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 8.024825717656107,
+              "relative_error_kcal_mol": 0.1390124513207791,
+              "relative_kcal_mol": 7.5071683202695665,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.4354646445865
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 8.36937900343621,
+              "relative_error_kcal_mol": 0.30347962649348137,
+              "relative_kcal_mol": 7.671635495442269,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.8221410970824
+            }
+          },
+          "reference_gap_kcal_mol": 7.828014476959239,
+          "reference_relative_kcal_mol": 7.368155868948787,
+          "reference_total_energy_hartree": -151.37179772937193
+        },
+        {
+          "angle_deg": 30,
+          "envelope_contains_reference": false,
+          "envelope_high_kcal_mol": 6.228929889085733,
+          "envelope_low_kcal_mol": 6.160102225864542,
+          "envelope_miss_kcal_mol": 0.14876032565229824,
+          "envelope_width_kcal_mol": 0.0688276632211906,
+          "is_anchor": false,
+          "methods": {
+            "B3LYP": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 6.800163749202539,
+              "relative_error_kcal_mol": 0.21758798887348885,
+              "relative_kcal_mol": 6.228929889085733,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.6007624170854
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.022375773437434535,
+                "T1": 0.008894904836044345,
+                "max_abs_t1": 0.012791486592466168,
+                "max_abs_t2": 0.07481049270487139,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 6.570863634716612,
+              "relative_error_kcal_mol": 0.06570817017341035,
+              "relative_kcal_mol": 6.0770500703856545,
+              "stability": null,
+              "total_energy_hartree": -151.35500347106355
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.022375773437434535,
+                "T1": 0.008894904836044345,
+                "max_abs_t1": 0.012791486592466168,
+                "max_abs_t2": 0.07481049270487139,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 6.4712005082226955,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 6.011341900212244,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.37395995006312
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 6.630374361465569,
+              "relative_error_kcal_mol": 0.15747809431068305,
+              "relative_kcal_mol": 6.168819994522927,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.44645659781577
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 6.677759623251083,
+              "relative_error_kcal_mol": 0.14876032565229824,
+              "relative_kcal_mol": 6.160102225864542,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.43761133105113
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 7.005901709030616,
+              "relative_error_kcal_mol": 0.29681630082443,
+              "relative_kcal_mol": 6.308158201036674,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.82431393645896
+            }
+          },
+          "reference_gap_kcal_mol": 6.4712005082226955,
+          "reference_relative_kcal_mol": 6.011341900212244,
+          "reference_total_energy_hartree": -151.37395995006312
+        },
+        {
+          "angle_deg": 45,
+          "envelope_contains_reference": false,
+          "envelope_high_kcal_mol": 4.415711060528469,
+          "envelope_low_kcal_mol": 4.356025967320176,
+          "envelope_miss_kcal_mol": 0.13999231378479138,
+          "envelope_width_kcal_mol": 0.059685093208293516,
+          "is_anchor": false,
+          "methods": {
+            "B3LYP": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 4.986944920645275,
+              "relative_error_kcal_mol": 0.1996774069930849,
+              "relative_kcal_mol": 4.415711060528469,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.60365196521735
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.022304077967880573,
+                "T1": 0.008909803431459242,
+                "max_abs_t1": 0.0117798000937131,
+                "max_abs_t2": 0.0745552504220588,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 4.767534942807101,
+              "relative_error_kcal_mol": 0.05768772494075858,
+              "relative_kcal_mol": 4.273721378476143,
+              "stability": null,
+              "total_energy_hartree": -151.35787725825952
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.022304077967880573,
+                "T1": 0.008909803431459242,
+                "max_abs_t1": 0.0117798000937131,
+                "max_abs_t2": 0.0745552504220588,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 4.675892261545836,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 4.216033653535384,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.37682095586604
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 4.817580334262818,
+              "relative_error_kcal_mol": 0.13999231378479138,
+              "relative_kcal_mol": 4.356025967320176,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.44934546898367
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 4.875121762509943,
+              "relative_error_kcal_mol": 0.14143071158801757,
+              "relative_kcal_mol": 4.357464365123402,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.44048401733755
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 5.181244395483054,
+              "relative_error_kcal_mol": 0.2674672339537283,
+              "relative_kcal_mol": 4.483500887489113,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.82722171297704
+            }
+          },
+          "reference_gap_kcal_mol": 4.675892261545836,
+          "reference_relative_kcal_mol": 4.216033653535384,
+          "reference_total_energy_hartree": -151.37682095586604
+        },
+        {
+          "angle_deg": 60,
+          "envelope_contains_reference": false,
+          "envelope_high_kcal_mol": 2.574829079493374,
+          "envelope_low_kcal_mol": 2.521745354413453,
+          "envelope_miss_kcal_mol": 0.09805797794422855,
+          "envelope_width_kcal_mol": 0.053083725079920985,
+          "is_anchor": false,
+          "methods": {
+            "B3LYP": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 3.146062939610179,
+              "relative_error_kcal_mol": 0.15114170302414953,
+              "relative_kcal_mol": 2.574829079493374,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.60658559738886
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.02226173460216568,
+                "T1": 0.00891427036695388,
+                "max_abs_t1": 0.010559617678675252,
+                "max_abs_t2": 0.07378985798517666,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 2.96011621960998,
+              "relative_error_kcal_mol": 0.042615278809797985,
+              "relative_kcal_mol": 2.4663026552790224,
+              "stability": null,
+              "total_energy_hartree": -151.36075756333523
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.02226173460216568,
+                "T1": 0.00891427036695388,
+                "max_abs_t1": 0.010559617678675252,
+                "max_abs_t2": 0.07378985798517666,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 2.8835459844796762,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 2.4236873764692244,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.37967724146992
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 2.9832997213560954,
+              "relative_error_kcal_mol": 0.09805797794422855,
+              "relative_kcal_mol": 2.521745354413453,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.45226858120543
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 3.0494176314247863,
+              "relative_error_kcal_mol": 0.10807285756902107,
+              "relative_kcal_mol": 2.5317602340382455,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.44339346206556
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 3.32800324869391,
+              "relative_error_kcal_mol": 0.20657236423074377,
+              "relative_kcal_mol": 2.630259740699968,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.83017504073285
+            }
+          },
+          "reference_gap_kcal_mol": 2.8835459844796762,
+          "reference_relative_kcal_mol": 2.4236873764692244,
+          "reference_total_energy_hartree": -151.37967724146992
+        },
+        {
+          "angle_deg": 75,
+          "envelope_contains_reference": false,
+          "envelope_high_kcal_mol": 1.0417615288952173,
+          "envelope_low_kcal_mol": 1.0071726027336567,
+          "envelope_miss_kcal_mol": 0.04287846208572954,
+          "envelope_width_kcal_mol": 0.03458892616156062,
+          "is_anchor": false,
+          "methods": {
+            "B3LYP": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 1.6129953890120228,
+              "relative_error_kcal_mol": 0.07746738824729016,
+              "relative_kcal_mol": 1.0417615288952173,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.6090286960415
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.02225936010549534,
+                "T1": 0.00890151632971309,
+                "max_abs_t1": 0.010933400866588405,
+                "max_abs_t2": 0.07210422196593853,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 1.4798980084769597,
+              "relative_error_kcal_mol": 0.02179030349807487,
+              "relative_kcal_mol": 0.986084444146002,
+              "stability": null,
+              "total_energy_hartree": -151.3631164412045
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.02225936010549534,
+                "T1": 0.00890151632971309,
+                "max_abs_t1": 0.010933400866588405,
+                "max_abs_t2": 0.07210422196593853,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 1.424152748658379,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 0.9642941406479272,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.3820029326286
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 1.468726969676299,
+              "relative_error_kcal_mol": 0.04287846208572954,
+              "relative_kcal_mol": 1.0071726027336567,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.45468220651992
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 1.536034834578617,
+              "relative_error_kcal_mol": 0.05408329654414923,
+              "relative_kcal_mol": 1.0183774371920764,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.4458051910663
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 1.7749542367679567,
+              "relative_error_kcal_mol": 0.11291658812608774,
+              "relative_kcal_mol": 1.077210728774015,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.832649981871
+            }
+          },
+          "reference_gap_kcal_mol": 1.424152748658379,
+          "reference_relative_kcal_mol": 0.9642941406479272,
+          "reference_total_energy_hartree": -151.3820029326286
+        },
+        {
+          "angle_deg": 90,
+          "envelope_contains_reference": true,
+          "envelope_high_kcal_mol": 0.0,
+          "envelope_low_kcal_mol": 0.0,
+          "envelope_miss_kcal_mol": 0.0,
+          "envelope_width_kcal_mol": 0.0,
+          "is_anchor": true,
+          "methods": {
+            "B3LYP": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.5712338601168055,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 0.0,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.61068884871162
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.02228779680949013,
+                "T1": 0.00887348257304735,
+                "max_abs_t1": 0.011168973876562276,
+                "max_abs_t2": 0.06902095802598252,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.4938135643309577,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 0.0,
+              "stability": null,
+              "total_energy_hartree": -151.36468786679234
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.02228779680949013,
+                "T1": 0.00887348257304735,
+                "max_abs_t1": 0.011168973876562276,
+                "max_abs_t2": 0.06902095802598252,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.4598586080104518,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 0.0,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.38353963315745
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.4615543669426422,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 0.0,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.4562872382276
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.5176573973865406,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 0.0,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.44742807881428
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.6977435079939417,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 0.0,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.834366626437
+            }
+          },
+          "reference_gap_kcal_mol": 0.4598586080104518,
+          "reference_relative_kcal_mol": 0.0,
+          "reference_total_energy_hartree": -151.38353963315745
+        },
+        {
+          "angle_deg": 105,
+          "envelope_contains_reference": false,
+          "envelope_high_kcal_mol": -0.4615543669426422,
+          "envelope_low_kcal_mol": -0.5125132304414675,
+          "envelope_miss_kcal_mol": 0.010184945877664442,
+          "envelope_width_kcal_mol": 0.05095886349882528,
+          "is_anchor": false,
+          "methods": {
+            "B3LYP": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.058720629675338115,
+              "relative_error_kcal_mol": -0.06114380937648972,
+              "relative_kcal_mol": -0.5125132304414675,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.61150559053246
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.022328301339958008,
+                "T1": 0.008835358837269623,
+                "max_abs_t1": 0.011218172619408582,
+                "max_abs_t2": 0.0639868595789692,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.02428280542667635,
+              "relative_error_kcal_mol": -0.01816133783930357,
+              "relative_kcal_mol": -0.4695307589042813,
+              "stability": null,
+              "total_energy_hartree": -151.36543611168474
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.022328301339958008,
+                "T1": 0.008835358837269623,
+                "max_abs_t1": 0.011218172619408582,
+                "max_abs_t2": 0.0639868595789692,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.00848918694547406,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": -0.45136942106497774,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.38425893611577
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.0,
+              "relative_error_kcal_mol": -0.010184945877664442,
+              "relative_kcal_mol": -0.4615543669426422,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.4570227719303
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.031064548072267814,
+              "relative_error_kcal_mol": -0.035223428249295086,
+              "relative_kcal_mol": -0.4865928493142728,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.4482035138785
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.13080083554010438,
+              "relative_error_kcal_mol": -0.1155732513888596,
+              "relative_kcal_mol": -0.5669426724538373,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.83527010709489
+            }
+          },
+          "reference_gap_kcal_mol": 0.00848918694547406,
+          "reference_relative_kcal_mol": -0.45136942106497774,
+          "reference_total_energy_hartree": -151.38425893611577
+        },
+        {
+          "angle_deg": 120,
+          "envelope_contains_reference": true,
+          "envelope_high_kcal_mol": -0.45635439617233486,
+          "envelope_low_kcal_mol": -0.5712338601168055,
+          "envelope_miss_kcal_mol": 0.0,
+          "envelope_width_kcal_mol": 0.11487946394447068,
+          "is_anchor": false,
+          "methods": {
+            "B3LYP": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.0,
+              "relative_error_kcal_mol": -0.11137525210635374,
+              "relative_kcal_mol": -0.5712338601168055,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.61159916781233
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.02236611276320423,
+                "T1": 0.008785420072230776,
+                "max_abs_t1": 0.011153637511052883,
+                "max_abs_t2": 0.056418317567919506,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.0,
+              "relative_error_kcal_mol": -0.03395495632050588,
+              "relative_kcal_mol": -0.4938135643309577,
+              "stability": null,
+              "total_energy_hartree": -151.36547480879838
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.02236611276320423,
+                "T1": 0.008785420072230776,
+                "max_abs_t1": 0.011153637511052883,
+                "max_abs_t2": 0.056418317567919506,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.0,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": -0.4598586080104518,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.3842724644963
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.005199970770307323,
+              "relative_error_kcal_mol": 0.003504211838116944,
+              "relative_kcal_mol": -0.45635439617233486,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.4570144852494
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.0,
+              "relative_error_kcal_mol": -0.05779878937608879,
+              "relative_kcal_mol": -0.5176573973865406,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.44825301838696
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.0,
+              "relative_error_kcal_mol": -0.23788489998348988,
+              "relative_kcal_mol": -0.6977435079939417,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.83547855149445
+            }
+          },
+          "reference_gap_kcal_mol": 0.0,
+          "reference_relative_kcal_mol": -0.4598586080104518,
+          "reference_total_energy_hartree": -151.3842724644963
+        },
+        {
+          "angle_deg": 135,
+          "envelope_contains_reference": true,
+          "envelope_high_kcal_mol": -0.14336334005389798,
+          "envelope_low_kcal_mol": -0.32780631863111387,
+          "envelope_miss_kcal_mol": 0.0,
+          "envelope_width_kcal_mol": 0.1844429785772159,
+          "is_anchor": false,
+          "methods": {
+            "B3LYP": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.2434275414856917,
+              "relative_error_kcal_mol": -0.1669491549074285,
+              "relative_kcal_mol": -0.32780631863111387,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.61121124133226
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.02239406457679994,
+                "T1": 0.008721189201187137,
+                "max_abs_t1": 0.011026498676554464,
+                "max_abs_t2": 0.0459514573064414,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.2818066084907322,
+              "relative_error_kcal_mol": -0.05114979211654008,
+              "relative_kcal_mol": -0.21200695584022544,
+              "stability": null,
+              "total_energy_hartree": -151.36502572138195
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.02239406457679994,
+                "T1": 0.008721189201187137,
+                "max_abs_t1": 0.011026498676554464,
+                "max_abs_t2": 0.0459514573064414,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.29900144428676645,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": -0.16085716372368536,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.38379597536482
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.3181910268887442,
+              "relative_error_kcal_mol": 0.017493823669787384,
+              "relative_kcal_mol": -0.14336334005389798,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.4565157022524
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.27110350943914363,
+              "relative_error_kcal_mol": -0.08569672422371163,
+              "relative_kcal_mol": -0.246553887947397,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.44782098744457
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.16070495660036824,
+              "relative_error_kcal_mol": -0.3761813876698881,
+              "relative_kcal_mol": -0.5370385513935735,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.83522245184457
+            }
+          },
+          "reference_gap_kcal_mol": 0.29900144428676645,
+          "reference_relative_kcal_mol": -0.16085716372368536,
+          "reference_total_energy_hartree": -151.38379597536482
+        },
+        {
+          "angle_deg": 150,
+          "envelope_contains_reference": true,
+          "envelope_high_kcal_mol": 0.2799198414507137,
+          "envelope_low_kcal_mol": 0.03144778269640166,
+          "envelope_miss_kcal_mol": 0.0,
+          "envelope_width_kcal_mol": 0.24847205875431203,
+          "is_anchor": false,
+          "methods": {
+            "B3LYP": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.6026816428132072,
+              "relative_error_kcal_mol": -0.23062573590038174,
+              "relative_kcal_mol": 0.03144778269640166,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.6106387334799
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.022410705542752145,
+                "T1": 0.008650429867168534,
+                "max_abs_t1": 0.010884521636844969,
+                "max_abs_t2": 0.048756201946495936,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.6857464158539192,
+              "relative_error_kcal_mol": -0.07014066707382194,
+              "relative_kcal_mol": 0.19193285152296147,
+              "stability": null,
+              "total_energy_hartree": -151.36438200232422
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.022410705542752145,
+                "T1": 0.008650429867168534,
+                "max_abs_t1": 0.010884521636844969,
+                "max_abs_t2": 0.048756201946495936,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.7219321266072352,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 0.2620735185967834,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.38312199242145
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.7414742083933559,
+              "relative_error_kcal_mol": 0.017846322853930285,
+              "relative_kcal_mol": 0.2799198414507137,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.45584115756583
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.6546609037044198,
+              "relative_error_kcal_mol": -0.12507001227890432,
+              "relative_kcal_mol": 0.13700350631787908,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.44720974982965
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.440254858821675,
+              "relative_error_kcal_mol": -0.5195621677690501,
+              "relative_kcal_mol": -0.2574886491722667,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.8347769607185
+            }
+          },
+          "reference_gap_kcal_mol": 0.7219321266072352,
+          "reference_relative_kcal_mol": 0.2620735185967834,
+          "reference_total_energy_hartree": -151.38312199242145
+        },
+        {
+          "angle_deg": 165,
+          "envelope_contains_reference": true,
+          "envelope_high_kcal_mol": 0.6246101775317356,
+          "envelope_low_kcal_mol": 0.33053067909515677,
+          "envelope_miss_kcal_mol": 0.0,
+          "envelope_width_kcal_mol": 0.2940794984365789,
+          "is_anchor": false,
+          "methods": {
+            "B3LYP": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.9017645392119623,
+              "relative_error_kcal_mol": -0.2865571751724779,
+              "relative_kcal_mol": 0.33053067909515677,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.61016211454623
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.02241835622670672,
+                "T1": 0.008592610322789553,
+                "max_abs_t1": 0.012766700818548853,
+                "max_abs_t2": 0.05818575932319677,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 1.0244678757057972,
+              "relative_error_kcal_mol": -0.08643354289279503,
+              "relative_kcal_mol": 0.5306543113748396,
+              "stability": null,
+              "total_energy_hartree": -151.36384221531884
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.02241835622670672,
+                "T1": 0.008592610322789553,
+                "max_abs_t1": 0.012766700818548853,
+                "max_abs_t2": 0.05818575932319677,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 1.0769464622780864,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 0.6170878542676347,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.38255624106574
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 1.0861645444743777,
+              "relative_error_kcal_mol": 0.007522323264100961,
+              "relative_kcal_mol": 0.6246101775317356,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.4552918585507
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.9705598580362212,
+              "relative_error_kcal_mol": -0.1641853936179541,
+              "relative_kcal_mol": 0.4529024606496806,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.44670633280188
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.6806198793772512,
+              "relative_error_kcal_mol": -0.6342114828843252,
+              "relative_kcal_mol": -0.017123628616690496,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.83439391467618
+            }
+          },
+          "reference_gap_kcal_mol": 1.0769464622780864,
+          "reference_relative_kcal_mol": 0.6170878542676347,
+          "reference_total_energy_hartree": -151.38255624106574
+        },
+        {
+          "angle_deg": 180,
+          "envelope_contains_reference": true,
+          "envelope_high_kcal_mol": 0.7557741325417635,
+          "envelope_low_kcal_mol": 0.4451026168362039,
+          "envelope_miss_kcal_mol": 0.0,
+          "envelope_width_kcal_mol": 0.3106715157055596,
+          "is_anchor": false,
+          "methods": {
+            "B3LYP": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 1.0163364769530094,
+              "relative_error_kcal_mol": -0.3095329672727062,
+              "relative_kcal_mol": 0.4451026168362039,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.60997953254153
+            },
+            "CCSD": {
+              "cc_diagnostics": {
+                "D1": 0.022420405286904248,
+                "T1": 0.008569979888530031,
+                "max_abs_t1": 0.01394246950138408,
+                "max_abs_t2": 0.06401128213573015,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 1.155393126917005,
+              "relative_error_kcal_mol": -0.09305602152286274,
+              "relative_kcal_mol": 0.6615795625860473,
+              "stability": null,
+              "total_energy_hartree": -151.3636335726503
+            },
+            "CCSD(T)": {
+              "cc_diagnostics": {
+                "D1": 0.022420405286904248,
+                "T1": 0.008569979888530031,
+                "max_abs_t1": 0.01394246950138408,
+                "max_abs_t2": 0.06401128213573015,
+                "warning": false
+              },
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 1.214494192119362,
+              "relative_error_kcal_mol": 0.0,
+              "relative_kcal_mol": 0.7546355841089101,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.38233704480572
+            },
+            "PBE": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 1.2173284994844058,
+              "relative_error_kcal_mol": 0.0011385484328534368,
+              "relative_kcal_mol": 0.7557741325417635,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.45508283548344
+            },
+            "PBE0": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 1.0911638086296311,
+              "relative_error_kcal_mol": -0.18112917286581953,
+              "relative_kcal_mol": 0.5735064112430905,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -151.44651413817283
+            },
+            "RHF": {
+              "cc_diagnostics": null,
+              "converged": true,
+              "own_minimum_gap_kcal_mol": 0.7734473044377475,
+              "relative_error_kcal_mol": -0.6789317876651043,
+              "relative_kcal_mol": 0.07570379644380572,
+              "stability": {
+                "external": true,
+                "internal": true,
+                "internal_follow_attempts": 0,
+                "status": "checked"
+              },
+              "total_energy_hartree": -150.83424598475816
+            }
+          },
+          "reference_gap_kcal_mol": 1.214494192119362,
+          "reference_relative_kcal_mol": 0.7546355841089101,
+          "reference_total_energy_hartree": -151.38233704480572
+        }
+      ],
+      "reference_method": "CCSD(T)",
+      "reference_qualification": "Approximate correlated comparator; nonvariational, not certified/CBS/experimental truth",
+      "summary": {
+        "available_skew_angles_deg": [
+          90,
+          105,
+          120,
+          135
+        ],
+        "complete_declared_roster": true,
+        "envelope_exclusions": 7,
+        "method_statistics": {
+          "B3LYP": {
+            "max_abs_relative_error_kcal_mol": 0.3095329672727062,
+            "mean_abs_relative_error_kcal_mol": 0.18623116247326424,
+            "sampled_minimum_angles_deg": [
+              120
+            ]
+          },
+          "CCSD": {
+            "max_abs_relative_error_kcal_mol": 0.09305602152286274,
+            "mean_abs_relative_error_kcal_mol": 0.05638361311937543,
+            "sampled_minimum_angles_deg": [
+              120
+            ]
+          },
+          "CCSD(T)": {
+            "max_abs_relative_error_kcal_mol": 0.0,
+            "mean_abs_relative_error_kcal_mol": 0.0,
+            "sampled_minimum_angles_deg": [
+              120
+            ]
+          },
+          "PBE": {
+            "max_abs_relative_error_kcal_mol": 0.15747809431068305,
+            "mean_abs_relative_error_kcal_mol": 0.06685703942191497,
+            "sampled_minimum_angles_deg": [
+              105
+            ]
+          },
+          "PBE0": {
+            "max_abs_relative_error_kcal_mol": 0.18112917286581953,
+            "mean_abs_relative_error_kcal_mol": 0.11436393973170982,
+            "sampled_minimum_angles_deg": [
+              120
+            ]
+          },
+          "RHF": {
+            "max_abs_relative_error_kcal_mol": 0.6789317876651043,
+            "mean_abs_relative_error_kcal_mol": 0.3376827878066789,
+            "sampled_minimum_angles_deg": [
+              120
+            ]
+          }
+        },
+        "nonanchor_points": 12,
+        "sampled_minimum_angles_deg": [
+          120
+        ],
+        "skew_minus_trans_kcal_mol": -1.214494192119362
+      }
+    }
+  ],
+  "evidence_classification": "Executed deterministic development study on one exposed molecule",
+  "geometries": [
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 0,
+      "geometry_id": "H2O2_sto3g_phi0p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            0.922713705287,
+            0.247240392177
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 15,
+      "geometry_id": "H2O2_sto3g_phi15p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            0.827282475994,
+            0.477631760211
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 30,
+      "geometry_id": "H2O2_sto3g_phi30p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            0.67547331311,
+            0.67547331311
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 45,
+      "geometry_id": "H2O2_sto3g_phi45p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            0.477631760211,
+            0.827282475994
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 60,
+      "geometry_id": "H2O2_sto3g_phi60p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            0.247240392177,
+            0.922713705287
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 75,
+      "geometry_id": "H2O2_sto3g_phi75p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            0.0,
+            0.955263520422
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 90,
+      "geometry_id": "H2O2_sto3g_phi90p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            -0.247240392177,
+            0.922713705287
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 105,
+      "geometry_id": "H2O2_sto3g_phi105p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            -0.477631760211,
+            0.827282475994
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 120,
+      "geometry_id": "H2O2_sto3g_phi120p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            -0.67547331311,
+            0.67547331311
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 135,
+      "geometry_id": "H2O2_sto3g_phi135p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            -0.827282475994,
+            0.477631760211
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 150,
+      "geometry_id": "H2O2_sto3g_phi150p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            -0.922713705287,
+            0.247240392177
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 165,
+      "geometry_id": "H2O2_sto3g_phi165p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    },
+    {
+      "atoms_angstrom": [
+        [
+          "O",
+          [
+            -0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "O",
+          [
+            0.725,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            -0.893438732337,
+            0.955263520422,
+            0.0
+          ]
+        ],
+        [
+          "H",
+          [
+            0.893438732337,
+            -0.955263520422,
+            0.0
+          ]
+        ]
+      ],
+      "basis": "sto-3g",
+      "charge": 0,
+      "coordinate_name": "H-O-O-H torsion",
+      "coordinate_unit": "degree",
+      "coordinate_value": 180,
+      "geometry_id": "H2O2_sto3g_phi180p00",
+      "panel_id": "H2O2_sto3g",
+      "spin": 0,
+      "system": "H2O2"
+    }
+  ],
+  "grid_checks": [
+    {
+      "angle_deg": 0,
+      "basis": "cc-pvdz",
+      "grid5_minus_grid4_hartree": -3.8859354845044436e-08,
+      "grid5_minus_grid4_kcal_mol": -2.438461332123734e-05,
+      "method": "PBE"
+    },
+    {
+      "angle_deg": 0,
+      "basis": "cc-pvdz",
+      "grid5_minus_grid4_hartree": -3.319530605949694e-08,
+      "grid5_minus_grid4_kcal_mol": -2.083036904675184e-05,
+      "method": "PBE0"
+    },
+    {
+      "angle_deg": 0,
+      "basis": "cc-pvdz",
+      "grid5_minus_grid4_hartree": -3.779547341764555e-08,
+      "grid5_minus_grid4_kcal_mol": -2.371701764626498e-05,
+      "method": "B3LYP"
+    },
+    {
+      "angle_deg": 90,
+      "basis": "cc-pvdz",
+      "grid5_minus_grid4_hartree": -3.529424930093228e-08,
+      "grid5_minus_grid4_kcal_mol": -2.21474758162728e-05,
+      "method": "PBE"
+    },
+    {
+      "angle_deg": 90,
+      "basis": "cc-pvdz",
+      "grid5_minus_grid4_hartree": -2.9002507062614313e-08,
+      "grid5_minus_grid4_kcal_mol": -1.8199347953366576e-05,
+      "method": "PBE0"
+    },
+    {
+      "angle_deg": 90,
+      "basis": "cc-pvdz",
+      "grid5_minus_grid4_hartree": -1.623868683964247e-08,
+      "grid5_minus_grid4_kcal_mol": -1.0189929838216139e-05,
+      "method": "B3LYP"
+    },
+    {
+      "angle_deg": 120,
+      "basis": "cc-pvdz",
+      "grid5_minus_grid4_hartree": -1.0074217016153852e-08,
+      "grid5_minus_grid4_kcal_mol": -6.321666621402196e-06,
+      "method": "PBE"
+    },
+    {
+      "angle_deg": 120,
+      "basis": "cc-pvdz",
+      "grid5_minus_grid4_hartree": -1.0285560847478337e-08,
+      "grid5_minus_grid4_kcal_mol": -6.45428687784306e-06,
+      "method": "PBE0"
+    },
+    {
+      "angle_deg": 120,
+      "basis": "cc-pvdz",
+      "grid5_minus_grid4_hartree": -1.3107012364343973e-08,
+      "grid5_minus_grid4_kcal_mol": -8.22477443528538e-06,
+      "method": "B3LYP"
+    },
+    {
+      "angle_deg": 0,
+      "basis": "cc-pvtz",
+      "grid5_minus_grid4_hartree": -1.802703764042235e-08,
+      "grid5_minus_grid4_kcal_mol": -1.1312136908653484e-05,
+      "method": "PBE"
+    },
+    {
+      "angle_deg": 0,
+      "basis": "cc-pvtz",
+      "grid5_minus_grid4_hartree": -1.2832799711759435e-08,
+      "grid5_minus_grid4_kcal_mol": -8.052703397880664e-06,
+      "method": "PBE0"
+    },
+    {
+      "angle_deg": 0,
+      "basis": "cc-pvtz",
+      "grid5_minus_grid4_hartree": -2.97480937661021e-08,
+      "grid5_minus_grid4_kcal_mol": -1.8667210673540488e-05,
+      "method": "B3LYP"
+    },
+    {
+      "angle_deg": 90,
+      "basis": "cc-pvtz",
+      "grid5_minus_grid4_hartree": 3.517735081004503e-08,
+      "grid5_minus_grid4_kcal_mol": 2.2074120905737393e-05,
+      "method": "PBE"
+    },
+    {
+      "angle_deg": 90,
+      "basis": "cc-pvtz",
+      "grid5_minus_grid4_hartree": 2.8226565973454854e-08,
+      "grid5_minus_grid4_kcal_mol": 1.771243756860433e-05,
+      "method": "PBE0"
+    },
+    {
+      "angle_deg": 90,
+      "basis": "cc-pvtz",
+      "grid5_minus_grid4_hartree": 1.6336741737177363e-08,
+      "grid5_minus_grid4_kcal_mol": 1.0251460215397552e-05,
+      "method": "B3LYP"
+    },
+    {
+      "angle_deg": 120,
+      "basis": "cc-pvtz",
+      "grid5_minus_grid4_hartree": 6.120524176367326e-08,
+      "grid5_minus_grid4_kcal_mol": 3.840686906901509e-05,
+      "method": "PBE"
+    },
+    {
+      "angle_deg": 120,
+      "basis": "cc-pvtz",
+      "grid5_minus_grid4_hartree": 4.824357802135637e-08,
+      "grid5_minus_grid4_kcal_mol": 3.0273302271093693e-05,
+      "method": "PBE0"
+    },
+    {
+      "angle_deg": 120,
+      "basis": "cc-pvtz",
+      "grid5_minus_grid4_hartree": 3.4551788985481835e-08,
+      "grid5_minus_grid4_kcal_mol": 2.1681574934211917e-05,
+      "method": "B3LYP"
+    }
+  ],
+  "grid_contrasts": [
+    {
+      "basis": "cc-pvdz",
+      "grid_change_0_minus_90_kcal_mol": -2.23713750496454e-06,
+      "method": "PBE"
+    },
+    {
+      "basis": "cc-pvdz",
+      "grid_change_0_minus_90_kcal_mol": -2.6310210933852637e-06,
+      "method": "PBE0"
+    },
+    {
+      "basis": "cc-pvdz",
+      "grid_change_0_minus_90_kcal_mol": -1.3527087808048841e-05,
+      "method": "B3LYP"
+    },
+    {
+      "basis": "cc-pvtz",
+      "grid_change_0_minus_90_kcal_mol": -3.338625781439088e-05,
+      "method": "PBE"
+    },
+    {
+      "basis": "cc-pvtz",
+      "grid_change_0_minus_90_kcal_mol": -2.5765140966484994e-05,
+      "method": "PBE0"
+    },
+    {
+      "basis": "cc-pvtz",
+      "grid_change_0_minus_90_kcal_mol": -2.891867088893804e-05,
+      "method": "B3LYP"
+    }
+  ],
+  "hartree_to_kcal_mol": 627.5094740628974,
+  "lead_contrasts": [
+    {
+      "basis": "sto-3g",
+      "point": {
+        "angle_deg": 0,
+        "envelope_contains_reference": false,
+        "envelope_high_kcal_mol": 8.55566435037408,
+        "envelope_low_kcal_mol": 8.413104461518829,
+        "envelope_miss_kcal_mol": 0.6175479231043637,
+        "envelope_width_kcal_mol": 0.14255988885525106,
+        "is_anchor": false,
+        "methods": {
+          "B3LYP": {
+            "cc_diagnostics": null,
+            "converged": true,
+            "own_minimum_gap_kcal_mol": 9.36576627670944,
+            "relative_error_kcal_mol": 0.6645398580354422,
+            "relative_kcal_mol": 8.460096396449908,
+            "stability": {
+              "external": true,
+              "internal": true,
+              "internal_follow_attempts": 0,
+              "status": "checked"
+            },
+            "total_energy_hartree": -149.4259319889132
+          },
+          "CCSD": {
+            "cc_diagnostics": {
+              "D1": 0.026568760865652404,
+              "T1": 0.006993347423149763,
+              "max_abs_t1": 0.024177281102810925,
+              "max_abs_t2": 0.15290877943926653,
+              "warning": false
+            },
+            "converged": true,
+            "own_minimum_gap_kcal_mol": 8.780238803695273,
+            "relative_error_kcal_mol": 0.016201909487697286,
+            "relative_kcal_mol": 7.811758447902163,
+            "stability": null,
+            "total_energy_hartree": -148.85395444348953
+          },
+          "CCSD(T)": {
+            "cc_diagnostics": {
+              "D1": 0.026568760865652404,
+              "T1": 0.006993347423149763,
+              "max_abs_t1": 0.024177281102810925,
+              "max_abs_t2": 0.15290877943926653,
+              "warning": false
+            },
+            "converged": true,
+            "own_minimum_gap_kcal_mol": 8.736402058134166,
+            "relative_error_kcal_mol": 0.0008278018721679103,
+            "relative_kcal_mol": 7.796384340286633,
+            "stability": {
+              "external": true,
+              "internal": true,
+              "internal_follow_attempts": 0,
+              "status": "checked"
+            },
+            "total_energy_hartree": -148.85448827941403
+          },
+          "FCI": {
+            "cc_diagnostics": null,
+            "converged": true,
+            "own_minimum_gap_kcal_mol": 8.728195062214724,
+            "relative_error_kcal_mol": 0.0,
+            "relative_kcal_mol": 7.795556538414465,
+            "stability": {
+              "external": null,
+              "internal": null,
+              "status": "not_applicable"
+            },
+            "total_energy_hartree": -148.85479590925854
+          },
+          "PBE": {
+            "cc_diagnostics": null,
+            "converged": true,
+            "own_minimum_gap_kcal_mol": 9.266135997681253,
+            "relative_error_kcal_mol": 0.7601078119596147,
+            "relative_kcal_mol": 8.55566435037408,
+            "stability": {
+              "external": true,
+              "internal": true,
+              "internal_follow_attempts": 0,
+              "status": "checked"
+            },
+            "total_energy_hartree": -149.2724281724528
+          },
+          "PBE0": {
+            "cc_diagnostics": null,
+            "converged": true,
+            "own_minimum_gap_kcal_mol": 9.351515150162989,
+            "relative_error_kcal_mol": 0.6175479231043637,
+            "relative_kcal_mol": 8.413104461518829,
+            "stability": {
+              "external": true,
+              "internal": true,
+              "internal_follow_attempts": 0,
+              "status": "checked"
+            },
+            "total_energy_hartree": -149.29747701703394
+          },
+          "RHF": {
+            "cc_diagnostics": null,
+            "converged": true,
+            "own_minimum_gap_kcal_mol": 9.75077218947273,
+            "relative_error_kcal_mol": 0.4591471702295875,
+            "relative_kcal_mol": 8.254703708644053,
+            "stability": {
+              "external": true,
+              "internal": true,
+              "internal_follow_attempts": 0,
+              "status": "checked"
+            },
+            "total_energy_hartree": -148.7444393098204
+          }
+        },
+        "reference_gap_kcal_mol": 8.728195062214724,
+        "reference_relative_kcal_mol": 7.795556538414465,
+        "reference_total_energy_hartree": -148.85479590925854
+      },
+      "reference_method": "FCI"
+    },
+    {
+      "basis": "sto-3g",
+      "point": {
+        "angle_deg": 0,
+        "envelope_contains_reference": false,
+        "envelope_high_kcal_mol": 8.55566435037408,
+        "envelope_low_kcal_mol": 8.413104461518829,
+        "envelope_miss_kcal_mol": 0.6167201212321958,
+        "envelope_width_kcal_mol": 0.14255988885525106,
+        "is_anchor": false,
+        "methods": {
+          "B3LYP": {
+            "cc_diagnostics": null,
+            "converged": true,
+            "own_minimum_gap_kcal_mol": 9.36576627670944,
+            "relative_error_kcal_mol": 0.6637120561632743,
+            "relative_kcal_mol": 8.460096396449908,
+            "stability": {
+              "external": true,
+              "internal": true,
+              "internal_follow_attempts": 0,
+              "status": "checked"
+            },
+            "total_energy_hartree": -149.4259319889132
+          },
+          "CCSD": {
+            "cc_diagnostics": {
+              "D1": 0.026568760865652404,
+              "T1": 0.006993347423149763,
+              "max_abs_t1": 0.024177281102810925,
+              "max_abs_t2": 0.15290877943926653,
+              "warning": false
+            },
+            "converged": true,
+            "own_minimum_gap_kcal_mol": 8.780238803695273,
+            "relative_error_kcal_mol": 0.015374107615529375,
+            "relative_kcal_mol": 7.811758447902163,
+            "stability": null,
+            "total_energy_hartree": -148.85395444348953
+          },
+          "CCSD(T)": {
+            "cc_diagnostics": {
+              "D1": 0.026568760865652404,
+              "T1": 0.006993347423149763,
+              "max_abs_t1": 0.024177281102810925,
+              "max_abs_t2": 0.15290877943926653,
+              "warning": false
+            },
+            "converged": true,
+            "own_minimum_gap_kcal_mol": 8.736402058134166,
+            "relative_error_kcal_mol": 0.0,
+            "relative_kcal_mol": 7.796384340286633,
+            "stability": {
+              "external": true,
+              "internal": true,
+              "internal_follow_attempts": 0,
+              "status": "checked"
+            },
+            "total_energy_hartree": -148.85448827941403
+          },
+          "FCI": {
+            "cc_diagnostics": null,
+            "converged": true,
+            "own_minimum_gap_kcal_mol": 8.728195062214724,
+            "relative_error_kcal_mol": -0.0008278018721679103,
+            "relative_kcal_mol": 7.795556538414465,
+            "stability": {
+              "external": null,
+              "internal": null,
+              "status": "not_applicable"
+            },
+            "total_energy_hartree": -148.85479590925854
+          },
+          "PBE": {
+            "cc_diagnostics": null,
+            "converged": true,
+            "own_minimum_gap_kcal_mol": 9.266135997681253,
+            "relative_error_kcal_mol": 0.7592800100874468,
+            "relative_kcal_mol": 8.55566435037408,
+            "stability": {
+              "external": true,
+              "internal": true,
+              "internal_follow_attempts": 0,
+              "status": "checked"
+            },
+            "total_energy_hartree": -149.2724281724528
+          },
+          "PBE0": {
+            "cc_diagnostics": null,
+            "converged": true,
+            "own_minimum_gap_kcal_mol": 9.351515150162989,
+            "relative_error_kcal_mol": 0.6167201212321958,
+            "relative_kcal_mol": 8.413104461518829,
+            "stability": {
+              "external": true,
+              "internal": true,
+              "internal_follow_attempts": 0,
+              "status": "checked"
+            },
+            "total_energy_hartree": -149.29747701703394
+          },
+          "RHF": {
+            "cc_diagnostics": null,
+            "converged": true,
+            "own_minimum_gap_kcal_mol": 9.75077218947273,
+            "relative_error_kcal_mol": 0.4583193683574196,
+            "relative_kcal_mol": 8.254703708644053,
+            "stability": {
+              "external": true,
+              "internal": true,
+              "internal_follow_attempts": 0,
+              "status": "checked"
+            },
+            "total_energy_hartree": -148.7444393098204
+          }
+        },
+        "reference_gap_kcal_mol": 8.736402058134166,
+        "reference_relative_kcal_mol": 7.796384340286633,
+        "reference_total_energy_hartree": -148.85448827941403
+      },
+      "reference_method": "CCSD(T)"
+    },
+    {
+      "basis": "cc-pvdz",
+      "point": {
+        "angle_deg": 0,
+        "envelope_contains_reference": false,
+        "envelope_high_kcal_mol": 8.207370710903596,
+        "envelope_low_kcal_mol": 8.164989374707703,
+        "envelope_miss_kcal_mol": 0.022338343331648858,
+        "envelope_width_kcal_mol": 0.04238133619589313,
+        "is_anchor": false,
+        "methods": {
+          "B3LYP": {
+            "cc_diagnostics": null,
+            "converged": true,
+            "own_minimum_gap_kcal_mol": 8.907462391588611,
+            "relative_error_kcal_mol": 0.06471967952754198,
+            "relative_kcal_mol": 8.207370710903596,
+            "stability": {
+              "external": true,
+              "internal": true,
+              "internal_follow_attempts": 0,
+              "status": "checked"
+            },
+            "total_energy_hartree": -151.5364401524758
+          },
+          "CCSD": {
+            "cc_diagnostics": {
+              "D1": 0.02231261234290774,
+              "T1": 0.00834852576070205,
+              "max_abs_t1": 0.014809933250423691,
+              "max_abs_t2": 0.07080945006780348,
+              "warning": false
+            },
+            "converged": true,
+            "own_minimum_gap_kcal_mol": 8.834829039386177,
+            "relative_error_kcal_mol": 0.06633771294841395,
+            "relative_kcal_mol": 8.208988744324468,
+            "stability": null,
+            "total_energy_h

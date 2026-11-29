@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "observed_cases_reconciled": 103,
+  "frontier_policies_reconciled": 921,
+  "displayed_integer_totals_reconciled": 41445,
+  "synthetic_cost_rows_reconciled": 63,
+  "primary_tolerance_meV_atom": 20.0,
+  "scope": "Independent arithmetic reconciliation of displayed data against recovered records; not new chemical validation"
+}

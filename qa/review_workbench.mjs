@@ -6,7 +6,9 @@ import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 const preferred=fileURLToPath(new URL('../dist',import.meta.url));
 const root=fs.existsSync(preferred+'/index.html')?preferred:fileURLToPath(new URL('../blindspot',import.meta.url));
-const html=fs.readFileSync(root+'/index.html','utf8'),source=fs.readFileSync(root+'/app.js','utf8');
+// The retained v5 workbench owns this legacy app and its DOM/event contract.
+const workbench=fs.existsSync(root+'/workbench-v5.html')?'workbench-v5.html':'index.html';
+const html=fs.readFileSync(root+'/'+workbench,'utf8'),source=fs.readFileSync(root+'/app.js','utf8');
 const data=JSON.parse(zlib.gunzipSync(fs.readFileSync(root+'/lab-data.json.gz'))),research=JSON.parse(zlib.gunzipSync(fs.readFileSync(root+'/research-results.json.gz')));
 const deep=v=>JSON.parse(JSON.stringify(v));
 function boot({candidate=data,study=null}={}){

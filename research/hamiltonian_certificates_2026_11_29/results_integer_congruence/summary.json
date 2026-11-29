@@ -1,0 +1,149 @@
+{
+  "protocol": {
+    "algorithm": "Use untrusted binary64 Cholesky and inverse to propose Q. Clear exact rational denominators of A=H-thresholdI and dyadic Q. Compute integer B=Q_int A_int Q_int.T. Strictly positive Gershgorin margins of exact B certify B positive definite; this forces square Q invertible and hence A positive definite.",
+    "amendment_id": "erkidu-integer-congruence-v1",
+    "code_sha256": {
+      "exact_spectral_screen.py": "f072816efbc7954e482b10863b8e8eee70c6a9a0943b6d05808182824d8f9a5d",
+      "integer_congruence.py": "b0d286e8c484a714dc5e45c8c0b13589b1b095c4019dfb6bb9a1c74645a35c6a",
+      "run_integer_amendment.py": "7bcb41a7a641e6f2680796f654f593c735b479f03594a06870e69e9e11b467c4"
+    },
+    "delta_hartree": "0.001",
+    "failure": "Any numerical witness failure or nonpositive exact margin retains the candidate.",
+    "frozen_utc": "2026-11-29T18:09:34.554843+00:00",
+    "modes": [
+      "paired_incumbent",
+      "rhf_incumbent"
+    ],
+    "performance": "Two declared policies at1mEh only. Charge independent exact verification. Reuse original observed setup/reference components explicitly; no new end-to-end timing claim.",
+    "permitted_data": "Only stored matrices and pre-existing geometry/HF/paired-support metadata until decisions saved. Reference audit opened afterward.",
+    "scope": "Same ten stored canonical binary64 Hamiltonian matrices and same valid variational incumbent rules; no new molecular calculation.",
+    "status": "Post-result development amendment after observing exact Fraction-LDL cost. Original frozen experiment unchanged. No unseen-validation claim.",
+    "verification": "Recompute exact B with independent pure-Python integer multiplication in opposite association and compare hashes/strict margins. No inverse accuracy or ground-state residual assumption.",
+    "widths_angstrom": [
+      0.8,
+      0.9,
+      1.0,
+      1.1,
+      1.2,
+      1.3,
+      1.4,
+      1.6,
+      1.8,
+      2.0
+    ]
+  },
+  "finished_utc": "2026-11-29T18:09:35.356559+00:00",
+  "whole_amendment_elapsed_seconds": 0.4796795749999774,
+  "input_file_read_and_conversion_seconds": 0.029035319000058735,
+  "all_certificate_reconstructions_passed": true,
+  "policies": [
+    {
+      "mode": "paired_incumbent",
+      "delta_hartree": 0.001,
+      "incumbent_geometry_id": "H4_sto3g_a0p80",
+      "upper_hartree": [
+        -2.0587375313381218,
+        -1.9854685759009971,
+        -1.9230637953033147,
+        -1.854108487525223,
+        -1.705931231124461,
+        -1.8383122036485458,
+        -1.8809784323969492,
+        -1.9380197103947823,
+        -1.9705557517562673,
+        -1.9888160724887902
+      ],
+      "threshold_numerator": "-19247275335986652034060955709625626947984730636953743",
+      "threshold_denominator": "9353610478917775517409060568290919943566820114432000",
+      "threshold_hartree": -2.057737531338122,
+      "retained_indices": [
+        0,
+        1,
+        8,
+        9
+      ],
+      "excluded_count": 6,
+      "retained_geometry_ids": [
+        "H4_sto3g_a0p80",
+        "H4_sto3g_a0p90",
+        "H4_sto3g_a1p80",
+        "H4_sto3g_a2p00"
+      ],
+      "timings": {
+        "refinement_seconds": 0.003200522999918576,
+        "proposed_certificate_seconds": 0.10798150300013276,
+        "independent_verification_seconds": 0.08124681300012071,
+        "measured_policy_seconds": 0.2224775759999602
+      },
+      "same_exclusions_as_fraction_ldl": true,
+      "all_reference_competitive_retained": true,
+      "accounting": {
+        "shared_rhf_and_integrals_seconds": 1.305976484000098,
+        "matrix_setup_seconds": 0.3981321600000456,
+        "measured_new_policy_seconds": 0.2224775759999602,
+        "retained_reference_seconds": 0.011592540000037843,
+        "composed_pipeline_seconds": 1.9381787600001417,
+        "composed_full_fci_seconds": 1.328142162000404,
+        "same_reference_kernel_and_diagnostics_charges_as_original": true,
+        "timing_scope": "New verifier measured on stored matrices. Shared molecular setup/matrix/reference components reused from the original observed execution. Not a new end-to-end physical run or repeated benchmark.",
+        "pipeline_to_full_fci_ratio": 1.4593157385207325,
+        "fraction_policy_to_integer_policy_ratio": 84.26689726700066
+      }
+    },
+    {
+      "mode": "rhf_incumbent",
+      "delta_hartree": 0.001,
+      "incumbent_geometry_id": "H4_sto3g_a0p80",
+      "upper_hartree": [
+        -2.035251483488544,
+        -1.9854685759009971,
+        -1.9230637953033147,
+        -1.854108487525223,
+        -1.705931231124461,
+        -1.8383122036485458,
+        -1.8809784323969492,
+        -1.9380197103947823,
+        -1.9705557517562673,
+        -1.9888160724887902
+      ],
+      "threshold_numerator": "-35786930558659709",
+      "threshold_denominator": "17592186044416000",
+      "threshold_hartree": -2.034251483488544,
+      "retained_indices": [
+        0,
+        1,
+        7,
+        8,
+        9
+      ],
+      "excluded_count": 5,
+      "retained_geometry_ids": [
+        "H4_sto3g_a0p80",
+        "H4_sto3g_a0p90",
+        "H4_sto3g_a1p60",
+        "H4_sto3g_a1p80",
+        "H4_sto3g_a2p00"
+      ],
+      "timings": {
+        "refinement_seconds": 0.0,
+        "proposed_certificate_seconds": 0.09207601799982967,
+        "independent_verification_seconds": 0.0758417649999501,
+        "measured_policy_seconds": 0.18399423699997897
+      },
+      "same_exclusions_as_fraction_ldl": true,
+      "all_reference_competitive_retained": true,
+      "accounting": {
+        "shared_rhf_and_integrals_seconds": 1.305976484000098,
+        "matrix_setup_seconds": 0.3981321600000456,
+        "measured_new_policy_seconds": 0.18399423699997897,
+        "retained_reference_seconds": 0.013190365000127713,
+        "composed_pipeline_seconds": 1.9012932460002503,
+        "composed_full_fci_seconds": 1.328142162000404,
+        "same_reference_kernel_and_diagnostics_charges_as_original": true,
+        "timing_scope": "New verifier measured on stored matrices. Shared molecular setup/matrix/reference components reused from the original observed execution. Not a new end-to-end physical run or repeated benchmark.",
+        "pipeline_to_full_fci_ratio": 1.431543475087475,
+        "fraction_policy_to_integer_policy_ratio": 24.34310511040893
+      }
+    }
+  ]
+}

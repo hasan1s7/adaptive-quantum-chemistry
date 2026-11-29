@@ -1,0 +1,56 @@
+{
+  "verified": true,
+  "scope": "Exact exclusion for the ten recorded symmetric binary64 matrices interpreted as dyadic rationals, with target equal to the minimum Rayleigh quotient on the declared singlet subspace. No enclosure of integral, basis, geometry or physical-model error.",
+  "matrix_count": 10,
+  "policies": [
+    {
+      "mode": "paired_incumbent",
+      "incumbent_rayleigh_verified": true,
+      "spin_raise_exactly_zero": true,
+      "threshold_equals_upper_plus_delta": true,
+      "upper_exact": "-770265157858622792383134590807756714717131898282727/374144419156711020696362422731636797742672804577280",
+      "delta_exact": "1/1000",
+      "threshold_exact": "-19247275335986652034060955709625626947984730636953743/9353610478917775517409060568290919943566820114432000",
+      "certified_exclusions": [
+        "H4_sto3g_a1p00",
+        "H4_sto3g_a1p10",
+        "H4_sto3g_a1p20",
+        "H4_sto3g_a1p30",
+        "H4_sto3g_a1p40",
+        "H4_sto3g_a1p60"
+      ],
+      "unresolved_retained": [
+        "H4_sto3g_a0p80",
+        "H4_sto3g_a0p90",
+        "H4_sto3g_a1p80",
+        "H4_sto3g_a2p00"
+      ]
+    },
+    {
+      "mode": "rhf_incumbent",
+      "incumbent_rayleigh_verified": true,
+      "spin_raise_exactly_zero": true,
+      "threshold_equals_upper_plus_delta": true,
+      "upper_exact": "-286436181957633/140737488355328",
+      "delta_exact": "1/1000",
+      "threshold_exact": "-35786930558659709/17592186044416000",
+      "certified_exclusions": [
+        "H4_sto3g_a1p00",
+        "H4_sto3g_a1p10",
+        "H4_sto3g_a1p20",
+        "H4_sto3g_a1p30",
+        "H4_sto3g_a1p40"
+      ],
+      "unresolved_retained": [
+        "H4_sto3g_a0p80",
+        "H4_sto3g_a0p90",
+        "H4_sto3g_a1p60",
+        "H4_sto3g_a1p80",
+        "H4_sto3g_a2p00"
+      ]
+    }
+  ],
+  "certificate_count": 11,
+  "verification_seconds": 0.395264521999934,
+  "timing_scope": "Additional post-result portability audit; frozen operational timings are unchanged."
+}

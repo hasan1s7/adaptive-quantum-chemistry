@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-29T18:16:47.058782+00:00",
+  "status": "Additive post-result proof-portability repair. No frozen records or original timings changed.",
+  "scope": "Exact exclusion for the ten recorded symmetric binary64 matrices interpreted as dyadic rationals, with target equal to the minimum Rayleigh quotient on the declared singlet subspace. No enclosure of integral, basis, geometry or physical-model error.",
+  "provenance": "The paired proposal was reconstructed from its stored 6x6 matrix. Its exact quotient equals the frozen quotient. This sidecar stores the omitted dyadic vector so an independent checker needs no eigensolver.",
+  "frozen_original_source": {
+    "path": "results/study_results.json",
+    "sha256": "1d8d293b2fe76bd47fd6a407a537ed9949e3aef8812f171f356406a4f2e7f921"
+  },
+  "integer_proofs": {
+    "path": "results_integer_congruence/study_results.json",
+    "sha256": "fd85735eecebe085061a374a33f76ffdce877a2e2c1ef3d280a048759a1bb224"
+  },
+  "matrix_records": [
+    {
+      "geometry_id": "H4_sto3g_a0p80",
+      "path": "results/matrices/H4_sto3g_a0p80.json",
+      "sha256": "09563ebdb4e1893687a9b011668ef0a23c2d82b4f24b193407869c9d4368639a"
+    },
+    {
+      "geometry_id": "H4_sto3g_a0p90",
+      "path": "results/matrices/H4_sto3g_a0p90.json",
+      "sha256": "3620a2b26aa4e4e1b8d3fa03e225be1d8b9c37949373a3de1bf7d7d3dd785138"
+    },
+    {
+      "geometry_id": "H4_sto3g_a1p00",
+      "path": "results/matrices/H4_sto3g_a1p00.json",
+      "sha256": "210fe063b4351c91c5b475917e5cd3f1e7cba96f882a16e46dc2a49f0963f14e"
+    },
+    {
+      "geometry_id": "H4_sto3g_a1p10",
+      "path": "results/matrices/H4_sto3g_a1p10.json",
+      "sha256": "b1c62fd72f8b9444a2f5d7053397b52592a971437a59e3bbe04e8375d488df8c"
+    },
+    {
+      "geometry_id": "H4_sto3g_a1p20",
+      "path": "results/matrices/H4_sto3g_a1p20.json",
+      "sha256": "5f1f622e0e7a3a611f39d6ec36065241861adc5ee4b3406564b94bc5d1f8d475"
+    },
+    {
+      "geometry_id": "H4_sto3g_a1p30",
+      "path": "results/matrices/H4_sto3g_a1p30.json",
+      "sha256": "02d37f32f9eb5ce92dde21386e5210a231defe9296e446d68274a630f752b979"
+    },
+    {
+      "geometry_id": "H4_sto3g_a1p40",
+      "path": "results/matrices/H4_sto3g_a1p40.json",
+      "sha256": "fd386f26ba4fde4dab1e00bb736ece0315af63ec46f26c01c2956dbf42fed9ce"
+    },
+    {
+      "geometry_id": "H4_sto3g_a1p60",
+      "path": "results/matrices/H4_sto3g_a1p60.json",
+      "sha256": "8d8b6b99a4e1ecef1ca931ed891f0680274c69bf1d145ccfb146c9fc9cd306d2"
+    },
+    {
+      "geometry_id": "H4_sto3g_a1p80",
+      "path": "results/matrices/H4_sto3g_a1p80.json",
+      "sha256": "592aabf29ec61b3c269e7ab6daf44c4a04c5bcf316b940a0b4f453c8f8e33bf4"
+    },
+    {
+      "geometry_id": "H4_sto3g_a2p00",
+      "path": "results/matrices/H4_sto3g_a2p00.json",
+      "sha256": "5296db61b2fe1737c0bcc93a17bea156b7af3d205753ab9fddb86704abd23523"
+    }
+  ],
+  "incumbent_witnesses": [
+    {
+      "mode": "paired_incumbent",
+      "incumbent_geometry_id": "H4_sto3g_a0p80",
+      "spatial_orbitals": 4,
+      "electrons_alpha_beta": [
+        2,
+        2
+      ],
+      "paired_indices": [
+        0,
+        7,
+        14,
+        21,
+        28,
+        35
+      ],
+      "paired_bitstrings": [
+        51,
+        85,
+        153,
+        102,
+        170,
+        204
+      ],
+      "six_component_binary64_hex": [
+        "-0x1.fc3ddf5d7b677p-1",
+        "0x1.357f98a5eafaap-4",
+        "0x1.012bf8985256fp-4",
+        "0x1.0f1adfab6ab02p-4",
+        "0x1.7a4d74235c0b6p-6",
+        "-0x1.00f2899b10006p-7"
+      ],
+      "norm_squared": {
+        "numerator": "83076749736557213998092135727543805",
+        "denominator": "83076749736557242056487941267521536"
+      },
+      "upper_exact": {
+        "numerator": "-770265157858622792383134590807756714717131898282727",
+        "denominator": "374144419156711020696362422731636797742672804577280"
+      },
+      "frozen_upper_exact": {
+        "numerator": "-770265157858622792383134590807756714717131898282727",
+        "denominator": "374144419156711020696362422731636797742672804577280"
+      },
+      "delta_exact": {
+        "numerator": "1",
+        "denominator": "1000"
+      },
+      "threshold_exact": {
+        "numerator": "-19247275335986652034060955709625626947984730636953743",
+        "denominator": "9353610478917775517409060568290919943566820114432000"
+      }
+    },
+    {
+      "mode": "rhf_incumbent",
+      "incumbent_geometry_id": "H4_sto3g_a0p80",
+      "spatial_orbitals": 4,
+      "electrons_alpha_beta": [
+        2,
+        2
+      ],
+      "paired_indices": [
+        0,
+        7,
+        14,
+        21,
+        28,
+        35
+      ],
+      "paired_bitstrings": [
+        51,
+        85,
+        153,
+        102,
+        170,
+        204
+      ],
+      "six_component_binary64_hex": [
+        "0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "norm_squared": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "upper_exact": {
+        "numerator": "-286436181957633",
+        "denominator": "140737488355328"
+      },
+      "frozen_upper_exact": {
+        "numerator": "-286436181957633",
+        "denominator": "140737488355328"
+      },
+      "delta_exact": {
+        "numerator": "1",
+        "denominator": "1000"
+      },
+      "threshold_exact": {
+        "numerator": "-35786930558659709",
+        "denominator": "17592186044416000"
+      }
+    }
+  ],
+  "source_code": {
+    "build_incumbent_witnesses.py": "7c566439f05bf05b93517b1601f92ea5d1ba54d60566b58b7449eb41e8442fdd",
+    "verify_release_certificate.py": "19a673b2791f2c708076059c1f290ca9d1bf8d00288b74adb3db548882a4f1f1"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "all_recorded_components_wall_seconds": 1388.6063462059992,
+  "completed_cases": 46,
+  "completed_utc": "2026-11-29T18:27:54.002764+00:00",
+  "hard_deadline_reached": false,
+  "phase_wall_seconds": {
+    "feasibility": 85.190469957,
+    "grid5_sensitivity": 70.77937424299967,
+    "primary": 1233.0791570659994
+  },
+  "total_run_wall_seconds": 1389.153044758
+}

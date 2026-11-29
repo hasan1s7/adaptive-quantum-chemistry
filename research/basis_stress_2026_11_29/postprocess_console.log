@@ -1,0 +1,300 @@
+{
+  "records": 247,
+  "curves": 4,
+  "policy_rows": 216,
+  "minima": [
+    {
+      "basis": "sto-3g",
+      "reference_method": "FCI",
+      "summary": {
+        "sampled_minimum_angles_deg": [
+          180
+        ],
+        "available_skew_angles_deg": [
+          90,
+          105,
+          120,
+          135
+        ],
+        "skew_minus_trans_kcal_mol": 0.060753826796147437,
+        "nonanchor_points": 12,
+        "envelope_exclusions": 9,
+        "complete_declared_roster": true,
+        "method_statistics": {
+          "B3LYP": {
+            "sampled_minimum_angles_deg": [
+              135
+            ],
+            "max_abs_relative_error_kcal_mol": 0.6645398580354422,
+            "mean_abs_relative_error_kcal_mol": 0.23325683451461116
+          },
+          "CCSD": {
+            "sampled_minimum_angles_deg": [
+              180
+            ],
+            "max_abs_relative_error_kcal_mol": 0.03584183199285118,
+            "mean_abs_relative_error_kcal_mol": 0.018669713164512675
+          },
+          "CCSD(T)": {
+            "sampled_minimum_angles_deg": [
+              180
+            ],
+            "max_abs_relative_error_kcal_mol": 0.0073791940472748285,
+            "mean_abs_relative_error_kcal_mol": 0.0029309167393581546
+          },
+          "FCI": {
+            "sampled_minimum_angles_deg": [
+              180
+            ],
+            "max_abs_relative_error_kcal_mol": 0.0,
+            "mean_abs_relative_error_kcal_mol": 0.0
+          },
+          "PBE": {
+            "sampled_minimum_angles_deg": [
+              135
+            ],
+            "max_abs_relative_error_kcal_mol": 0.7601078119596147,
+            "mean_abs_relative_error_kcal_mol": 0.3315314981323698
+          },
+          "PBE0": {
+            "sampled_minimum_angles_deg": [
+              150
+            ],
+            "max_abs_relative_error_kcal_mol": 0.6175479231043637,
+            "mean_abs_relative_error_kcal_mol": 0.22264191833987018
+          },
+          "RHF": {
+            "sampled_minimum_angles_deg": [
+              180
+            ],
+            "max_abs_relative_error_kcal_mol": 0.5634299570284195,
+            "mean_abs_relative_error_kcal_mol": 0.37449693432474224
+          }
+        }
+      }
+    },
+    {
+      "basis": "sto-3g",
+      "reference_method": "CCSD(T)",
+      "summary": {
+        "sampled_minimum_angles_deg": [
+          180
+        ],
+        "available_skew_angles_deg": [
+          90,
+          105,
+          120,
+          135
+        ],
+        "skew_minus_trans_kcal_mol": 0.06348749311443522,
+        "nonanchor_points": 12,
+        "envelope_exclusions": 9,
+        "complete_declared_roster": true,
+        "method_statistics": {
+          "B3LYP": {
+            "sampled_minimum_angles_deg": [
+              135
+            ],
+            "max_abs_relative_error_kcal_mol": 0.6637120561632743,
+            "mean_abs_relative_error_kcal_mol": 0.23374344661972318
+          },
+          "CCSD": {
+            "sampled_minimum_angles_deg": [
+              180
+            ],
+            "max_abs_relative_error_kcal_mol": 0.028462637945576352,
+            "mean_abs_relative_error_kcal_mol": 0.015738796425154522
+          },
+          "CCSD(T)": {
+            "sampled_minimum_angles_deg": [
+              180
+            ],
+            "max_abs_relative_error_kcal_mol": 0.0,
+            "mean_abs_relative_error_kcal_mol": 0.0
+          },
+          "FCI": {
+            "sampled_minimum_angles_deg": [
+              180
+            ],
+            "max_abs_relative_error_kcal_mol": 0.0073791940472748285,
+            "mean_abs_relative_error_kcal_mol": 0.0029309167393581546
+          },
+          "PBE": {
+            "sampled_minimum_angles_deg": [
+              135
+            ],
+            "max_abs_relative_error_kcal_mol": 0.7592800100874468,
+            "mean_abs_relative_error_kcal_mol": 0.33328706138387243
+          },
+          "PBE0": {
+            "sampled_minimum_angles_deg": [
+              150
+            ],
+            "max_abs_relative_error_kcal_mol": 0.6167201212321958,
+            "mean_abs_relative_error_kcal_mol": 0.222114957015168
+          },
+          "RHF": {
+            "sampled_minimum_angles_deg": [
+              180
+            ],
+            "max_abs_relative_error_kcal_mol": 0.5560507629811446,
+            "mean_abs_relative_error_kcal_mol": 0.3715660175853841
+          }
+        }
+      }
+    },
+    {
+      "basis": "cc-pvdz",
+      "reference_method": "CCSD(T)",
+      "summary": {
+        "sampled_minimum_angles_deg": [
+          120
+        ],
+        "available_skew_angles_deg": [
+          90,
+          105,
+          120,
+          135
+        ],
+        "skew_minus_trans_kcal_mol": -0.9807372498383966,
+        "nonanchor_points": 12,
+        "envelope_exclusions": 6,
+        "complete_declared_roster": true,
+        "method_statistics": {
+          "B3LYP": {
+            "sampled_minimum_angles_deg": [
+              120
+            ],
+            "max_abs_relative_error_kcal_mol": 0.2753953604887524,
+            "mean_abs_relative_error_kcal_mol": 0.11500112261177653
+          },
+          "CCSD": {
+            "sampled_minimum_angles_deg": [
+              120
+            ],
+            "max_abs_relative_error_kcal_mol": 0.06633771294841395,
+            "mean_abs_relative_error_kcal_mol": 0.04427979345766802
+          },
+          "CCSD(T)": {
+            "sampled_minimum_angles_deg": [
+              120
+            ],
+            "max_abs_relative_error_kcal_mol": 0.0,
+            "mean_abs_relative_error_kcal_mol": 0.0
+          },
+          "PBE": {
+            "sampled_minimum_angles_deg": [
+              120
+            ],
+            "max_abs_relative_error_kcal_mol": 0.03570140716986392,
+            "mean_abs_relative_error_kcal_mol": 0.014656708985743512
+          },
+          "PBE0": {
+            "sampled_minimum_angles_deg": [
+              120
+            ],
+            "max_abs_relative_error_kcal_mol": 0.17256806425739596,
+            "mean_abs_relative_error_kcal_mol": 0.07823414243619511
+          },
+          "RHF": {
+            "sampled_minimum_angles_deg": [
+              120
+            ],
+            "max_abs_relative_error_kcal_mol": 0.69418611739483,
+            "mean_abs_relative_error_kcal_mol": 0.3212536399984988
+          }
+        }
+      }
+    },
+    {
+      "basis": "cc-pvtz",
+      "reference_method": "CCSD(T)",
+      "summary": {
+        "sampled_minimum_angles_deg": [
+          120
+        ],
+        "available_skew_angles_deg": [
+          90,
+          105,
+          120,
+          135
+        ],
+        "skew_minus_trans_kcal_mol": -1.214494192119362,
+        "nonanchor_points": 12,
+        "envelope_exclusions": 7,
+        "complete_declared_roster": true,
+        "method_statistics": {
+          "B3LYP": {
+            "sampled_minimum_angles_deg": [
+              120
+            ],
+            "max_abs_relative_error_kcal_mol": 0.3095329672727062,
+            "mean_abs_relative_error_kcal_mol": 0.18623116247326424
+          },
+          "CCSD": {
+            "sampled_minimum_angles_deg": [
+              120
+            ],
+            "max_abs_relative_error_kcal_mol": 0.09305602152286274,
+            "mean_abs_relative_error_kcal_mol": 0.05638361311937543
+          },
+          "CCSD(T)": {
+            "sampled_minimum_angles_deg": [
+              120
+            ],
+            "max_abs_relative_error_kcal_mol": 0.0,
+            "mean_abs_relative_error_kcal_mol": 0.0
+          },
+          "PBE": {
+            "sampled_minimum_angles_deg": [
+              105
+            ],
+            "max_abs_relative_error_kcal_mol": 0.15747809431068305,
+            "mean_abs_relative_error_kcal_mol": 0.06685703942191497
+          },
+          "PBE0": {
+            "sampled_minimum_angles_deg": [
+              120
+            ],
+            "max_abs_relative_error_kcal_mol": 0.18112917286581953,
+            "mean_abs_relative_error_kcal_mol": 0.11436393973170982
+          },
+          "RHF": {
+            "sampled_minimum_angles_deg": [
+              120
+            ],
+            "max_abs_relative_error_kcal_mol": 0.6789317876651043,
+            "mean_abs_relative_error_kcal_mol": 0.3376827878066789
+          }
+        }
+      }
+    }
+  ],
+  "component_costs": [
+    {
+      "basis": "sto-3g",
+      "cases": 13,
+      "three_DFT_seconds": 0,
+      "full_reference_workflow_seconds": 2.6897670270003573,
+      "DFT_to_reference_ratio": null,
+      "total_case_wall_seconds": 2.7358620989999736
+    },
+    {
+      "basis": "cc-pvdz",
+      "cases": 13,
+      "three_DFT_seconds": 182.53335221499992,
+      "full_reference_workflow_seconds": 12.749796165999896,
+      "DFT_to_reference_ratio": 14.316570228923721,
+      "total_case_wall_seconds": 195.39817055899982
+    },
+    {
+      "basis": "cc-pvtz",
+      "cases": 13,
+      "three_DFT_seconds": 902.894751003999,
+      "full_reference_workflow_seconds": 131.85188598300033,
+      "DFT_to_reference_ratio": 6.847795496231349,
+      "total_case_wall_seconds": 1034.9451244079996
+    }
+  ]
+}
+{"passed": 10, "policy_rows": 216, "primary_records": 195}

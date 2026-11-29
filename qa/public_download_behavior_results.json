@@ -1,0 +1,81 @@
+{
+  "kind": "Internal public-variant download behavior QA; no network requests or chemistry calculations; not browser/visual validation or external peer review.",
+  "script_sha256": "b569651004de294ecaca5ce0eaafc431618987b7d4bfbe91b231de0dd17c7cfd",
+  "manifest_sha256": "e4d267b95bc24133a7c97f1f89f655c3f727d0e7879fe181738ca96e64f78fe9",
+  "passed": 10,
+  "total": 10,
+  "status": "passed",
+  "checks": [
+    {
+      "name": "Available download: paper",
+      "passed": true,
+      "bytes": 547469,
+      "sha256": "2402497bc14e0407622b42b3037014d377a1d8261cc7c2d42e5834a232bd551b",
+      "requests": 6
+    },
+    {
+      "name": "Available download: paper-original",
+      "passed": true,
+      "bytes": 719827,
+      "sha256": "45eecdfe8b2022dafe822e830faeb9544f7d788a63ee600e4e58fc7523583467",
+      "requests": 5
+    },
+    {
+      "name": "Available download: reproduction-original",
+      "passed": true,
+      "bytes": 1464276,
+      "sha256": "3b885c39e2c14e75f9af75d440c84d589e2d40dc84dd3cbc0420a8fa3db73beb",
+      "requests": 9
+    },
+    {
+      "name": "Available download: page-data",
+      "passed": true,
+      "bytes": 621691,
+      "sha256": "8b04e6cef6200d5e235cc2b6ee17639105d21ad33b99802250742a33c09e52b7",
+      "requests": 6
+    },
+    {
+      "name": "Available download: basis-analysis",
+      "passed": true,
+      "bytes": 901375,
+      "sha256": "787f267377d06fa501b715546f3d274d6d0905768fe7ae6c135ea07557f3e052",
+      "requests": 8
+    },
+    {
+      "name": "Available download: certificate-records",
+      "passed": true,
+      "bytes": 2890025,
+      "sha256": "1d8d293b2fe76bd47fd6a407a537ed9949e3aef8812f171f356406a4f2e7f921",
+      "requests": 24
+    },
+    {
+      "name": "Available download: integer-records",
+      "passed": true,
+      "bytes": 710941,
+      "sha256": "fd85735eecebe085061a374a33f76ffdce877a2e2c1ef3d280a048759a1bb224",
+      "requests": 7
+    },
+    {
+      "name": "Pending source archive makes no part request, digest, or download",
+      "passed": true,
+      "requests": [
+        "download-manifest.e4d267b95bc24133.json"
+      ],
+      "digest_calls": 0,
+      "download_blobs": 0
+    },
+    {
+      "name": "Pending-page alternatives resolve to available records, existing pages, or published source",
+      "passed": true,
+      "links": 7
+    },
+    {
+      "name": "Restore helper stops after the pending manifest, without another fetch",
+      "passed": true,
+      "requests": [
+        "download-manifest.json"
+      ],
+      "message": "Source archive awaits public release; supply this release ZIP with --zip."
+    }
+  ]
+}

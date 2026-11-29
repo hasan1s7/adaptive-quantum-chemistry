@@ -1,0 +1,21 @@
+{
+  "status": "pending_publication",
+  "asset": "reproduction",
+  "filename": "Erkidu-Decision-Evidence-Source.zip",
+  "mime": "application/zip",
+  "bytes": 9706881,
+  "sha256": "f7ce25f894233aa5060a9518c9b648c31404a75191635533fa31f8f8e52eaef3",
+  "available": false,
+  "parts": [],
+  "message": "Source archive awaiting public release.",
+  "available_downloads": [
+    "paper",
+    "paper-original",
+    "reproduction-original",
+    "page-data",
+    "basis-analysis",
+    "certificate-records",
+    "integer-records"
+  ],
+  "scope": "Public GitHub staging only; canonical Site source and source archive are unchanged."
+}

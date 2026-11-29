@@ -1,0 +1,856 @@
+#INFO: **** input file is /workspace/sites/erkidu-research-20261129/.sites-checkout/research/basis_stress_2026_11_29/run_basis_stress.py ****
+#!/usr/bin/env python3
+"""Locally frozen peroxide basis/reference falsification study.
+
+This is deterministic development evidence on an exposed molecular system.
+No policy fitting, independent chemical validation, or certified CCSD(T) error.
+"""
+import os
+for key in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS'):
+    os.environ[key]='4'
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+import math
+from pathlib import Path
+import platform
+import time
+import traceback
+import numpy as np
+import scipy
+from scipy.constants import physical_constants
+import pyscf
+from pyscf import gto, scf, dft, cc, lib
+
+lib.num_threads(4)
+ROOT=Path(__file__).resolve().parent
+PARENT=ROOT.parent/'electronic_structure/results_resolved/electronic_structure_results.json'
+KCAL=float(physical_constants['Hartree energy'][0]*physical_constants['Avogadro constant'][0]/4184)
+DFT_METHODS=('PBE','PBE0','B3LYP')
+METHODS=('RHF','CCSD','CCSD(T)',*DFT_METHODS)
+
+def utc(): return datetime.now(timezone.utc).isoformat()
+def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+def clean(x):
+    if isinstance(x,dict): return {str(k):clean(v) for k,v in x.items()}
+    if isinstance(x,(list,tuple)): return [clean(v) for v in x]
+    if isinstance(x,np.ndarray): return clean(x.tolist())
+    if isinstance(x,np.generic): return clean(x.item())
+    if isinstance(x,float) and not math.isfinite(x): return None
+    return x
+def save(path,x):
+    path=Path(path); path.parent.mkdir(parents=True,exist_ok=True)
+    temp=path.with_suffix(path.suffix+'.tmp')
+    temp.write_text(json.dumps(clean(x),indent=2,sort_keys=True,allow_nan=False)+'\n')
+    temp.replace(path)
+
+def make_protocol():
+    prior=json.loads(PARENT.read_text())
+    geometries=sorted([g for g in prior['geometries'] if g['system']=='H2O2'],key=lambda g:g['coordinate_value'])
+    assert [g['coordinate_value'] for g in geometries]==list(range(0,181,15))
+    geometry_checks=[]
+    for g in geometries:
+        atoms=g['atoms_angstrom']; xyz=np.array([a[1] for a in atoms])
+        oo=np.linalg.norm(xyz[1]-xyz[0]); oh=[np.linalg.norm(xyz[2]-xyz[0]),np.linalg.norm(xyz[3]-xyz[1])]
+        axis=(xyz[1]-xyz[0])/oo
+        a=xyz[2]-xyz[0];b=xyz[3]-xyz[1]
+        a-=axis*np.dot(a,axis);b-=axis*np.dot(b,axis)
+        phi=np.degrees(np.arccos(np.clip(np.dot(a,b)/np.linalg.norm(a)/np.linalg.norm(b),-1,1)))
+        assert abs(phi-g['coordinate_value'])<1e-5
+        assert abs(oo-1.45)<1e-10 and max(abs(v-.97) for v in oh)<1e-10
+        geometry_checks.append({'geometry_id':g['geometry_id'],'recovered_torsion_degree':phi,'OO_angstrom':oo,'OH_angstrom':oh})
+    return {
+        'study_id':'erkidu_peroxide_basis_stress_2026_11_29',
+        'frozen_utc':utc(),
+        'status':'Local protocol freeze, not external preregistration',
+        'prior_data_exposure':'All original STO-3G geometries and FCI/DFT energies are exposed. New DZ/TZ outcomes have not been evaluated before this freeze. Feasibility point is explicit and repeated in the primary roster.',
+        'parent_file':str(PARENT.relative_to(ROOT.parent)), 'parent_sha256':sha(PARENT),
+        'runner_sha256':sha(__file__), 'threads':4,'pyscf_version':pyscf.__version__,
+        'geometries':geometries,'geometry_checks':geometry_checks,
+        'physical_model':{'charge':0,'spin':0,'symmetry':False,'all_electron':True,'frozen_core':False,'ECP':False,'relativity':'nonrelativistic','coordinates':'fixed, no optimization'},
+        'bases':['sto-3g','cc-pvdz','cc-pvtz'],
+        'methods':{'sto-3g':['RHF','CCSD','CCSD(T)'],'cc-pvdz':list(METHODS),'cc-pvtz':list(METHODS)},
+        'scf':{'energy_tolerance_hartree':1e-10,'gradient_tolerance':1e-7,'max_cycle':200,'guesses':['minao','atom'],'choose':'lowest converged energy','fallback':'one Newton/minao if neither guess converges','stability':'internal and external for all primary RHF/DFT; at most two internal-follow restarts; no unrestricted substitution'},
+        'ccsd':{'energy_tolerance_hartree':1e-9,'amplitude_tolerance':1e-7,'max_cycle':200,'diis_space':8,'frozen':None,'density_fitting':False,'retry':'if unconverged, continue same Hamiltonian from last amplitudes for200 cycles with DIIS space12 and iterative_damping0.5; keep original record'},
+        'diagnostics':{'T1_warning':0.02,'D1_warning':0.05,'interpretation':'heuristic warning thresholds; no exclusion of flagged results and no certificate of CCSD(T) accuracy'},
+        'DFT':{'grid_level':4,'libxc_aliases':list(DFT_METHODS),'grid_sensitivity':{'level':5,'angles_degree':[0,90,120],'bases':['cc-pvdz','cc-pvtz'],'methods':list(DFT_METHODS),'only_if_primary_case_available':True,'stability':'not repeated for grid sensitivity'}},
+        'feasibility':{'angle_degree':90,'basis':'cc-pvtz','methods':list(METHODS),'purpose':'full-case wall-time estimate; reported separately, not used as primary row','sequence':'feasibility first, complete STO-3G bridge and DZ scan, then timing-only TZ roster choice'},
+        'budget':{'maximum_run_wall_seconds':3600,'full_TZ_if':'elapsed +13*feasibility_case_wall +18*max_DFT_wall <=3000 seconds','fallback7_if':'elapsed +7*feasibility_case_wall +18*max_DFT_wall <=3500 seconds','fallback7_angles':[0,30,60,90,120,150,180],'otherwise_diagnostic_angles':[0,90,120,180],'hard_stop':'before starting any case after deadline; preserve all completed rows and mark missing; no response-based geometry selection'},
+        'primary_endpoints':['sampled reference minimum angle','minimum of available skew angles90/105/120/135 minus180deg energy','same-basis anchored90deg errors against CCSD(T)','0vs90 DFT envelope miss and width as function of basis','complete competitive-set retention at0.1/0.5/1kcal/mol','cross-basis screening against cc-pVTZ CCSD(T) on common executed roster'],
+        'screening':{'deltas_kcal_mol':[0.1,0.5,1.0],'policies':['each functional top1/top2','each functional delta window','union of3functional delta windows','unanimous dominance','retain_all'],'rule':'Unanimous dominance excludes i iff one j is more than delta below i under every functional. Strict comparisons have1e-9kcal floating tolerance. No fitted parameters. Top-k ties ordered by angle.', 'reported_endpoints':['complete set retention','any acceptable retained','exact minimum retained','competitive inputs retained/total','retained count','omitted angles'],'cost_scope':'Component-sum replay using measured unique primary DFT and RHF+CCSD+triples work. Includes method dependencies, initializations, retries and stability. Not a live adaptive workflow or general industrial speedup.'},
+        'reference_qualification':'STO-3G FCI is finite-basis reference. CCSD(T) in DZ/TZ is an approximate comparator, not a certified bound or CBS/experimental truth. No statistically independent observations or uncertainty intervals inferred from deterministic scan points.',
+        'no_go_criteria':['Convergence failure makes corresponding scientific comparison unavailable; do not impute an energy.','Any incomplete common roster is labelled; never compare minima from unequal rosters as like-for-like.','Screen omissions are reported even if they improve apparent cost.','Finite-basis shared discrepancy does not establish a new physical mechanism or a new discovery of correlated errors.']
+    }
+
+def make_scf(mol,method,grid):
+    mf=scf.RHF(mol) if method=='RHF' else dft.RKS(mol)
+    if method!='RHF': mf.xc=method; mf.grids.level=grid
+    mf.conv_tol=1e-10; mf.conv_tol_grad=1e-7; mf.max_cycle=200; mf.chkfile=None
+    return mf
+
+def run_scf(mol,method,grid=4,stability=True):
+    start=time.perf_counter(); attempts=[]; objects=[]
+    for guess in ('minao','atom'):
+        mf=make_scf(mol,method,grid);t=time.perf_counter()
+        try:
+            e=mf.kernel(dm0=mf.get_init_guess(key=guess))
+            attempts.append({'guess':guess,'energy_hartree':float(e),'converged':bool(mf.converged),'cycles':int(mf.cycles),'wall_seconds':time.perf_counter()-t})
+            if mf.converged: objects.append(mf)
+        except Exception as exc: attempts.append({'guess':guess,'converged':False,'error':repr(exc),'wall_seconds':time.perf_counter()-t})
+    if not objects:
+        mf=make_scf(mol,method,grid).newton(); t=time.perf_counter()
+        try:
+            e=mf.kernel(); attempts.append({'guess':'Newton/minao','energy_hartree':float(e),'converged':bool(mf.converged),'wall_seconds':time.perf_counter()-t})
+            if mf.converged: objects.append(mf)
+        except Exception as exc: attempts.append({'guess':'Newton/minao','converged':False,'error':repr(exc),'wall_seconds':time.perf_counter()-t})
+    state={'internal':None,'external':None,'status':'not checked'}; stime=0.
+    if not objects: return None,{'method':method,'converged':False,'energy_hartree':None,'attempts':attempts,'stability':state,'wall_seconds':time.perf_counter()-start}
+    mf=min(objects,key=lambda x:x.e_tot)
+    if stability:
+        for follow in range(3):
+            t=time.perf_counter()
+            try:
+                oi,oe,si,se=mf.stability(internal=True,external=True,return_status=True)
+                state={'internal':bool(si),'external':bool(se),'status':'checked','internal_follow_attempts':follow}
+                stime+=time.perf_counter()-t
+                if si or follow==2:break
+                candidate=make_scf(mol,method,grid);t=time.perf_counter();e=candidate.kernel(dm0=candidate.make_rdm1(oi,mf.mo_occ))
+                attempts.append({'guess':f'internal-follow-{follow+1}','energy_hartree':float(e),'converged':bool(candidate.converged),'cycles':int(candidate.cycles),'wall_seconds':time.perf_counter()-t})
+                if candidate.converged and candidate.e_tot<=mf.e_tot+1e-9:mf=candidate
+                else:break
+            except Exception as exc:
+                stime+=time.perf_counter()-t;state={'internal':None,'external':None,'status':'error','error':repr(exc)};break
+    nocc=mol.nelectron//2
+    return mf,{'method':method,'converged':bool(mf.converged),'energy_hartree':float(mf.e_tot),'attempts':attempts,'stability':state,'stability_wall_seconds':stime,'wall_seconds':time.perf_counter()-start,'HOMO_LUMO_gap_hartree':float(mf.mo_energy[nocc]-mf.mo_energy[nocc-1]),'grid_level':None if method=='RHF' else grid,'grid_points':None if method=='RHF' else int(len(mf.grids.weights))}
+
+def run_case(geometry,basis,phase,out,include_dft=True,grid_only=False):
+    angle=geometry['coordinate_value'];cid=f'{phase}_{basis}_{angle:03d}';start=time.perf_counter()
+    log=out/'logs'/f'{cid}.log';log.parent.mkdir(parents=True,exist_ok=True)
+    mol=gto.M(atom=geometry['atoms_angstrom'],unit='Angstrom',basis=basis,charge=0,spin=0,symmetry=False,verbose=4,max_memory=2400,output=str(log))
+    rows=[];components=[]
+    def add(row):
+        row.update({'case_id':cid,'phase':phase,'basis':basis,'angle_degree':angle,'geometry_id':geometry['geometry_id'],'nuclear_coordinates_sha256':hashlib.sha256(json.dumps(geometry['atoms_angstrom'],sort_keys=True).encode()).hexdigest(),'nao':mol.nao_nr(),'electrons':mol.nelectron,'log':str(log.relative_to(out))})
+        rows.append(row);save(out/'cases'/f'{cid}.json',{'records':rows,'components':components,'completed':False})
+    if not grid_only:
+        rhf,rhfrow=run_scf(mol,'RHF');components.append({'name':'RHF','wall_seconds':rhfrow['wall_seconds']});add(rhfrow)
+        if rhf is not None:
+            t=time.perf_counter();mycc=cc.CCSD(rhf,frozen=None);mycc.conv_tol=1e-9;mycc.conv_tol_normt=1e-7;mycc.max_cycle=200;mycc.diis_space=8
+            attempts=[]
+            try:
+                mycc.kernel();attempts.append({'converged':bool(mycc.converged),'correlation_energy_hartree':float(mycc.e_corr),'iterations':int(mycc.cycles),'wall_seconds':time.perf_counter()-t})
+                if not mycc.converged:
+                    retry=time.perf_counter();mycc.diis_space=12;mycc.iterative_damping=.5;mycc.kernel(t1=mycc.t1,t2=mycc.t2)
+                    attempts.append({'kind':'damped continuation','converged':bool(mycc.converged),'correlation_energy_hartree':float(mycc.e_corr),'iterations':int(mycc.cycles),'wall_seconds':time.perf_counter()-retry})
+                ctime=time.perf_counter()-t;components.append({'name':'CCSD','wall_seconds':ctime})
+                diag={'T1':float(cc.ccsd.get_t1_diagnostic(mycc.t1)),'D1':float(cc.ccsd.get_d1_diagnostic(mycc.t1)),'max_abs_t1':float(np.max(np.abs(mycc.t1))),'max_abs_t2':float(np.max(np.abs(mycc.t2)))}
+                diag['warning']=diag['T1']>.02 or diag['D1']>.05
+                add({'method':'CCSD','energy_hartree':float(mycc.e_tot),'correlation_energy_hartree':float(mycc.e_corr),'converged':bool(mycc.converged),'diagnostics':diag,'attempts':attempts,'wall_seconds':ctime,'dependency_RHF_wall_seconds':rhfrow['wall_seconds']})
+                if mycc.converged:
+                    t=time.perf_counter();triples=float(mycc.ccsd_t());ttime=time.perf_counter()-t;components.append({'name':'triples','wall_seconds':ttime})
+                    add({'method':'CCSD(T)','energy_hartree':float(mycc.e_tot+triples),'converged':True,'triples_correction_hartree':triples,'diagnostics':diag,'wall_seconds':ttime,'wall_scope':'triples step only; total reference workflow includes unique RHF and CCSD components','reference_workflow_wall_seconds':rhfrow['wall_seconds']+ctime+ttime,'RHF_stability':rhfrow['stability']})
+            except Exception as exc:
+                components.append({'name':'CCSD_or_triples_failed','wall_seconds':time.perf_counter()-t});add({'method':'CCSD(T)','converged':False,'energy_hartree':None,'error':repr(exc),'traceback':traceback.format_exc(),'attempts':attempts,'wall_seconds':time.perf_counter()-t})
+    if include_dft:
+        for method in DFT_METHODS:
+            _,row=run_scf(mol,method,grid=5 if grid_only else 4,stability=not grid_only)
+            components.append({'name':method,'wall_seconds':row['wall_seconds']});add(row)
+    elapsed=time.perf_counter()-start
+    result={'case_id':cid,'phase':phase,'basis':basis,'angle_degree':angle,'records':rows,'components':components,'total_wall_seconds':elapsed,'completed':True}
+    save(out/'cases'/f'{cid}.json',result)
+    print(json.dumps({'case':cid,'wall_seconds':elapsed,'converged':sum(r['converged'] for r in rows),'records':len(rows)}),flush=True)
+    mol.stdout.close()
+    return result
+
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument('--freeze',action='store_true');ap.add_argument('--run',action='store_true');args=ap.parse_args()
+    if args.freeze:
+        assert not (ROOT/'protocol.json').exists(),'Refuse to overwrite frozen protocol'
+        protocol=make_protocol();save(ROOT/'protocol.json',protocol)
+        save(ROOT/'freeze.json',{'frozen_utc':protocol['frozen_utc'],'protocol_sha256':sha(ROOT/'protocol.json'),'runner_sha256':sha(__file__),'parent_sha256':sha(PARENT)})
+        print(json.dumps({'frozen':True,'protocol_sha256':sha(ROOT/'protocol.json'),'runner_sha256':sha(__file__)}));return
+    if not args.run:ap.error('Use --freeze or --run')
+    protocol=json.loads((ROOT/'protocol.json').read_text());seal=json.loads((ROOT/'freeze.json').read_text())
+    assert sha(__file__)==seal['runner_sha256'] and sha(ROOT/'protocol.json')==seal['protocol_sha256'] and sha(PARENT)==seal['parent_sha256']
+    out=ROOT/'results';out.mkdir(exist_ok=True);assert not (out/'run_start.json').exists(),'Existing run retained; do not overwrite'
+    start=time.perf_counter();deadline=start+3600;geoms=protocol['geometries'];byangle={g['coordinate_value']:g for g in geoms};cases=[]
+    save(out/'run_start.json',{'started_utc':utc(),'protocol_sha256':sha(ROOT/'protocol.json'),'runner_sha256':sha(__file__),'environment':{'python':platform.python_version(),'pyscf':pyscf.__version__,'numpy':np.__version__,'scipy':scipy.__version__,'libxc':dft.libxc.__version__,'threads':lib.num_threads(),'cpu_count':os.cpu_count()},'scope':'Includes feasibility, all successful/failed primary and sensitivity calculations; installation and postprocessing excluded.'})
+    try:
+        feasible=run_case(byangle[90],'cc-pvtz','feasibility',out);cases.append(feasible)
+        for basis in ('sto-3g','cc-pvdz'):
+            for g in geoms:
+                if time.perf_counter()>deadline:break
+                cases.append(run_case(g,basis,'primary',out,include_dft=basis!='sto-3g'))
+        elapsed=time.perf_counter()-start;estimate=feasible['total_wall_seconds'];dftmax=max(r['wall_seconds'] for r in feasible['records'] if r['method'] in DFT_METHODS)
+        if elapsed+13*estimate+18*dftmax<=3000:angles=list(range(0,181,15));branch='full13'
+        elif elapsed+7*estimate+18*dftmax<=3500:angles=[0,30,60,90,120,150,180];branch='fallback7'
+        else:angles=[0,90,120,180];branch='diagnostic4; primary full-TZ screening unavailable'
+        save(out/'roster_decision.json',{'decision_utc':utc(),'elapsed_before_TZ_seconds':elapsed,'feasibility_case_wall_seconds':estimate,'max_feasibility_DFT_wall_seconds':dftmax,'selected_branch':branch,'TZ_angles_degree':angles,'rule_uses':'Only elapsed execution times, never computed energies or screening outcomes'})
+        for angle in angles:
+            if time.perf_counter()>deadline:break
+            cases.append(run_case(byangle[angle],'cc-pvtz','primary',out))
+        for basis in ('cc-pvdz','cc-pvtz'):
+            for angle in (0,90,120):
+                if time.perf_counter()>deadline:break
+                if not any(c['phase']=='primary' and c['basis']==basis and c['angle_degree']==angle for c in cases):continue
+                cases.append(run_case(byangle[angle],basis,'grid5_sensitivity',out,grid_only=True))
+    except Exception as exc:
+        save(out/'fatal_error.json',{'utc':utc(),'error':repr(exc),'traceback':traceback.format_exc()});raise
+    finally:
+        allcases=[json.loads(p.read_text()) for p in sorted((out/'cases').glob('*.json'))]
+        save(out/'raw_results.json',{'study_id':protocol['study_id'],'protocol_sha256':sha(ROOT/'protocol.json'),'hartree_to_kcal_mol':KCAL,'cases':allcases})
+        save(out/'run_completion.json',{'completed_utc':utc(),'total_run_wall_seconds':time.perf_counter()-start,'completed_cases':sum(c.get('completed',False) for c in allcases),'all_recorded_components_wall_seconds':sum(t['wall_seconds'] for c in allcases for t in c['components']),'phase_wall_seconds':{phase:sum(c.get('total_wall_seconds',0) for c in allcases if c['phase']==phase) for phase in ('feasibility','primary','grid5_sensitivity')},'hard_deadline_reached':time.perf_counter()>deadline})
+
+if __name__=='__main__': main()
+#INFO: ******************** input file end ********************
+
+
+System: uname_result(system='Linux', node='92468038f28e', release='6.18.57', version='#1 SMP Tue Oct 20 21:56:04 UTC 2026', machine='x86_64')  Threads 4
+Python 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+numpy 2.3.5  scipy 1.17.0  h5py 3.16.0
+Date: Sun Nov 29 13:25:32 2026
+PySCF version 2.15.1
+PySCF path  /workspace/scratch/794895689605/quantum-runtime/lib/python3.12/site-packages/pyscf
+
+[CONFIG] conf_file None
+[INPUT] verbose = 4
+[INPUT] num. atoms = 4
+[INPUT] num. electrons = 18
+[INPUT] charge = 0
+[INPUT] spin (= nelec alpha-beta = 2S) = 0
+[INPUT] symmetry False subgroup None
+[INPUT] Mole.unit = Angstrom
+[INPUT] Symbol           X                Y                Z      unit          X                Y                Z       unit  Magmom
+[INPUT]  1 O     -0.725000000000   0.000000000000   0.000000000000 AA   -1.370051440310   0.000000000000   0.000000000000 Bohr   0.0
+[INPUT]  2 O      0.725000000000   0.000000000000   0.000000000000 AA    1.370051440310   0.000000000000   0.000000000000 Bohr   0.0
+[INPUT]  3 H     -0.893438732337   0.955263520422   0.000000000000 AA   -1.688354513196   1.805186430385   0.000000000000 Bohr   0.0
+[INPUT]  4 H      0.893438732337  -0.955263520422   0.000000000000 AA    1.688354513196  -1.805186430385   0.000000000000 Bohr   0.0
+
+nuclear repulsion = 36.7930215709929
+number of shells = 30
+number of NR pGTOs = 116
+number of NR cGTOs = 88
+basis = cc-pvtz
+ecp = {}
+CPU time:      5625.45
+Initial guess from minao.
+
+
+******** <class 'pyscf.scf.hf.RHF'> ********
+method = RHF
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-10
+SCF conv_tol_grad = 1e-07
+SCF max_cycles = 200
+direct_scf = True
+direct_scf_tol = 1e-13
+max_memory 2400 MB (current use 201 MB)
+init E= -150.684164164194
+  HOMO = -0.330852740332046  LUMO = -0.0235060767589381  gap/eV = 8.36333
+cycle= 1 E= -150.809014187392  delta_E= -0.125  |g|= 0.365  |ddm|= 1.47
+  HOMO = -0.439072381753732  LUMO = 0.14560434358135  gap/eV = 15.90986
+cycle= 2 E= -150.8330434239  delta_E= -0.024  |g|= 0.0769  |ddm|= 0.245
+  HOMO = -0.458773382173867  LUMO = 0.149973923635853  gap/eV = 16.56486
+cycle= 3 E= -150.83408703334  delta_E= -0.00104  |g|= 0.0235  |ddm|= 0.0481
+  HOMO = -0.45246697483234  LUMO = 0.152100478495749  gap/eV = 16.45112
+cycle= 4 E= -150.834224641934  delta_E= -0.000138  |g|= 0.00765  |ddm|= 0.0184
+  HOMO = -0.455037066008959  LUMO = 0.152009883618325  gap/eV = 16.51859
+cycle= 5 E= -150.834244065595  delta_E= -1.94e-05  |g|= 0.00175  |ddm|= 0.0069
+  HOMO = -0.455081824623283  LUMO = 0.152051130256458  gap/eV = 16.52093
+cycle= 6 E= -150.834245868049  delta_E= -1.8e-06  |g|= 0.000418  |ddm|= 0.00231
+  HOMO = -0.455152823070955  LUMO = 0.152053322269114  gap/eV = 16.52292
+cycle= 7 E= -150.834245976826  delta_E= -1.09e-07  |g|= 0.000104  |ddm|= 0.000566
+  HOMO = -0.455156693754667  LUMO = 0.152053729604999  gap/eV = 16.52304
+cycle= 8 E= -150.834245984413  delta_E= -7.59e-09  |g|= 2.45e-05  |ddm|= 0.000155
+  HOMO = -0.45515285303266  LUMO = 0.152053887046681  gap/eV = 16.52294
+cycle= 9 E= -150.834245984755  delta_E= -3.43e-10  |g|= 2.34e-06  |ddm|= 3.15e-05
+  HOMO = -0.455152728406439  LUMO = 0.152053868593089  gap/eV = 16.52293
+cycle= 10 E= -150.834245984759  delta_E= -3.89e-12  |g|= 4.44e-07  |ddm|= 3.69e-06
+  HOMO = -0.455152686891196  LUMO = 0.152053877185691  gap/eV = 16.52293
+cycle= 11 E= -150.834245984759  delta_E= 4.83e-13  |g|= 6.87e-08  |ddm|= 8.01e-07
+  HOMO = -0.455152673189437  LUMO = 0.152053876145341  gap/eV = 16.52293
+Extra cycle  E= -150.834245984758  delta_E= 9.95e-13  |g|= 2.74e-08  |ddm|= 7.41e-08
+converged SCF energy = -150.834245984758
+Initial guess from superposition of atomic densities.
+Spherically averaged atomic HF for {'O', 'H'}
+
+
+******** <class 'pyscf.scf.atom_hf.AtomSphAverageRHF'> ********
+method = AtomSphAverageRHF
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-09
+SCF conv_tol_grad = None
+SCF max_cycles = 50
+direct_scf = True
+direct_scf_tol = 1e-13
+chkfile to save SCF result = /tmp/tmppzrg_pcs
+max_memory 2400 MB (current use 262 MB)
+atom = O
+Set gradient conv threshold to 3.16228e-05
+Initial guess from minao.
+init E= -74.2776996160121
+cycle= 1 E= -74.2879632957298  delta_E= -0.0103  |g|=    0  |ddm|= 0.12
+cycle= 2 E= -74.2889455295058  delta_E= -0.000982  |g|=    0  |ddm|= 0.0571
+cycle= 3 E= -74.2891874928552  delta_E= -0.000242  |g|=    0  |ddm|= 0.0164
+cycle= 4 E= -74.2891907662377  delta_E= -3.27e-06  |g|=    0  |ddm|= 0.00334
+cycle= 5 E= -74.2891907667002  delta_E= -4.63e-10  |g|=    0  |ddm|= 2.73e-05
+Extra cycle  E= -74.2891907667016  delta_E= -1.38e-12  |g|=    0  |ddm|= 2.08e-06
+Atomic HF for atom  O  converged. SCF energy = -74.2891907667016
+
+
+
+******** 1 electron system ********
+Atomic HF for atom  H  converged. SCF energy = -0.499809811301843
+
+
+
+******** <class 'pyscf.scf.hf.RHF'> ********
+method = RHF
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-10
+SCF conv_tol_grad = 1e-07
+SCF max_cycles = 200
+direct_scf = True
+direct_scf_tol = 1e-13
+max_memory 2400 MB (current use 262 MB)
+init E= -150.826292280353
+  HOMO = -0.365933768289686  LUMO = -0.0591079997338166  gap/eV = 8.34915
+cycle= 1 E= -150.803574195094  delta_E= 0.0227  |g|= 0.413  |ddm|= 1.34
+  HOMO = -0.417608477516438  LUMO = 0.148735404029979  gap/eV = 15.41100
+cycle= 2 E= -150.831453755269  delta_E= -0.0279  |g|= 0.126  |ddm|= 0.272
+  HOMO = -0.461705433094894  LUMO = 0.148817339100757  gap/eV = 16.61317
+cycle= 3 E= -150.833952132903  delta_E= -0.0025  |g|= 0.0346  |ddm|= 0.0683
+  HOMO = -0.452903749434084  LUMO = 0.151949569581498  gap/eV = 16.45890
+cycle= 4 E= -150.834216568582  delta_E= -0.000264  |g|= 0.00779  |ddm|= 0.0235
+  HOMO = -0.454951910681  LUMO = 0.152024974403122  gap/eV = 16.51668
+cycle= 5 E= -150.834243698722  delta_E= -2.71e-05  |g|= 0.00183  |ddm|= 0.00892
+  HOMO = -0.455089404277444  LUMO = 0.152049034289949  gap/eV = 16.52108
+cycle= 6 E= -150.834245845428  delta_E= -2.15e-06  |g|= 0.000453  |ddm|= 0.00258
+  HOMO = -0.455153876533256  LUMO = 0.152053535597712  gap/eV = 16.52296
+cycle= 7 E= -150.834245975992  delta_E= -1.31e-07  |g|= 0.00011  |ddm|= 0.000632
+  HOMO = -0.455157263167761  LUMO = 0.152053686402318  gap/eV = 16.52305
+cycle= 8 E= -150.834245984413  delta_E= -8.42e-09  |g|= 2.43e-05  |ddm|= 0.000162
+  HOMO = -0.455152926102389  LUMO = 0.152053888941054  gap/eV = 16.52294
+cycle= 9 E= -150.834245984754  delta_E= -3.41e-10  |g|= 2.64e-06  |ddm|= 3.17e-05
+  HOMO = -0.455152726511848  LUMO = 0.152053871692649  gap/eV = 16.52293
+cycle= 10 E= -150.834245984758  delta_E= -4.15e-12  |g|= 4.68e-07  |ddm|= 4.01e-06
+  HOMO = -0.455152687016605  LUMO = 0.152053877659931  gap/eV = 16.52293
+cycle= 11 E= -150.834245984759  delta_E= -1.14e-12  |g|= 7.27e-08  |ddm|= 7.86e-07
+  HOMO = -0.455152673557961  LUMO = 0.152053876307124  gap/eV = 16.52293
+Extra cycle  E= -150.834245984758  delta_E= 1.19e-12  |g|= 2.92e-08  |ddm|= 8.87e-08
+converged SCF energy = -150.834245984758
+rhf_internal: lowest eigs of H = [0.94390973 1.28524254 1.44451924]
+<class 'pyscf.scf.hf.RHF'> wavefunction is stable in the internal stability analysis
+rhf_real2complex: lowest eigs of H = [0.19123173 0.30488928 0.33239864]
+<class 'pyscf.scf.hf.RHF'> wavefunction is stable in the real -> complex stability analysis
+rhf_external: lowest eigs of H = [0.060287   0.11560079 0.27031233]
+<class 'pyscf.scf.hf.RHF'> wavefunction is stable in the RHF/RKS -> UHF/UKS stability analysis
+
+******** <class 'pyscf.cc.ccsd.CCSD'> ********
+CC2 = 0
+CCSD nocc = 9, nmo = 88
+max_cycle = 200
+direct = 0
+conv_tol = 1e-09
+conv_tol_normt = 1e-07
+diis_space = 8
+diis_start_cycle = 0
+diis_start_energy_diff = 1e+09
+max_memory 2400 MB (current use 262 MB)
+Init t2, MP2 energy = -151.356666880962  E_corr(MP2) -0.522420896204255
+Init E_corr(CCSD) = -0.522420896204255
+cycle = 1  E_corr(CCSD) = -0.514769471734727  dE = 0.00765142447  norm(t1,t2) = 0.0411049
+cycle = 2  E_corr(CCSD) = -0.527985164509939  dE = -0.0132156928  norm(t1,t2) = 0.0156001
+cycle = 3  E_corr(CCSD) = -0.527916025298929  dE = 6.9139211e-05  norm(t1,t2) = 0.00562428
+cycle = 4  E_corr(CCSD) = -0.529441890772602  dE = -0.00152586547  norm(t1,t2) = 0.00261373
+cycle = 5  E_corr(CCSD) = -0.529451317764714  dE = -9.42699211e-06  norm(t1,t2) = 0.000643823
+cycle = 6  E_corr(CCSD) = -0.529379332000923  dE = 7.19857638e-05  norm(t1,t2) = 0.000209674
+cycle = 7  E_corr(CCSD) = -0.529388519520792  dE = -9.18751987e-06  norm(t1,t2) = 8.01069e-05
+cycle = 8  E_corr(CCSD) = -0.529389333517489  dE = -8.13996697e-07  norm(t1,t2) = 1.68339e-05
+cycle = 9  E_corr(CCSD) = -0.529387502281726  dE = 1.83123576e-06  norm(t1,t2) = 5.53713e-06
+cycle = 10  E_corr(CCSD) = -0.529387467382323  dE = 3.48994033e-08  norm(t1,t2) = 1.39097e-06
+cycle = 11  E_corr(CCSD) = -0.529387594833385  dE = -1.27451062e-07  norm(t1,t2) = 4.86574e-07
+cycle = 12  E_corr(CCSD) = -0.529387588985257  dE = 5.84812765e-09  norm(t1,t2) = 1.73713e-07
+cycle = 13  E_corr(CCSD) = -0.529387587718546  dE = 1.26671174e-09  norm(t1,t2) = 5.94316e-08
+cycle = 14  E_corr(CCSD) = -0.529387587892139  dE = -1.73593251e-10  norm(t1,t2) = 3.89497e-08
+CCSD converged
+E(CCSD) = -151.3636335726503  E_corr = -0.5293875878921388
+CCSD(T) correction = -0.0187034721554365
+Initial guess from minao.
+
+
+******** <class 'pyscf.dft.rks.RKS'> ********
+method = RKS
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-10
+SCF conv_tol_grad = 1e-07
+SCF max_cycles = 200
+direct_scf = True
+direct_scf_tol = 1e-13
+max_memory 2400 MB (current use 381 MB)
+XC library pyscf.dft.libxc version 7.1.2
+    S. Lehtola, C. Steigemann, M. J. T. Oliveira, and M. A. L. Marques,  SoftwareX 7, 1–5 (2018)
+XC functionals = PBE
+    J. P. Perdew, K. Burke, and M. Ernzerhof,  Phys. Rev. Lett. 77, 3865 (1996)
+    J. P. Perdew, K. Burke, and M. Ernzerhof,  Phys. Rev. Lett. 78, 1396 (1997)
+    J. P. Perdew, K. Burke, and M. Ernzerhof,  Phys. Rev. Lett. 77, 3865 (1996)
+    J. P. Perdew, K. Burke, and M. Ernzerhof,  Phys. Rev. Lett. 78, 1396 (1997)
+radial grids: 
+    Treutler-Ahlrichs [JCP 102, 346 (1995); DOI:10.1063/1.469408] (M4) radial grids
+    
+becke partition: Becke, JCP 88, 2547 (1988); DOI:10.1063/1.454033
+pruning grids: <function nwchem_prune at 0x7f4e48dafd80>
+grids dens level: 4
+symmetrized grids: False
+atomic radii adjust function: <function treutler_atomic_radii_adjust at 0x7f4e48df0400>
+small_rho_cutoff = 0
+tot grids = 87936
+init E= -151.544815015629
+  HOMO = -0.312343637820488  LUMO = -0.111237223517225  gap/eV = 5.47238
+cycle= 1 E= -151.39093560787  delta_E= 0.154  |g|= 0.591  |ddm|= 1.48
+  HOMO = -0.0809913675871243  LUMO = 0.0395214671650836  gap/eV = 3.27932
+cycle= 2 E= -151.315867198328  delta_E= 0.0751  |g|= 0.89  |ddm|= 0.751
+  HOMO = -0.199566442136916  LUMO = -0.0386783259392303  gap/eV = 4.37799
+cycle= 3 E= -151.454295183501  delta_E= -0.138  |g|= 0.069  |ddm|= 0.46
+  HOMO = -0.194214182409601  LUMO = -0.0295549642103072  gap/eV = 4.48061
+cycle= 4 E= -151.455055052699  delta_E= -0.00076  |g|= 0.0126  |ddm|= 0.0368
+  HOMO = -0.195015623590967  LUMO = -0.0303118336678967  gap/eV = 4.48182
+cycle= 5 E= -151.455082532551  delta_E= -2.75e-05  |g|= 0.00138  |ddm|= 0.00636
+  HOMO = -0.195187161619826  LUMO = -0.0304716446585793  gap/eV = 4.48214
+cycle= 6 E= -151.455082829497  delta_E= -2.97e-07  |g|= 0.00018  |ddm|= 0.000784
+  HOMO = -0.195211882246834  LUMO = -0.0304978424365228  gap/eV = 4.48210
+cycle= 7 E= -151.45508283547  delta_E= -5.97e-09  |g|= 8.52e-06  |ddm|= 0.000109
+  HOMO = -0.195210979419766  LUMO = -0.030496466933748  gap/eV = 4.48211
+cycle= 8 E= -151.455082835483  delta_E= -1.24e-11  |g|= 4.16e-07  |ddm|= 4.31e-06
+  HOMO = -0.195210900777731  LUMO = -0.0304964065833317  gap/eV = 4.48211
+cycle= 9 E= -151.455082835483  delta_E= -2.56e-13  |g|= 5.81e-08  |ddm|= 2.66e-07
+  HOMO = -0.195210911966821  LUMO = -0.0304964165126815  gap/eV = 4.48211
+Extra cycle  E= -151.455082835483  delta_E= -5.4e-13  |g|= 7.41e-08  |ddm|= 7.8e-08
+converged SCF energy = -151.455082835483
+Initial guess from superposition of atomic densities.
+Spherically averaged atomic HF for {'O', 'H'}
+
+
+******** <class 'pyscf.scf.atom_hf.AtomSphAverageRHF'> ********
+method = AtomSphAverageRHF
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-09
+SCF conv_tol_grad = None
+SCF max_cycles = 50
+direct_scf = True
+direct_scf_tol = 1e-13
+chkfile to save SCF result = /tmp/tmpu716q2it
+max_memory 2400 MB (current use 381 MB)
+atom = O
+Set gradient conv threshold to 3.16228e-05
+Initial guess from minao.
+init E= -74.2776996160121
+cycle= 1 E= -74.2879632957298  delta_E= -0.0103  |g|=    0  |ddm|= 0.12
+cycle= 2 E= -74.2889455295058  delta_E= -0.000982  |g|=    0  |ddm|= 0.0571
+cycle= 3 E= -74.2891874928552  delta_E= -0.000242  |g|=    0  |ddm|= 0.0164
+cycle= 4 E= -74.2891907662377  delta_E= -3.27e-06  |g|=    0  |ddm|= 0.00334
+cycle= 5 E= -74.2891907667003  delta_E= -4.63e-10  |g|=    0  |ddm|= 2.73e-05
+Extra cycle  E= -74.2891907667016  delta_E= -1.36e-12  |g|=    0  |ddm|= 2.08e-06
+Atomic HF for atom  O  converged. SCF energy = -74.2891907667016
+
+
+
+******** 1 electron system ********
+Atomic HF for atom  H  converged. SCF energy = -0.499809811301843
+
+
+
+******** <class 'pyscf.dft.rks.RKS'> ********
+method = RKS
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-10
+SCF conv_tol_grad = 1e-07
+SCF max_cycles = 200
+direct_scf = True
+direct_scf_tol = 1e-13
+max_memory 2400 MB (current use 381 MB)
+XC library pyscf.dft.libxc version 7.1.2
+    S. Lehtola, C. Steigemann, M. J. T. Oliveira, and M. A. L. Marques,  SoftwareX 7, 1–5 (2018)
+XC functionals = PBE
+    J. P. Perdew, K. Burke, and M. Ernzerhof,  Phys. Rev. Lett. 77, 3865 (1996)
+    J. P. Perdew, K. Burke, and M. Ernzerhof,  Phys. Rev. Lett. 78, 1396 (1997)
+    J. P. Perdew, K. Burke, and M. Ernzerhof,  Phys. Rev. Lett. 77, 3865 (1996)
+    J. P. Perdew, K. Burke, and M. Ernzerhof,  Phys. Rev. Lett. 78, 1396 (1997)
+radial grids: 
+    Treutler-Ahlrichs [JCP 102, 346 (1995); DOI:10.1063/1.469408] (M4) radial grids
+    
+becke partition: Becke, JCP 88, 2547 (1988); DOI:10.1063/1.454033
+pruning grids: <function nwchem_prune at 0x7f4e48dafd80>
+grids dens level: 4
+symmetrized grids: False
+atomic radii adjust function: <function treutler_atomic_radii_adjust at 0x7f4e48df0400>
+small_rho_cutoff = 0
+tot grids = 87936
+init E= -151.6112442754
+  HOMO = -0.357527800440861  LUMO = -0.160162672698371  gap/eV = 5.37058
+cycle= 1 E= -151.334929345713  delta_E= 0.276  |g|= 0.834  |ddm|=  1.4
+  HOMO = -0.0348327363244909  LUMO = 0.0535750723139464  gap/eV = 2.40570
+cycle= 2 E= -151.16809732182  delta_E= 0.167  |g|= 1.27  |ddm|= 1.05
+  HOMO = -0.202815216312139  LUMO = -0.0417137534412273  gap/eV = 4.38379
+cycle= 3 E= -151.453703083869  delta_E= -0.286  |g|= 0.0884  |ddm|= 0.673
+  HOMO = -0.19514765323199  LUMO = -0.0301601643123099  gap/eV = 4.48954
+cycle= 4 E= -151.455045602854  delta_E= -0.00134  |g|= 0.0149  |ddm|= 0.0482
+  HOMO = -0.194920013602566  LUMO = -0.0302087193671827  gap/eV = 4.48202
+cycle= 5 E= -151.455082259835  delta_E= -3.67e-05  |g|= 0.00184  |ddm|= 0.00696
+  HOMO = -0.195186269329021  LUMO = -0.0304761857701301  gap/eV = 4.48199
+cycle= 6 E= -151.455082823929  delta_E= -5.64e-07  |g|= 0.000257  |ddm|= 0.000841
+  HOMO = -0.195210946536578  LUMO = -0.0304966747188331  gap/eV = 4.48210
+cycle= 7 E= -151.455082835334  delta_E= -1.14e-08  |g|= 2.67e-05  |ddm|= 0.000175
+  HOMO = -0.195211266875512  LUMO = -0.0304968015951079  gap/eV = 4.48211
+cycle= 8 E= -151.455082835482  delta_E= -1.48e-10  |g|= 1.72e-06  |ddm|= 2.03e-05
+  HOMO = -0.195210925140202  LUMO = -0.0304964210421392  gap/eV = 4.48211
+cycle= 9 E= -151.455082835483  delta_E= -1.99e-13  |g|= 1.37e-07  |ddm|= 1.71e-06
+  HOMO = -0.195210900981918  LUMO = -0.0304964067921389  gap/eV = 4.48211
+cycle= 10 E= -151.455082835483  delta_E= -5.97e-13  |g|= 9.83e-09  |ddm|= 8.28e-08
+  HOMO = -0.195210905231823  LUMO = -0.0304964104387686  gap/eV = 4.48211
+Extra cycle  E= -151.455082835483  delta_E= 4.26e-13  |g|= 1.54e-08  |ddm|= 1.26e-08
+converged SCF energy = -151.455082835483
+rhf_internal: lowest eigs of H = [1.50823743 1.58762637 1.62471596]
+<class 'pyscf.dft.rks.RKS'> wavefunction is stable in the internal stability analysis
+rhf_real2complex: lowest eigs of H = [0.1805254  0.20937127 0.25400303]
+<class 'pyscf.dft.rks.RKS'> wavefunction is stable in the real -> complex stability analysis
+rhf_external: lowest eigs of H = [0.112887   0.19314338 0.21112858]
+<class 'pyscf.dft.rks.RKS'> wavefunction is stable in the RHF/RKS -> UHF/UKS stability analysis
+Initial guess from minao.
+
+
+******** <class 'pyscf.dft.rks.RKS'> ********
+method = RKS
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-10
+SCF conv_tol_grad = 1e-07
+SCF max_cycles = 200
+direct_scf = True
+direct_scf_tol = 1e-13
+max_memory 2400 MB (current use 336 MB)
+XC library pyscf.dft.libxc version 7.1.2
+    S. Lehtola, C. Steigemann, M. J. T. Oliveira, and M. A. L. Marques,  SoftwareX 7, 1–5 (2018)
+XC functionals = PBE0
+    C. Adamo and V. Barone,  J. Chem. Phys. 110, 6158 (1999)
+    M. Ernzerhof and G. E. Scuseria,  J. Chem. Phys. 110, 5029 (1999)
+radial grids: 
+    Treutler-Ahlrichs [JCP 102, 346 (1995); DOI:10.1063/1.469408] (M4) radial grids
+    
+becke partition: Becke, JCP 88, 2547 (1988); DOI:10.1063/1.454033
+pruning grids: <function nwchem_prune at 0x7f4e48dafd80>
+grids dens level: 4
+symmetrized grids: False
+atomic radii adjust function: <function treutler_atomic_radii_adjust at 0x7f4e48df0400>
+small_rho_cutoff = 0
+tot grids = 87936
+init E= -151.477646892481
+  HOMO = -0.32805358785706  LUMO = -0.0996743696362365  gap/eV = 6.21452
+cycle= 1 E= -151.405895324122  delta_E= 0.0718  |g|= 0.472  |ddm|= 1.48
+  HOMO = -0.187695196462474  LUMO = 0.060078109683281  gap/eV = 6.74226
+cycle= 2 E= -151.406492069669  delta_E= -0.000597  |g|= 0.49  |ddm|= 0.483
+  HOMO = -0.273654170146891  LUMO = 0.0151824631051216  gap/eV = 7.85965
+cycle= 3 E= -151.446145735951  delta_E= -0.0397  |g|= 0.049  |ddm|= 0.243
+  HOMO = -0.267282519362098  LUMO = 0.0235095962109249  gap/eV = 7.91286
+cycle= 4 E= -151.446506453959  delta_E= -0.000361  |g|= 0.00671  |ddm|= 0.0226
+  HOMO = -0.2682458043999  LUMO = 0.0229064920979241  gap/eV = 7.92266
+cycle= 5 E= -151.446514046074  delta_E= -7.59e-06  |g|= 0.00078  |ddm|= 0.00304
+  HOMO = -0.26832628079663  LUMO = 0.0228614852870734  gap/eV = 7.92362
+cycle= 6 E= -151.446514137165  delta_E= -9.11e-08  |g|= 7.01e-05  |ddm|= 0.000426
+  HOMO = -0.268323580513682  LUMO = 0.0228644061587566  gap/eV = 7.92363
+cycle= 7 E= -151.446514138164  delta_E= -1e-09  |g|= 3.99e-06  |ddm|= 4.89e-05
+  HOMO = -0.268323328362696  LUMO = 0.0228645836756769  gap/eV = 7.92363
+cycle= 8 E= -151.446514138172  delta_E= -7.45e-12  |g|= 4.52e-07  |ddm|= 5.6e-06
+  HOMO = -0.268323338763386  LUMO = 0.0228645556943174  gap/eV = 7.92363
+cycle= 9 E= -151.446514138172  delta_E= 1.14e-13  |g|= 5.54e-08  |ddm|= 4.07e-07
+  HOMO = -0.268323352864924  LUMO = 0.0228645435487316  gap/eV = 7.92363
+Extra cycle  E= -151.446514138173  delta_E= -1.19e-12  |g|= 4.79e-08  |ddm|= 5.73e-08
+converged SCF energy = -151.446514138173
+Initial guess from superposition of atomic densities.
+Spherically averaged atomic HF for {'O', 'H'}
+
+
+******** <class 'pyscf.scf.atom_hf.AtomSphAverageRHF'> ********
+method = AtomSphAverageRHF
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-09
+SCF conv_tol_grad = None
+SCF max_cycles = 50
+direct_scf = True
+direct_scf_tol = 1e-13
+chkfile to save SCF result = /tmp/tmpk4fli736
+max_memory 2400 MB (current use 410 MB)
+atom = O
+Set gradient conv threshold to 3.16228e-05
+Initial guess from minao.
+init E= -74.2776996160121
+cycle= 1 E= -74.2879632957298  delta_E= -0.0103  |g|=    0  |ddm|= 0.12
+cycle= 2 E= -74.2889455295058  delta_E= -0.000982  |g|=    0  |ddm|= 0.0571
+cycle= 3 E= -74.2891874928551  delta_E= -0.000242  |g|=    0  |ddm|= 0.0164
+cycle= 4 E= -74.2891907662377  delta_E= -3.27e-06  |g|=    0  |ddm|= 0.00334
+cycle= 5 E= -74.2891907667002  delta_E= -4.63e-10  |g|=    0  |ddm|= 2.73e-05
+Extra cycle  E= -74.2891907667016  delta_E= -1.35e-12  |g|=    0  |ddm|= 2.08e-06
+Atomic HF for atom  O  converged. SCF energy = -74.2891907667016
+
+
+
+******** 1 electron system ********
+Atomic HF for atom  H  converged. SCF energy = -0.499809811301843
+
+
+
+******** <class 'pyscf.dft.rks.RKS'> ********
+method = RKS
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-10
+SCF conv_tol_grad = 1e-07
+SCF max_cycles = 200
+direct_scf = True
+direct_scf_tol = 1e-13
+max_memory 2400 MB (current use 410 MB)
+XC library pyscf.dft.libxc version 7.1.2
+    S. Lehtola, C. Steigemann, M. J. T. Oliveira, and M. A. L. Marques,  SoftwareX 7, 1–5 (2018)
+XC functionals = PBE0
+    C. Adamo and V. Barone,  J. Chem. Phys. 110, 6158 (1999)
+    M. Ernzerhof and G. E. Scuseria,  J. Chem. Phys. 110, 5029 (1999)
+radial grids: 
+    Treutler-Ahlrichs [JCP 102, 346 (1995); DOI:10.1063/1.469408] (M4) radial grids
+    
+becke partition: Becke, JCP 88, 2547 (1988); DOI:10.1063/1.454033
+pruning grids: <function nwchem_prune at 0x7f4e48dafd80>
+grids dens level: 4
+symmetrized grids: False
+atomic radii adjust function: <function treutler_atomic_radii_adjust at 0x7f4e48df0400>
+small_rho_cutoff = 0
+tot grids = 87936
+init E= -151.563346135047
+  HOMO = -0.370370462106798  LUMO = -0.144941920440848  gap/eV = 6.13422
+cycle= 1 E= -151.372433924974  delta_E= 0.191  |g|= 0.659  |ddm|= 1.38
+  HOMO = -0.14895518764061  LUMO = 0.0696288703634275  gap/eV = 5.94798
+cycle= 2 E= -151.357921789759  delta_E= 0.0145  |g|= 0.727  |ddm|= 0.673
+  HOMO = -0.273263121797427  LUMO = 0.015341787370204  gap/eV = 7.85334
+cycle= 3 E= -151.446094263689  delta_E= -0.0882  |g|= 0.0518  |ddm|= 0.356
+  HOMO = -0.267676572998267  LUMO = 0.0231443968289042  gap/eV = 7.91364
+cycle= 4 E= -151.446508482282  delta_E= -0.000414  |g|= 0.00587  |ddm|= 0.0231
+  HOMO = -0.268212025794433  LUMO = 0.0229450566190703  gap/eV = 7.92279
+cycle= 5 E= -151.446514068192  delta_E= -5.59e-06  |g|= 0.000673  |ddm|= 0.00253
+  HOMO = -0.268318181095204  LUMO = 0.0228670166100144  gap/eV = 7.92355
+cycle= 6 E= -151.446514136926  delta_E= -6.87e-08  |g|= 8.01e-05  |ddm|= 0.000382
+  HOMO = -0.268324841955403  LUMO = 0.0228634155940135  gap/eV = 7.92364
+cycle= 7 E= -151.446514138156  delta_E= -1.23e-09  |g|= 8.22e-06  |ddm|= 5.64e-05
+  HOMO = -0.268323248628192  LUMO = 0.0228646511399635  gap/eV = 7.92363
+cycle= 8 E= -151.446514138172  delta_E= -1.57e-11  |g|= 6.88e-07  |ddm|= 6.98e-06
+  HOMO = -0.268323340286898  LUMO = 0.0228645539837107  gap/eV = 7.92363
+cycle= 9 E= -151.446514138172  delta_E= -5.12e-13  |g|= 4.87e-08  |ddm|= 6.67e-07
+  HOMO = -0.268323349845369  LUMO = 0.0228645459172476  gap/eV = 7.92363
+Extra cycle  E= -151.446514138172  delta_E= 3.69e-13  |g|= 3.12e-08  |ddm|= 4.88e-08
+converged SCF energy = -151.446514138172
+rhf_internal: lowest eigs of H = [0.86212617 1.00375484 1.17960328]
+<class 'pyscf.dft.rks.RKS'> wavefunction is stable in the internal stability analysis
+rhf_real2complex: lowest eigs of H = [0.17332365 0.24167806 0.28441593]
+<class 'pyscf.dft.rks.RKS'> wavefunction is stable in the real -> complex stability analysis
+rhf_external: lowest eigs of H = [0.1165113  0.18893189 0.22220609]
+<class 'pyscf.dft.rks.RKS'> wavefunction is stable in the RHF/RKS -> UHF/UKS stability analysis
+Initial guess from minao.
+
+
+******** <class 'pyscf.dft.rks.RKS'> ********
+method = RKS
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-10
+SCF conv_tol_grad = 1e-07
+SCF max_cycles = 200
+direct_scf = True
+direct_scf_tol = 1e-13
+max_memory 2400 MB (current use 398 MB)
+XC library pyscf.dft.libxc version 7.1.2
+    S. Lehtola, C. Steigemann, M. J. T. Oliveira, and M. A. L. Marques,  SoftwareX 7, 1–5 (2018)
+XC functionals = B3LYP
+    P. J. Stephens, F. J. Devlin, C. F. Chabalowski, and M. J. Frisch,  J. Phys. Chem. 98, 11623 (1994)
+radial grids: 
+    Treutler-Ahlrichs [JCP 102, 346 (1995); DOI:10.1063/1.469408] (M4) radial grids
+    
+becke partition: Becke, JCP 88, 2547 (1988); DOI:10.1063/1.454033
+pruning grids: <function nwchem_prune at 0x7f4e48dafd80>
+grids dens level: 4
+symmetrized grids: False
+atomic radii adjust function: <function treutler_atomic_radii_adjust at 0x7f4e48df0400>
+small_rho_cutoff = 0
+tot grids = 87936
+init E= -151.653720532627
+  HOMO = -0.330001587429891  LUMO = -0.109444698008168  gap/eV = 6.00166
+cycle= 1 E= -151.560270012251  delta_E= 0.0935  |g|= 0.525  |ddm|= 1.47
+  HOMO = -0.164579918406245  LUMO = 0.0462249332683247  gap/eV = 5.73629
+cycle= 2 E= -151.546112606867  delta_E= 0.0142  |g|= 0.617  |ddm|= 0.565
+  HOMO = -0.263297903095081  LUMO = -0.00143798058430633  gap/eV = 7.12557
+cycle= 3 E= -151.609528118378  delta_E= -0.0634  |g|= 0.0538  |ddm|= 0.305
+  HOMO = -0.257279911839271  LUMO = 0.00679552384878868  gap/eV = 7.18586
+cycle= 4 E= -151.609970161132  delta_E= -0.000442  |g|= 0.0074  |ddm|= 0.0253
+  HOMO = -0.25820665517584  LUMO = 0.00622807889550536  gap/eV = 7.19564
+cycle= 5 E= -151.60997941742  delta_E= -9.26e-06  |g|= 0.000881  |ddm|= 0.00341
+  HOMO = -0.258311459560803  LUMO = 0.00616020562198649  gap/eV = 7.19664
+cycle= 6 E= -151.609979531985  delta_E= -1.15e-07  |g|= 5.44e-05  |ddm|= 0.000464
+  HOMO = -0.258315447636708  LUMO = 0.00615755041627075  gap/eV = 7.19668
+cycle= 7 E= -151.609979532537  delta_E= -5.52e-10  |g|= 4.2e-06  |ddm|= 3.43e-05
+  HOMO = -0.258314850215589  LUMO = 0.00615807340857266  gap/eV = 7.19667
+cycle= 8 E= -151.609979532541  delta_E= -4.04e-12  |g|= 3.94e-07  |ddm|= 3.87e-06
+  HOMO = -0.258314840370415  LUMO = 0.00615805682407711  gap/eV = 7.19667
+cycle= 9 E= -151.609979532542  delta_E= -7.39e-13  |g|= 6.17e-08  |ddm|= 2.82e-07
+  HOMO = -0.258314862362669  LUMO = 0.00615803822517158  gap/eV = 7.19667
+Extra cycle  E= -151.609979532542  delta_E= 8.53e-14  |g|= 7.21e-08  |ddm|= 6.71e-08
+converged SCF energy = -151.609979532542
+Initial guess from superposition of atomic densities.
+Spherically averaged atomic HF for {'O', 'H'}
+
+
+******** <class 'pyscf.scf.atom_hf.AtomSphAverageRHF'> ********
+method = AtomSphAverageRHF
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-09
+SCF conv_tol_grad = None
+SCF max_cycles = 50
+direct_scf = True
+direct_scf_tol = 1e-13
+chkfile to save SCF result = /tmp/tmpxxtacq89
+max_memory 2400 MB (current use 407 MB)
+atom = O
+Set gradient conv threshold to 3.16228e-05
+Initial guess from minao.
+init E= -74.2776996160121
+cycle= 1 E= -74.2879632957298  delta_E= -0.0103  |g|=    0  |ddm|= 0.12
+cycle= 2 E= -74.2889455295059  delta_E= -0.000982  |g|=    0  |ddm|= 0.0571
+cycle= 3 E= -74.2891874928551  delta_E= -0.000242  |g|=    0  |ddm|= 0.0164
+cycle= 4 E= -74.2891907662377  delta_E= -3.27e-06  |g|=    0  |ddm|= 0.00334
+cycle= 5 E= -74.2891907667002  delta_E= -4.63e-10  |g|=    0  |ddm|= 2.73e-05
+Extra cycle  E= -74.2891907667016  delta_E= -1.36e-12  |g|=    0  |ddm|= 2.08e-06
+Atomic HF for atom  O  converged. SCF energy = -74.2891907667016
+
+
+
+******** 1 electron system ********
+Atomic HF for atom  H  converged. SCF energy = -0.499809811301843
+
+
+
+******** <class 'pyscf.dft.rks.RKS'> ********
+method = RKS
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-10
+SCF conv_tol_grad = 1e-07
+SCF max_cycles = 200
+direct_scf = True
+direct_scf_tol = 1e-13
+max_memory 2400 MB (current use 407 MB)
+XC library pyscf.dft.libxc version 7.1.2
+    S. Lehtola, C. Steigemann, M. J. T. Oliveira, and M. A. L. Marques,  SoftwareX 7, 1–5 (2018)
+XC functionals = B3LYP
+    P. J. Stephens, F. J. Devlin, C. F. Chabalowski, and M. J. Frisch,  J. Phys. Chem. 98, 11623 (1994)
+radial grids: 
+    Treutler-Ahlrichs [JCP 102, 346 (1995); DOI:10.1063/1.469408] (M4) radial grids
+    
+becke partition: Becke, JCP 88, 2547 (1988); DOI:10.1063/1.454033
+pruning grids: <function nwchem_prune at 0x7f4e48dafd80>
+grids dens level: 4
+symmetrized grids: False
+atomic radii adjust function: <function treutler_atomic_radii_adjust at 0x7f4e48df0400>
+small_rho_cutoff = 0
+tot grids = 87936
+init E= -151.731251104711
+  HOMO = -0.373197132908125  LUMO = -0.155797359106383  gap/eV = 5.91575
+cycle= 1 E= -151.517979861882  delta_E= 0.213  |g|= 0.736  |ddm|= 1.38
+  HOMO = -0.12236576442268  LUMO = 0.056852739538871  gap/eV = 4.87678
+cycle= 2 E= -151.471762460671  delta_E= 0.0462  |g|= 0.904  |ddm|= 0.792
+  HOMO = -0.263972108644468  LUMO = -0.00206256072832289  gap/eV = 7.12692
+cycle= 3 E= -151.609392727635  delta_E= -0.138  |g|= 0.0603  |ddm|= 0.449
+  HOMO = -0.257754091237445  LUMO = 0.00642300949284547  gap/eV = 7.18863
+cycle= 4 E= -151.609971980953  delta_E= -0.000579  |g|= 0.00686  |ddm|= 0.028
+  HOMO = -0.258136131206797  LUMO = 0.00629278284754697  gap/eV = 7.19548
+cycle= 5 E= -151.609979417711  delta_E= -7.44e-06  |g|= 0.000869  |ddm|= 0.00287
+  HOMO = -0.258295885613546  LUMO = 0.00617010484183211  gap/eV = 7.19649
+cycle= 6 E= -151.609979530343  delta_E= -1.13e-07  |g|= 0.000109  |ddm|= 0.000433
+  HOMO = -0.258316742515465  LUMO = 0.00615655736387488  gap/eV = 7.19669
+cycle= 7 E= -151.609979532518  delta_E= -2.17e-09  |g|= 1.1e-05  |ddm|= 6.7e-05
+  HOMO = -0.25831482676934  LUMO = 0.00615808877607371  gap/eV = 7.19667
+cycle= 8 E= -151.609979532542  delta_E= -2.43e-11  |g|= 5.44e-07  |ddm|= 6.68e-06
+  HOMO = -0.258314843297535  LUMO = 0.00615805418694215  gap/eV = 7.19667
+cycle= 9 E= -151.609979532542  delta_E= 5.4e-13  |g|= 5.01e-08  |ddm|= 4.58e-07
+  HOMO = -0.258314857946671  LUMO = 0.00615804144766052  gap/eV = 7.19667
+Extra cycle  E= -151.609979532541  delta_E= 7.39e-13  |g|= 4.62e-08  |ddm|= 4.79e-08
+converged SCF energy = -151.609979532541
+rhf_internal: lowest eigs of H = [0.83897907 0.95531827 1.1325742 ]
+<class 'pyscf.dft.rks.RKS'> wavefunction is stable in the internal stability analysis
+rhf_real2complex: lowest eigs of H = [0.17121505 0.22947067 0.27329111]
+<class 'pyscf.dft.rks.RKS'> wavefunction is stable in the real -> complex stability analysis
+rhf_external: lowest eigs of H = [0.11759294 0.19498947 0.21189816]
+<class 'pyscf.dft.rks.RKS'> wavefunction is stable in the RHF/RKS -> UHF/UKS stability analysis

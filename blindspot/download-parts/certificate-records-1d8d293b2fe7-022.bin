@@ -1,0 +1,151 @@
+struction_passed": null,
+          "method": "ldl_not_positive",
+          "seconds": 0.4530215389999057,
+          "threshold": {
+            "approximate": -2.053737531338122,
+            "denominator": "1870722095783555103481812113658183988713364022886400",
+            "numerator": "-3841972178814196186398263893470492653642092671299203"
+          },
+          "verification_seconds": 0.0
+        }
+      ],
+      "delta_exact": {
+        "approximate": 0.005,
+        "denominator": "200",
+        "numerator": "1"
+      },
+      "delta_hartree": 0.005,
+      "exact_reference_minimum_retained": true,
+      "excluded_count": 5,
+      "incumbent_geometry_id": "H4_sto3g_a0p80",
+      "incumbent_index": 0,
+      "mode": "paired_incumbent",
+      "reference_competitive_geometry_ids": [
+        "H4_sto3g_a0p80",
+        "H4_sto3g_a2p00"
+      ],
+      "reference_competitive_indices": [
+        0,
+        9
+      ],
+      "refinement": {
+        "exact_variational_upper": {
+          "approximate": -2.0587375313381218,
+          "denominator": "374144419156711020696362422731636797742672804577280",
+          "numerator": "-770265157858622792383134590807756714717131898282727"
+        },
+        "geometry_id": "H4_sto3g_a0p80",
+        "normalized_vector_not_required": true,
+        "numerical_ritz_value": -2.0587375313381218,
+        "spin_singlet_by_paired_support": true,
+        "subspace_dimension": 6
+      },
+      "retained_geometry_ids": [
+        "H4_sto3g_a0p80",
+        "H4_sto3g_a0p90",
+        "H4_sto3g_a1p60",
+        "H4_sto3g_a1p80",
+        "H4_sto3g_a2p00"
+      ],
+      "retained_indices": [
+        0,
+        1,
+        7,
+        8,
+        9
+      ],
+      "threshold": {
+        "approximate": -2.053737531338122,
+        "denominator": "1870722095783555103481812113658183988713364022886400",
+        "numerator": "-3841972178814196186398263893470492653642092671299203"
+      },
+      "timings": {
+        "certificates_seconds": 10.877289755999982,
+        "independent_certificate_verification_seconds": 5.90274338800009,
+        "initial_variational_seconds": 0.028410199000063585,
+        "refinement_seconds": 0.0037215629999991506,
+        "total_policy_seconds": 16.937809901000037
+      },
+      "variational_upper_hartree": [
+        -2.0587375313381218,
+        -1.9854685759009971,
+        -1.9230637953033147,
+        -1.854108487525223,
+        -1.705931231124461,
+        -1.8383122036485458,
+        -1.8809784323969492,
+        -1.9380197103947823,
+        -1.9705557517562673,
+        -1.9888160724887902
+      ]
+    }
+  ],
+  "protocol": {
+    "basis": "sto-3g",
+    "certificate_code_sha256": "f072816efbc7954e482b10863b8e8eee70c6a9a0943b6d05808182824d8f9a5d",
+    "claims_excluded": [
+      "novel eigensolver theory",
+      "basis-set or experimental chemical accuracy",
+      "unseen chemical calibration",
+      "general scalable speedup",
+      "residual-only ground-state certification"
+    ],
+    "frozen_utc": "2026-11-29T18:04:52.891260+00:00",
+    "height_angstrom": 1.2,
+    "numerical_semantics": "Explicit symmetric binary64 matrix entries are treated as exact dyadic rational numbers. No bound is claimed for finite-basis error, input integral error or unbounded floating-point assembly error.",
+    "primary": {
+      "delta_hartree": ".001",
+      "exclusion": "Gershgorin then exact-rational LDL proves H_i - (U_incumbent + delta) I positive definite in the full Ms=0 space.",
+      "incumbent": "lowest closed-shell RHF determinant upper bound; tie by geometry ID",
+      "mode": "paired_incumbent",
+      "refinement": "One 6-determinant paired closed-shell variational subspace at the incumbent only. Exact rational Rayleigh quotient of the computed vector.",
+      "unresolved": "Retain; never reinterpret a failed certificate as exclusion."
+    },
+    "prior_art": [
+      "Rump2006,Verification of Positive Definiteness,doi10.1007/s10543-006-0056-1",
+      "Chaykin etal2020,Rigorous Lower Bounds for the Ground State Energy of Molecules by Employing Necessary N-Representability Conditions,doi10.1021/acs.jctc.0c00497"
+    ],
+    "protocol_id": "erkidu-exact-hamiltonian-decision-certificates-v1",
+    "reference_order": "Execute primary certificates before reference energies; query retained candidates first, then excluded candidates for audit.",
+    "run_code_sha256": "88288c808f763f5ccd56d8188e50ac70f99a28b2670af0225b6632298f2fd308",
+    "secondary_modes": [
+      "rhf_incumbent",
+      "paired_incumbent"
+    ],
+    "secondary_tolerances_hartree": [
+      "0",
+      ".001",
+      ".005"
+    ],
+    "spin_safety": "RHF and paired-only trial states are singlets exactly by occupation structure. Positive definiteness in full Ms=0 space implies it on the singlet subspace.",
+    "status": "Locally fixed before this new run. Existing H4 geometries and prior reference outcomes were exposed development evidence; no claim of independent preregistration or unseen chemical validation.",
+    "success_criteria": [
+      "Every emitted certificate reconstructs its matrix exactly and has strictly positive pivots or exact Gershgorin margin.",
+      "All reference delta-competitive candidates retained at every declared tolerance.",
+      "Report exclusion counts even if zero.",
+      "Call computational advantage only if full composed measured cost including matrix construction, exact arithmetic and verification is lower; no generalization from a single run."
+    ],
+    "target": "Retain every spin-singlet candidate whose ground energy is within delta of the lowest candidate singlet energy, for the explicitly stored canonical finite matrices.",
+    "threads": 2,
+    "timing": "Record PySCF setup/RHF/transforms, independent dense matrix assembly, rational conversion, policy construction, exact proof and independent proof reconstruction, FCI kernel/diagnostics, and dense eigen solve separately. Composed pipeline costs use observed components. Whole experiment elapsed includes other administration. No repeated benchmark claim.",
+    "widths_angstrom": [
+      0.8,
+      0.9,
+      1.0,
+      1.1,
+      1.2,
+      1.3,
+      1.4,
+      1.6,
+      1.8,
+      2.0
+    ]
+  },
+  "verification": {
+    "all_competitive_retained": true,
+    "all_fci_converged": true,
+    "max_abs_dense_ground_spin_square": 8.201103837643563e-29,
+    "max_abs_dense_reference_difference": 6.661338147750939e-15,
+    "max_fci_residual": 4.2965274465767295e-15
+  }
+}

@@ -15,6 +15,24 @@
       "sha256": "c39289580c3ec041a9ad888f74cd20dcc92f0fa13c14ebac6237d05f41734a80",
       "source_sha256": "c39289580c3ec041a9ad888f74cd20dcc92f0fa13c14ebac6237d05f41734a80"
     },
+    "decision-study-data.manifest.json": {
+      "file": "decision-study-data.manifest.ae3959c42a8db6f5.json",
+      "bytes": 1161,
+      "sha256": "ae3959c42a8db6f51e8ff3e10f679e822eb0fdde194c16e79d5411b9639cbe2b",
+      "source_sha256": "ae3959c42a8db6f51e8ff3e10f679e822eb0fdde194c16e79d5411b9639cbe2b"
+    },
+    "decision-study.css": {
+      "file": "decision-study.8f4e6c075c6bca76.css",
+      "bytes": 19689,
+      "sha256": "8f4e6c075c6bca762c2f7adfb37e67953b190248450f6ffb6725c615636cacea",
+      "source_sha256": "8f4e6c075c6bca762c2f7adfb37e67953b190248450f6ffb6725c615636cacea"
+    },
+    "decision-study.js": {
+      "file": "decision-study.807489a1ad1816dd.js",
+      "bytes": 48383,
+      "sha256": "807489a1ad1816dd5a9a47cda62c6e4a72faeb9898086469bb4ca4b18873ca4f",
+      "source_sha256": "84daa9a2e5eb7c611a99d0d5fd897e5da069c008fd43e88be914887cd7f07484"
+    },
     "research-loader.js": {
       "file": "research-loader.d2658cd21ff77a23.js",
       "bytes": 5697,
@@ -22,19 +40,51 @@
       "source_sha256": "a752840b96c7d9b1aab871d41ed4aebc8f2e6c609de686f45ab9e01fe416cbdf"
     },
     "download-manifest.json": {
-      "file": "download-manifest.8bea576e838d5a3a.json",
-      "bytes": 3730,
-      "sha256": "8bea576e838d5a3adbf691540956947c61a469b1c2efdd1d72549e63c9710c7f",
-      "source_sha256": "607d5bfe049180ee56172c53c79cde3250b35b0ba6db84a2f650a181cfbc7519"
+      "file": "download-manifest.e4d267b95bc24133.json",
+      "bytes": 18568,
+      "sha256": "e4d267b95bc24133a7c97f1f89f655c3f727d0e7879fe181738ca96e64f78fe9",
+      "source_sha256": "f0a91366fac244e0b6e527efad8b2c164413639a5c465acba293e2ddc8f9f180"
     },
     "download.js": {
-      "file": "download.2d34b3a0cc5dd5a3.js",
-      "bytes": 2286,
-      "sha256": "2d34b3a0cc5dd5a34ac34eab38e97c92c4d0edfc46220e809c610f3e9915f1a0",
-      "source_sha256": "031c4596c366f3e62a39bbbd8b76a305051dcfb3feb64e5ca539d9afb08c7007"
+      "file": "download.b569651004de294e.js",
+      "bytes": 3113,
+      "sha256": "b569651004de294ecaca5ce0eaafc431618987b7d4bfbe91b231de0dd17c7cfd",
+      "source_sha256": "918d68457b8171dce6661cde1d23bd77cad52107dadfe7956da19d7400024f09"
     }
   },
   "archives": {
+    "decision-study-data.json": {
+      "request": "decision-study-data.manifest.ae3959c42a8db6f5.json",
+      "bytes": 621691,
+      "sha256": "8b04e6cef6200d5e235cc2b6ee17639105d21ad33b99802250742a33c09e52b7",
+      "parts": [
+        {
+          "path": "decision-study-data.part-000.d8c515ef03c49792.bin",
+          "bytes": 131072,
+          "sha256": "d8c515ef03c49792762531375b30d01a10b947b1ddf48d155bf37d95e896c431"
+        },
+        {
+          "path": "decision-study-data.part-001.92aec5549a0eee34.bin",
+          "bytes": 131072,
+          "sha256": "92aec5549a0eee34499679abbfa432b3549b45c64c9be42f8dd95c32956492a7"
+        },
+        {
+          "path": "decision-study-data.part-002.387ea986e7274877.bin",
+          "bytes": 131072,
+          "sha256": "387ea986e7274877c80acab5847f7cb1089e4946a541aaeaeb593446396e5061"
+        },
+        {
+          "path": "decision-study-data.part-003.0fdb0be2cb88502e.bin",
+          "bytes": 131072,
+          "sha256": "0fdb0be2cb88502eaf3bb0bb1a380a5673f879fbfa485898a605e3728e9e3018"
+        },
+        {
+          "path": "decision-study-data.part-004.61df3efa0e62fef1.bin",
+          "bytes": 97403,
+          "sha256": "61df3efa0e62fef10167114ef4de6927236de46f3cf841c27f3df547231d6675"
+        }
+      ]
+    },
     "lab-data.json.gz": {
       "request": "lab-data.json.gz?sha256=73964b1f8ec5d1c39d7777e1c87f6d3f2d5164dbf4edaccf712de16723e066fd",
       "bytes": 13702,
@@ -52,17 +102,23 @@
     }
   },
   "pages": {
+    "decision-evidence.html": {
+      "sha256": "2146b3610048eb1961711a7aacd39e0cd454f949497a7c538aac271c88287746"
+    },
     "download.html": {
-      "sha256": "be9d384f0c0728e2d1b62b1951d44abb9ddbba4a065d532f8ee538e8daf439cd"
+      "sha256": "9b015da031ddc60bc752ace6ae5399cc14d6c0f0c7bba81d5669aa50f720105f"
     },
     "index.html": {
-      "sha256": "eb8891d6afeac98c2261cb23791805d7aa700a626a9f0fb9d12f40984d34dc94"
+      "sha256": "d1c4344b743334f807b9771a94c4fd31fdc1d2ffbdf498a70c677078454ae7d4"
     },
     "relative-energy-reliability.html": {
-      "sha256": "f1f7bdcbb57c5bdd84765281e9470408ecef00fdbd7978330e9d3eff5ad0b8e0"
+      "sha256": "e8b20a337599f14b38b4f9885d6ae72ba9d22880b81671fb86526d72c35e34fe"
     },
     "research-report.html": {
       "sha256": "34fb5d02f2d5a0c2ef427ad135fd6337042a0dcb577c6fc60330f4fc2f70b485"
+    },
+    "workbench-v5.html": {
+      "sha256": "b73ad07a1ebfd2e9e6200d7d9e2e380d601027d86c8220c178e88046ccbb2e7a"
     }
   }
 }

@@ -1,0 +1,3581 @@
+{
+  "schema_version": 1,
+  "kind": "Internal software/record consistency QA; not external peer review, independent chemical validation, or browser/visual validation.",
+  "reproduction_command": "node qa/review_decision_study.mjs",
+  "harness_sha256": "d664b1f4c8472e65a940a0920c87a333cc61df605150387c04a8ad8444900e0a",
+  "inputs": {
+    "frontend": {
+      "path": "dist/decision-study.js",
+      "bytes": 48332,
+      "sha256": "90ff5cc4bcd4272ee6b02f6492392b605ae354eaf9c10fc5db00ada9bb3f6225"
+    },
+    "page_data": {
+      "path": "dist/decision-study-data.json",
+      "bytes": 621691,
+      "sha256": "8b04e6cef6200d5e235cc2b6ee17639105d21ad33b99802250742a33c09e52b7"
+    },
+    "molecular_analysis": {
+      "path": "research/basis_stress_2026_11_29/analysis.json",
+      "bytes": 901375,
+      "sha256": "787f267377d06fa501b715546f3d274d6d0905768fe7ae6c135ea07557f3e052"
+    },
+    "certificate_bundle": {
+      "path": "research/hamiltonian_certificates_2026_11_29/results/dashboard_bundle.json",
+      "bytes": 155331,
+      "sha256": "2c355532d4cb08dbbdd1b5c3969b345e84981c748f9a8d0f2571748743aad4fb"
+    }
+  },
+  "counts": {
+    "molecular_records": 247,
+    "published_molecular_policies": 216,
+    "source_molecular_policies": 216,
+    "cross_basis_policies": 72,
+    "certificate_policies": 8,
+    "certificate_decisions": 80,
+    "distinct_certificate_geometries": 10
+  },
+  "release_check": "Verified 5 immutable parts and the final payload SHA-256.",
+  "numerical_membership_allowances": {
+    "molecular_kcal_mol": 1e-9,
+    "certificate_reference_audit_hartree": 1e-12,
+    "meaning": "Software membership/audit allowances only; neither enlarges the exact exclusion proof."
+  },
+  "passed": 309,
+  "total": 309,
+  "status": "passed",
+  "checks": [
+    {
+      "category": "source_identity",
+      "name": "Published molecular records preserve source energies, convergence, timings, and diagnostics",
+      "passed": true
+    },
+    {
+      "category": "source_identity",
+      "name": "Every final molecular policy is published once",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|0.1|top_k|PBE|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|0.1|top_k|PBE|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|0.1|window|PBE|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|0.1|top_k|PBE0|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|0.1|top_k|PBE0|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|0.1|window|PBE0|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|0.1|top_k|B3LYP|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|0.1|top_k|B3LYP|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|0.1|window|B3LYP|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|0.1|union||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|0.1|unanimous||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|0.1|retain_all||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|0.5|top_k|PBE|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|0.5|top_k|PBE|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|0.5|window|PBE|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|0.5|top_k|PBE0|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|0.5|top_k|PBE0|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|0.5|window|PBE0|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|0.5|top_k|B3LYP|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|0.5|top_k|B3LYP|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|0.5|window|B3LYP|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|0.5|union||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|0.5|unanimous||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|0.5|retain_all||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|1|top_k|PBE|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|1|top_k|PBE|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|1|window|PBE|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|1|top_k|PBE0|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|1|top_k|PBE0|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|1|window|PBE0|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|1|top_k|B3LYP|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|1|top_k|B3LYP|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|1|window|B3LYP|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|1|union||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|1|unanimous||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|FCI|1|retain_all||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|0.1|top_k|PBE|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|0.1|top_k|PBE|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|0.1|window|PBE|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|0.1|top_k|PBE0|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|0.1|top_k|PBE0|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|0.1|window|PBE0|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|0.1|top_k|B3LYP|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|0.1|top_k|B3LYP|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|0.1|window|B3LYP|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|0.1|union||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|0.1|unanimous||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|0.1|retain_all||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|0.5|top_k|PBE|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|0.5|top_k|PBE|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|0.5|window|PBE|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|0.5|top_k|PBE0|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|0.5|top_k|PBE0|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|0.5|window|PBE0|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|0.5|top_k|B3LYP|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|0.5|top_k|B3LYP|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|0.5|window|B3LYP|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|0.5|union||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|0.5|unanimous||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|0.5|retain_all||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|1|top_k|PBE|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|1|top_k|PBE|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|1|window|PBE|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|1|top_k|PBE0|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|1|top_k|PBE0|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|1|window|PBE0|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|1|top_k|B3LYP|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|1|top_k|B3LYP|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|1|window|B3LYP|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|1|union||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|1|unanimous||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|sto-3g|CCSD(T)|1|retain_all||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|0.1|top_k|PBE|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|0.1|top_k|PBE|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|0.1|window|PBE|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|0.1|top_k|PBE0|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|0.1|top_k|PBE0|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|0.1|window|PBE0|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|0.1|top_k|B3LYP|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|0.1|top_k|B3LYP|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|0.1|window|B3LYP|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|0.1|union||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|0.1|unanimous||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|0.1|retain_all||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|0.5|top_k|PBE|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|0.5|top_k|PBE|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|0.5|window|PBE|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|0.5|top_k|PBE0|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|0.5|top_k|PBE0|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|0.5|window|PBE0|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|0.5|top_k|B3LYP|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|0.5|top_k|B3LYP|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|0.5|window|B3LYP|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|0.5|union||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|0.5|unanimous||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|0.5|retain_all||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|1|top_k|PBE|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|1|top_k|PBE|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|1|window|PBE|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|1|top_k|PBE0|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|1|top_k|PBE0|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|1|window|PBE0|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|1|top_k|B3LYP|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|1|top_k|B3LYP|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|1|window|B3LYP|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|1|union||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|1|unanimous||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "sto-3g|cc-pvtz|CCSD(T)|1|retain_all||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|0.1|top_k|PBE|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|0.1|top_k|PBE|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|0.1|window|PBE|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|0.1|top_k|PBE0|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|0.1|top_k|PBE0|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|0.1|window|PBE0|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|0.1|top_k|B3LYP|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|0.1|top_k|B3LYP|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|0.1|window|B3LYP|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|0.1|union||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|0.1|unanimous||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|0.1|retain_all||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|0.5|top_k|PBE|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|0.5|top_k|PBE|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|0.5|window|PBE|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|0.5|top_k|PBE0|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|0.5|top_k|PBE0|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|0.5|window|PBE0|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|0.5|top_k|B3LYP|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|0.5|top_k|B3LYP|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|0.5|window|B3LYP|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|0.5|union||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|0.5|unanimous||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|0.5|retain_all||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|1|top_k|PBE|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|1|top_k|PBE|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|1|window|PBE|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|1|top_k|PBE0|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|1|top_k|PBE0|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|1|window|PBE0|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|1|top_k|B3LYP|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|1|top_k|B3LYP|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|1|window|B3LYP|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|1|union||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|1|unanimous||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvdz|CCSD(T)|1|retain_all||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|0.1|top_k|PBE|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|0.1|top_k|PBE|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|0.1|window|PBE|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|0.1|top_k|PBE0|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|0.1|top_k|PBE0|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|0.1|window|PBE0|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|0.1|top_k|B3LYP|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|0.1|top_k|B3LYP|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|0.1|window|B3LYP|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|0.1|union||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|0.1|unanimous||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|0.1|retain_all||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|0.5|top_k|PBE|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|0.5|top_k|PBE|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|0.5|window|PBE|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|0.5|top_k|PBE0|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|0.5|top_k|PBE0|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|0.5|window|PBE0|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|0.5|top_k|B3LYP|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|0.5|top_k|B3LYP|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|0.5|window|B3LYP|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|0.5|union||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|0.5|unanimous||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|0.5|retain_all||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|1|top_k|PBE|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|1|top_k|PBE|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|1|window|PBE|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|1|top_k|PBE0|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|1|top_k|PBE0|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|1|window|PBE0|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|1|top_k|B3LYP|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|1|top_k|B3LYP|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|1|window|B3LYP|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|1|union||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|1|unanimous||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvdz|cc-pvtz|CCSD(T)|1|retain_all||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|0.1|top_k|PBE|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|0.1|top_k|PBE|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|0.1|window|PBE|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|0.1|top_k|PBE0|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|0.1|top_k|PBE0|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|0.1|window|PBE0|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|0.1|top_k|B3LYP|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|0.1|top_k|B3LYP|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|0.1|window|B3LYP|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|0.1|union||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|0.1|unanimous||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|0.1|retain_all||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|0.5|top_k|PBE|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|0.5|top_k|PBE|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|0.5|window|PBE|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|0.5|top_k|PBE0|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|0.5|top_k|PBE0|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|0.5|window|PBE0|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|0.5|top_k|B3LYP|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|0.5|top_k|B3LYP|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|0.5|window|B3LYP|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|0.5|union||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|0.5|unanimous||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|0.5|retain_all||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|1|top_k|PBE|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|1|top_k|PBE|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|1|window|PBE|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|1|top_k|PBE0|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|1|top_k|PBE0|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|1|window|PBE0|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|1|top_k|B3LYP|1",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|1|top_k|B3LYP|2",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|1|window|B3LYP|",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|1|union||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|1|unanimous||",
+      "passed": true
+    },
+    {
+      "category": "molecular_policy",
+      "name": "cc-pvtz|cc-pvtz|CCSD(T)|1|retain_all||",
+      "passed": true
+    },
+    {
+      "category": "source_identity",
+      "name": "All eight recorded certificate policies and all 80 candidate decisions are published",
+      "passed": true
+    },
+    {
+      "category": "certificate_policy",
+      "name": "rational|paired_incumbent|0.001",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0.001|H4_sto3g_a0p80",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0.001|H4_sto3g_a0p90",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0.001|H4_sto3g_a1p00",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0.001|H4_sto3g_a1p10",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0.001|H4_sto3g_a1p20",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0.001|H4_sto3g_a1p30",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0.001|H4_sto3g_a1p40",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0.001|H4_sto3g_a1p60",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0.001|H4_sto3g_a1p80",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0.001|H4_sto3g_a2p00",
+      "passed": true
+    },
+    {
+      "category": "certificate_policy",
+      "name": "rational|rhf_incumbent|0",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0|H4_sto3g_a0p80",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0|H4_sto3g_a0p90",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0|H4_sto3g_a1p00",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0|H4_sto3g_a1p10",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0|H4_sto3g_a1p20",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0|H4_sto3g_a1p30",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0|H4_sto3g_a1p40",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0|H4_sto3g_a1p60",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0|H4_sto3g_a1p80",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0|H4_sto3g_a2p00",
+      "passed": true
+    },
+    {
+      "category": "certificate_policy",
+      "name": "rational|rhf_incumbent|0.001",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0.001|H4_sto3g_a0p80",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0.001|H4_sto3g_a0p90",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0.001|H4_sto3g_a1p00",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0.001|H4_sto3g_a1p10",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0.001|H4_sto3g_a1p20",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0.001|H4_sto3g_a1p30",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0.001|H4_sto3g_a1p40",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0.001|H4_sto3g_a1p60",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0.001|H4_sto3g_a1p80",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0.001|H4_sto3g_a2p00",
+      "passed": true
+    },
+    {
+      "category": "certificate_policy",
+      "name": "rational|rhf_incumbent|0.005",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0.005|H4_sto3g_a0p80",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0.005|H4_sto3g_a0p90",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0.005|H4_sto3g_a1p00",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0.005|H4_sto3g_a1p10",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0.005|H4_sto3g_a1p20",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0.005|H4_sto3g_a1p30",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0.005|H4_sto3g_a1p40",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0.005|H4_sto3g_a1p60",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0.005|H4_sto3g_a1p80",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|rhf_incumbent|0.005|H4_sto3g_a2p00",
+      "passed": true
+    },
+    {
+      "category": "certificate_policy",
+      "name": "rational|paired_incumbent|0",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0|H4_sto3g_a0p80",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0|H4_sto3g_a0p90",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0|H4_sto3g_a1p00",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0|H4_sto3g_a1p10",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0|H4_sto3g_a1p20",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0|H4_sto3g_a1p30",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0|H4_sto3g_a1p40",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0|H4_sto3g_a1p60",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0|H4_sto3g_a1p80",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0|H4_sto3g_a2p00",
+      "passed": true
+    },
+    {
+      "category": "certificate_policy",
+      "name": "rational|paired_incumbent|0.005",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0.005|H4_sto3g_a0p80",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0.005|H4_sto3g_a0p90",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0.005|H4_sto3g_a1p00",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0.005|H4_sto3g_a1p10",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0.005|H4_sto3g_a1p20",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0.005|H4_sto3g_a1p30",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0.005|H4_sto3g_a1p40",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0.005|H4_sto3g_a1p60",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0.005|H4_sto3g_a1p80",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "rational|paired_incumbent|0.005|H4_sto3g_a2p00",
+      "passed": true
+    },
+    {
+      "category": "certificate_policy",
+      "name": "integer|paired_incumbent|0.001",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "integer|paired_incumbent|0.001|H4_sto3g_a0p80",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "integer|paired_incumbent|0.001|H4_sto3g_a0p90",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "integer|paired_incumbent|0.001|H4_sto3g_a1p00",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "integer|paired_incumbent|0.001|H4_sto3g_a1p10",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "integer|paired_incumbent|0.001|H4_sto3g_a1p20",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "integer|paired_incumbent|0.001|H4_sto3g_a1p30",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "integer|paired_incumbent|0.001|H4_sto3g_a1p40",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "integer|paired_incumbent|0.001|H4_sto3g_a1p60",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "integer|paired_incumbent|0.001|H4_sto3g_a1p80",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "integer|paired_incumbent|0.001|H4_sto3g_a2p00",
+      "passed": true
+    },
+    {
+      "category": "certificate_policy",
+      "name": "integer|rhf_incumbent|0.001",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "integer|rhf_incumbent|0.001|H4_sto3g_a0p80",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "integer|rhf_incumbent|0.001|H4_sto3g_a0p90",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "integer|rhf_incumbent|0.001|H4_sto3g_a1p00",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "integer|rhf_incumbent|0.001|H4_sto3g_a1p10",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "integer|rhf_incumbent|0.001|H4_sto3g_a1p20",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "integer|rhf_incumbent|0.001|H4_sto3g_a1p30",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "integer|rhf_incumbent|0.001|H4_sto3g_a1p40",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "integer|rhf_incumbent|0.001|H4_sto3g_a1p60",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "integer|rhf_incumbent|0.001|H4_sto3g_a1p80",
+      "passed": true
+    },
+    {
+      "category": "certificate_row",
+      "name": "integer|rhf_incumbent|0.001|H4_sto3g_a2p00",
+      "passed": true
+    },
+    {
+      "category": "export",
+      "name": "CSV retains every absolute energy and raw numerical precision",
+      "passed": true
+    },
+    {
+      "category": "release",
+      "name": "Immutable page-data chunks reconstruct the exact canonical final records",
+      "passed": true
+    }
+  ],
+  "policy_outcomes": [
+    {
+      "key": "sto-3g|sto-3g|FCI|0.1|top_k|PBE|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 4,
+      "omitted": [
+        150,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|0.1|top_k|PBE|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 4,
+      "omitted": [
+        150,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|0.1|window|PBE|",
+      "common_geometries": 13,
+      "retained": 3,
+      "competitive": 4,
+      "omitted": [
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|0.1|top_k|PBE0|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 4,
+      "omitted": [
+        135,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|0.1|top_k|PBE0|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 4,
+      "omitted": [
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|0.1|window|PBE0|",
+      "common_geometries": 13,
+      "retained": 5,
+      "competitive": 4,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|0.1|top_k|B3LYP|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 4,
+      "omitted": [
+        150,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|0.1|top_k|B3LYP|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 4,
+      "omitted": [
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|0.1|window|B3LYP|",
+      "common_geometries": 13,
+      "retained": 5,
+      "competitive": 4,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|0.1|union||",
+      "common_geometries": 13,
+      "retained": 5,
+      "competitive": 4,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|0.1|unanimous||",
+      "common_geometries": 13,
+      "retained": 5,
+      "competitive": 4,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|0.1|retain_all||",
+      "common_geometries": 13,
+      "retained": 13,
+      "competitive": 4,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|0.5|top_k|PBE|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 6,
+      "omitted": [
+        105,
+        120,
+        150,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|0.5|top_k|PBE|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 6,
+      "omitted": [
+        105,
+        150,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|0.5|window|PBE|",
+      "common_geometries": 13,
+      "retained": 6,
+      "competitive": 6,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|0.5|top_k|PBE0|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 6,
+      "omitted": [
+        105,
+        120,
+        135,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|0.5|top_k|PBE0|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 6,
+      "omitted": [
+        105,
+        120,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|0.5|window|PBE0|",
+      "common_geometries": 13,
+      "retained": 6,
+      "competitive": 6,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|0.5|top_k|B3LYP|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 6,
+      "omitted": [
+        105,
+        120,
+        150,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|0.5|top_k|B3LYP|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 6,
+      "omitted": [
+        105,
+        120,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|0.5|window|B3LYP|",
+      "common_geometries": 13,
+      "retained": 6,
+      "competitive": 6,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|0.5|union||",
+      "common_geometries": 13,
+      "retained": 6,
+      "competitive": 6,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|0.5|unanimous||",
+      "common_geometries": 13,
+      "retained": 6,
+      "competitive": 6,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|0.5|retain_all||",
+      "common_geometries": 13,
+      "retained": 13,
+      "competitive": 6,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|1|top_k|PBE|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 7,
+      "omitted": [
+        90,
+        105,
+        120,
+        150,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|1|top_k|PBE|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 7,
+      "omitted": [
+        90,
+        105,
+        150,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|1|window|PBE|",
+      "common_geometries": 13,
+      "retained": 7,
+      "competitive": 7,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|1|top_k|PBE0|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 7,
+      "omitted": [
+        90,
+        105,
+        120,
+        135,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|1|top_k|PBE0|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 7,
+      "omitted": [
+        90,
+        105,
+        120,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|1|window|PBE0|",
+      "common_geometries": 13,
+      "retained": 7,
+      "competitive": 7,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|1|top_k|B3LYP|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 7,
+      "omitted": [
+        90,
+        105,
+        120,
+        150,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|1|top_k|B3LYP|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 7,
+      "omitted": [
+        90,
+        105,
+        120,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|1|window|B3LYP|",
+      "common_geometries": 13,
+      "retained": 7,
+      "competitive": 7,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|1|union||",
+      "common_geometries": 13,
+      "retained": 7,
+      "competitive": 7,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|1|unanimous||",
+      "common_geometries": 13,
+      "retained": 7,
+      "competitive": 7,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|FCI|1|retain_all||",
+      "common_geometries": 13,
+      "retained": 13,
+      "competitive": 7,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|0.1|top_k|PBE|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 4,
+      "omitted": [
+        150,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|0.1|top_k|PBE|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 4,
+      "omitted": [
+        150,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|0.1|window|PBE|",
+      "common_geometries": 13,
+      "retained": 3,
+      "competitive": 4,
+      "omitted": [
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|0.1|top_k|PBE0|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 4,
+      "omitted": [
+        135,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|0.1|top_k|PBE0|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 4,
+      "omitted": [
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|0.1|window|PBE0|",
+      "common_geometries": 13,
+      "retained": 5,
+      "competitive": 4,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|0.1|top_k|B3LYP|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 4,
+      "omitted": [
+        150,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|0.1|top_k|B3LYP|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 4,
+      "omitted": [
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|0.1|window|B3LYP|",
+      "common_geometries": 13,
+      "retained": 5,
+      "competitive": 4,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|0.1|union||",
+      "common_geometries": 13,
+      "retained": 5,
+      "competitive": 4,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|0.1|unanimous||",
+      "common_geometries": 13,
+      "retained": 5,
+      "competitive": 4,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|0.1|retain_all||",
+      "common_geometries": 13,
+      "retained": 13,
+      "competitive": 4,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|0.5|top_k|PBE|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 6,
+      "omitted": [
+        105,
+        120,
+        150,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|0.5|top_k|PBE|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 6,
+      "omitted": [
+        105,
+        150,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|0.5|window|PBE|",
+      "common_geometries": 13,
+      "retained": 6,
+      "competitive": 6,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|0.5|top_k|PBE0|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 6,
+      "omitted": [
+        105,
+        120,
+        135,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|0.5|top_k|PBE0|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 6,
+      "omitted": [
+        105,
+        120,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|0.5|window|PBE0|",
+      "common_geometries": 13,
+      "retained": 6,
+      "competitive": 6,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|0.5|top_k|B3LYP|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 6,
+      "omitted": [
+        105,
+        120,
+        150,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|0.5|top_k|B3LYP|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 6,
+      "omitted": [
+        105,
+        120,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|0.5|window|B3LYP|",
+      "common_geometries": 13,
+      "retained": 6,
+      "competitive": 6,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|0.5|union||",
+      "common_geometries": 13,
+      "retained": 6,
+      "competitive": 6,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|0.5|unanimous||",
+      "common_geometries": 13,
+      "retained": 6,
+      "competitive": 6,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|0.5|retain_all||",
+      "common_geometries": 13,
+      "retained": 13,
+      "competitive": 6,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|1|top_k|PBE|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 7,
+      "omitted": [
+        90,
+        105,
+        120,
+        150,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|1|top_k|PBE|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 7,
+      "omitted": [
+        90,
+        105,
+        150,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|1|window|PBE|",
+      "common_geometries": 13,
+      "retained": 7,
+      "competitive": 7,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|1|top_k|PBE0|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 7,
+      "omitted": [
+        90,
+        105,
+        120,
+        135,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|1|top_k|PBE0|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 7,
+      "omitted": [
+        90,
+        105,
+        120,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|1|window|PBE0|",
+      "common_geometries": 13,
+      "retained": 7,
+      "competitive": 7,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|1|top_k|B3LYP|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 7,
+      "omitted": [
+        90,
+        105,
+        120,
+        150,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|1|top_k|B3LYP|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 7,
+      "omitted": [
+        90,
+        105,
+        120,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|1|window|B3LYP|",
+      "common_geometries": 13,
+      "retained": 7,
+      "competitive": 7,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|1|union||",
+      "common_geometries": 13,
+      "retained": 7,
+      "competitive": 7,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|1|unanimous||",
+      "common_geometries": 13,
+      "retained": 7,
+      "competitive": 7,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|sto-3g|CCSD(T)|1|retain_all||",
+      "common_geometries": 13,
+      "retained": 13,
+      "competitive": 7,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|0.1|top_k|PBE|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 2,
+      "omitted": [
+        105,
+        120
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|0.1|top_k|PBE|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 2,
+      "omitted": [
+        105
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|0.1|window|PBE|",
+      "common_geometries": 13,
+      "retained": 3,
+      "competitive": 2,
+      "omitted": [
+        105
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|0.1|top_k|PBE0|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 2,
+      "omitted": [
+        105,
+        120
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|0.1|top_k|PBE0|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 2,
+      "omitted": [
+        105,
+        120
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|0.1|window|PBE0|",
+      "common_geometries": 13,
+      "retained": 5,
+      "competitive": 2,
+      "omitted": [
+        105
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|0.1|top_k|B3LYP|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 2,
+      "omitted": [
+        105,
+        120
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|0.1|top_k|B3LYP|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 2,
+      "omitted": [
+        105,
+        120
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|0.1|window|B3LYP|",
+      "common_geometries": 13,
+      "retained": 5,
+      "competitive": 2,
+      "omitted": [
+        105
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|0.1|union||",
+      "common_geometries": 13,
+      "retained": 5,
+      "competitive": 2,
+      "omitted": [
+        105
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|0.1|unanimous||",
+      "common_geometries": 13,
+      "retained": 5,
+      "competitive": 2,
+      "omitted": [
+        105
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|0.1|retain_all||",
+      "common_geometries": 13,
+      "retained": 13,
+      "competitive": 2,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|0.5|top_k|PBE|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 4,
+      "omitted": [
+        90,
+        105,
+        120
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|0.5|top_k|PBE|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 4,
+      "omitted": [
+        90,
+        105
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|0.5|window|PBE|",
+      "common_geometries": 13,
+      "retained": 6,
+      "competitive": 4,
+      "omitted": [
+        90
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|0.5|top_k|PBE0|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 4,
+      "omitted": [
+        90,
+        105,
+        120,
+        135
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|0.5|top_k|PBE0|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 4,
+      "omitted": [
+        90,
+        105,
+        120
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|0.5|window|PBE0|",
+      "common_geometries": 13,
+      "retained": 6,
+      "competitive": 4,
+      "omitted": [
+        90
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|0.5|top_k|B3LYP|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 4,
+      "omitted": [
+        90,
+        105,
+        120
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|0.5|top_k|B3LYP|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 4,
+      "omitted": [
+        90,
+        105,
+        120
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|0.5|window|B3LYP|",
+      "common_geometries": 13,
+      "retained": 6,
+      "competitive": 4,
+      "omitted": [
+        90
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|0.5|union||",
+      "common_geometries": 13,
+      "retained": 6,
+      "competitive": 4,
+      "omitted": [
+        90
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|0.5|unanimous||",
+      "common_geometries": 13,
+      "retained": 6,
+      "competitive": 4,
+      "omitted": [
+        90
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|0.5|retain_all||",
+      "common_geometries": 13,
+      "retained": 13,
+      "competitive": 4,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|1|top_k|PBE|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 5,
+      "omitted": [
+        90,
+        105,
+        120,
+        150
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|1|top_k|PBE|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 5,
+      "omitted": [
+        90,
+        105,
+        150
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|1|window|PBE|",
+      "common_geometries": 13,
+      "retained": 7,
+      "competitive": 5,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|1|top_k|PBE0|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 5,
+      "omitted": [
+        90,
+        105,
+        120,
+        135
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|1|top_k|PBE0|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 5,
+      "omitted": [
+        90,
+        105,
+        120
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|1|window|PBE0|",
+      "common_geometries": 13,
+      "retained": 7,
+      "competitive": 5,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|1|top_k|B3LYP|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 5,
+      "omitted": [
+        90,
+        105,
+        120,
+        150
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|1|top_k|B3LYP|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 5,
+      "omitted": [
+        90,
+        105,
+        120
+      ]
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|1|window|B3LYP|",
+      "common_geometries": 13,
+      "retained": 7,
+      "competitive": 5,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|1|union||",
+      "common_geometries": 13,
+      "retained": 7,
+      "competitive": 5,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|1|unanimous||",
+      "common_geometries": 13,
+      "retained": 7,
+      "competitive": 5,
+      "omitted": []
+    },
+    {
+      "key": "sto-3g|cc-pvtz|CCSD(T)|1|retain_all||",
+      "common_geometries": 13,
+      "retained": 13,
+      "competitive": 5,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|0.1|top_k|PBE|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 2,
+      "omitted": [
+        105
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|0.1|top_k|PBE|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 2,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|0.1|window|PBE|",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 2,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|0.1|top_k|PBE0|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 2,
+      "omitted": [
+        105
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|0.1|top_k|PBE0|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 2,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|0.1|window|PBE0|",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 2,
+      "omitted": [
+        105
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|0.1|top_k|B3LYP|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 2,
+      "omitted": [
+        105
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|0.1|top_k|B3LYP|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 2,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|0.1|window|B3LYP|",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 2,
+      "omitted": [
+        105
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|0.1|union||",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 2,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|0.1|unanimous||",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 2,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|0.1|retain_all||",
+      "common_geometries": 13,
+      "retained": 13,
+      "competitive": 2,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|0.5|top_k|PBE|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 3,
+      "omitted": [
+        105,
+        135
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|0.5|top_k|PBE|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 3,
+      "omitted": [
+        135
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|0.5|window|PBE|",
+      "common_geometries": 13,
+      "retained": 3,
+      "competitive": 3,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|0.5|top_k|PBE0|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 3,
+      "omitted": [
+        105,
+        135
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|0.5|top_k|PBE0|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 3,
+      "omitted": [
+        135
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|0.5|window|PBE0|",
+      "common_geometries": 13,
+      "retained": 3,
+      "competitive": 3,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|0.5|top_k|B3LYP|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 3,
+      "omitted": [
+        105,
+        135
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|0.5|top_k|B3LYP|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 3,
+      "omitted": [
+        135
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|0.5|window|B3LYP|",
+      "common_geometries": 13,
+      "retained": 4,
+      "competitive": 3,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|0.5|union||",
+      "common_geometries": 13,
+      "retained": 4,
+      "competitive": 3,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|0.5|unanimous||",
+      "common_geometries": 13,
+      "retained": 4,
+      "competitive": 3,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|0.5|retain_all||",
+      "common_geometries": 13,
+      "retained": 13,
+      "competitive": 3,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|1|top_k|PBE|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 7,
+      "omitted": [
+        90,
+        105,
+        135,
+        150,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|1|top_k|PBE|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 7,
+      "omitted": [
+        90,
+        135,
+        150,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|1|window|PBE|",
+      "common_geometries": 13,
+      "retained": 6,
+      "competitive": 7,
+      "omitted": [
+        180
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|1|top_k|PBE0|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 7,
+      "omitted": [
+        90,
+        105,
+        135,
+        150,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|1|top_k|PBE0|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 7,
+      "omitted": [
+        90,
+        135,
+        150,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|1|window|PBE0|",
+      "common_geometries": 13,
+      "retained": 7,
+      "competitive": 7,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|1|top_k|B3LYP|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 7,
+      "omitted": [
+        90,
+        105,
+        135,
+        150,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|1|top_k|B3LYP|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 7,
+      "omitted": [
+        90,
+        135,
+        150,
+        165,
+        180
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|1|window|B3LYP|",
+      "common_geometries": 13,
+      "retained": 7,
+      "competitive": 7,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|1|union||",
+      "common_geometries": 13,
+      "retained": 7,
+      "competitive": 7,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|1|unanimous||",
+      "common_geometries": 13,
+      "retained": 7,
+      "competitive": 7,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvdz|CCSD(T)|1|retain_all||",
+      "common_geometries": 13,
+      "retained": 13,
+      "competitive": 7,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|0.1|top_k|PBE|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 2,
+      "omitted": [
+        105
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|0.1|top_k|PBE|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 2,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|0.1|window|PBE|",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 2,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|0.1|top_k|PBE0|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 2,
+      "omitted": [
+        105
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|0.1|top_k|PBE0|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 2,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|0.1|window|PBE0|",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 2,
+      "omitted": [
+        105
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|0.1|top_k|B3LYP|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 2,
+      "omitted": [
+        105
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|0.1|top_k|B3LYP|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 2,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|0.1|window|B3LYP|",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 2,
+      "omitted": [
+        105
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|0.1|union||",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 2,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|0.1|unanimous||",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 2,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|0.1|retain_all||",
+      "common_geometries": 13,
+      "retained": 13,
+      "competitive": 2,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|0.5|top_k|PBE|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 4,
+      "omitted": [
+        90,
+        105,
+        135
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|0.5|top_k|PBE|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 4,
+      "omitted": [
+        90,
+        135
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|0.5|window|PBE|",
+      "common_geometries": 13,
+      "retained": 3,
+      "competitive": 4,
+      "omitted": [
+        90
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|0.5|top_k|PBE0|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 4,
+      "omitted": [
+        90,
+        105,
+        135
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|0.5|top_k|PBE0|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 4,
+      "omitted": [
+        90,
+        135
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|0.5|window|PBE0|",
+      "common_geometries": 13,
+      "retained": 3,
+      "competitive": 4,
+      "omitted": [
+        90
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|0.5|top_k|B3LYP|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 4,
+      "omitted": [
+        90,
+        105,
+        135
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|0.5|top_k|B3LYP|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 4,
+      "omitted": [
+        90,
+        135
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|0.5|window|B3LYP|",
+      "common_geometries": 13,
+      "retained": 4,
+      "competitive": 4,
+      "omitted": [
+        90
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|0.5|union||",
+      "common_geometries": 13,
+      "retained": 4,
+      "competitive": 4,
+      "omitted": [
+        90
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|0.5|unanimous||",
+      "common_geometries": 13,
+      "retained": 4,
+      "competitive": 4,
+      "omitted": [
+        90
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|0.5|retain_all||",
+      "common_geometries": 13,
+      "retained": 13,
+      "competitive": 4,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|1|top_k|PBE|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 5,
+      "omitted": [
+        90,
+        105,
+        135,
+        150
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|1|top_k|PBE|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 5,
+      "omitted": [
+        90,
+        135,
+        150
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|1|window|PBE|",
+      "common_geometries": 13,
+      "retained": 6,
+      "competitive": 5,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|1|top_k|PBE0|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 5,
+      "omitted": [
+        90,
+        105,
+        135,
+        150
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|1|top_k|PBE0|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 5,
+      "omitted": [
+        90,
+        135,
+        150
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|1|window|PBE0|",
+      "common_geometries": 13,
+      "retained": 7,
+      "competitive": 5,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|1|top_k|B3LYP|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 5,
+      "omitted": [
+        90,
+        105,
+        135,
+        150
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|1|top_k|B3LYP|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 5,
+      "omitted": [
+        90,
+        135,
+        150
+      ]
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|1|window|B3LYP|",
+      "common_geometries": 13,
+      "retained": 7,
+      "competitive": 5,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|1|union||",
+      "common_geometries": 13,
+      "retained": 7,
+      "competitive": 5,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|1|unanimous||",
+      "common_geometries": 13,
+      "retained": 7,
+      "competitive": 5,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvdz|cc-pvtz|CCSD(T)|1|retain_all||",
+      "common_geometries": 13,
+      "retained": 13,
+      "competitive": 5,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|0.1|top_k|PBE|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 2,
+      "omitted": [
+        120
+      ]
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|0.1|top_k|PBE|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 2,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|0.1|window|PBE|",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 2,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|0.1|top_k|PBE0|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 2,
+      "omitted": [
+        105
+      ]
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|0.1|top_k|PBE0|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 2,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|0.1|window|PBE0|",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 2,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|0.1|top_k|B3LYP|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 2,
+      "omitted": [
+        105
+      ]
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|0.1|top_k|B3LYP|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 2,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|0.1|window|B3LYP|",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 2,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|0.1|union||",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 2,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|0.1|unanimous||",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 2,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|0.1|retain_all||",
+      "common_geometries": 13,
+      "retained": 13,
+      "competitive": 2,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|0.5|top_k|PBE|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 4,
+      "omitted": [
+        90,
+        120,
+        135
+      ]
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|0.5|top_k|PBE|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 4,
+      "omitted": [
+        90,
+        135
+      ]
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|0.5|window|PBE|",
+      "common_geometries": 13,
+      "retained": 4,
+      "competitive": 4,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|0.5|top_k|PBE0|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 4,
+      "omitted": [
+        90,
+        105,
+        135
+      ]
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|0.5|top_k|PBE0|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 4,
+      "omitted": [
+        90,
+        135
+      ]
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|0.5|window|PBE0|",
+      "common_geometries": 13,
+      "retained": 3,
+      "competitive": 4,
+      "omitted": [
+        90
+      ]
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|0.5|top_k|B3LYP|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 4,
+      "omitted": [
+        90,
+        105,
+        135
+      ]
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|0.5|top_k|B3LYP|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 4,
+      "omitted": [
+        90,
+        135
+      ]
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|0.5|window|B3LYP|",
+      "common_geometries": 13,
+      "retained": 3,
+      "competitive": 4,
+      "omitted": [
+        90
+      ]
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|0.5|union||",
+      "common_geometries": 13,
+      "retained": 4,
+      "competitive": 4,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|0.5|unanimous||",
+      "common_geometries": 13,
+      "retained": 4,
+      "competitive": 4,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|0.5|retain_all||",
+      "common_geometries": 13,
+      "retained": 13,
+      "competitive": 4,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|1|top_k|PBE|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 5,
+      "omitted": [
+        90,
+        120,
+        135,
+        150
+      ]
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|1|top_k|PBE|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 5,
+      "omitted": [
+        90,
+        135,
+        150
+      ]
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|1|window|PBE|",
+      "common_geometries": 13,
+      "retained": 5,
+      "competitive": 5,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|1|top_k|PBE0|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 5,
+      "omitted": [
+        90,
+        105,
+        135,
+        150
+      ]
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|1|top_k|PBE0|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 5,
+      "omitted": [
+        90,
+        135,
+        150
+      ]
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|1|window|PBE0|",
+      "common_geometries": 13,
+      "retained": 6,
+      "competitive": 5,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|1|top_k|B3LYP|1",
+      "common_geometries": 13,
+      "retained": 1,
+      "competitive": 5,
+      "omitted": [
+        90,
+        105,
+        135,
+        150
+      ]
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|1|top_k|B3LYP|2",
+      "common_geometries": 13,
+      "retained": 2,
+      "competitive": 5,
+      "omitted": [
+        90,
+        135,
+        150
+      ]
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|1|window|B3LYP|",
+      "common_geometries": 13,
+      "retained": 6,
+      "competitive": 5,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|1|union||",
+      "common_geometries": 13,
+      "retained": 6,
+      "competitive": 5,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|1|unanimous||",
+      "common_geometries": 13,
+      "retained": 6,
+      "competitive": 5,
+      "omitted": []
+    },
+    {
+      "key": "cc-pvtz|cc-pvtz|CCSD(T)|1|retain_all||",
+      "common_geometries": 13,
+      "retained": 13,
+      "competitive": 5,
+      "omitted": []
+    }
+  ]
+}

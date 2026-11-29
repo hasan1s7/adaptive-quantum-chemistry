@@ -2,6 +2,51 @@
   "version": 1,
   "assets": {
     "paper": {
+      "filename": "Erkidu-Decision-Evidence.pdf",
+      "title": "Exact exclusion and basis sensitivity \u2014 research report",
+      "mime": "application/pdf",
+      "bytes": 547469,
+      "sha256": "2402497bc14e0407622b42b3037014d377a1d8261cc7c2d42e5834a232bd551b",
+      "parts": [
+        {
+          "path": "download-parts/paper-2402497bc14e-000.bin",
+          "bytes": 131072,
+          "sha256": "b2b70c5d27edfc21d0b01011c92e1b6742130669f42dcffbb5c96187727987a1"
+        },
+        {
+          "path": "download-parts/paper-2402497bc14e-001.bin",
+          "bytes": 131072,
+          "sha256": "ed44b2b6ef49c6c05833a826754bd8d356f3a145a0c187e40f70d4b65415a0cc"
+        },
+        {
+          "path": "download-parts/paper-2402497bc14e-002.bin",
+          "bytes": 131072,
+          "sha256": "96670d7bb4dde684e6416959a9511a4f7b2d08e9dd2d5f445a382cb314c9f6a3"
+        },
+        {
+          "path": "download-parts/paper-2402497bc14e-003.bin",
+          "bytes": 131072,
+          "sha256": "bda25589bf9359696ab88c5169eea373dbdbf6f08bd707faa8a41af2e40ddf86"
+        },
+        {
+          "path": "download-parts/paper-2402497bc14e-004.bin",
+          "bytes": 23181,
+          "sha256": "6f81ffb76df9483d64df4fcf56e9aab539e7c88ffdddbe52d986879ad8828a2f"
+        }
+      ]
+    },
+    "reproduction": {
+      "filename": "Erkidu-Decision-Evidence-Source.zip",
+      "title": "Source archive \u2014 pending public release",
+      "mime": "application/zip",
+      "bytes": 9706881,
+      "sha256": "f7ce25f894233aa5060a9518c9b648c31404a75191635533fa31f8f8e52eaef3",
+      "parts": [],
+      "status": "pending_publication",
+      "available": false,
+      "unavailable_reason": "Source archive awaiting public release."
+    },
+    "paper-original": {
       "filename": "relative-energy-reliability.pdf",
       "title": "Methods and results paper",
       "mime": "application/pdf",
@@ -30,7 +75,7 @@
         }
       ]
     },
-    "reproduction": {
+    "reproduction-original": {
       "filename": "reproducibility.zip",
       "title": "Complete reproduction package",
       "mime": "application/zip",
@@ -76,6 +121,247 @@
           "path": "download-parts/reproduction-07.bin",
           "bytes": 88020,
           "sha256": "f217d8a0239470ed11ffc7e8794221fc9f4b3fc27465da9299a1b8613d7baad2"
+        }
+      ]
+    },
+    "page-data": {
+      "filename": "decision-study-data.json",
+      "title": "Machine-readable research workbench data",
+      "mime": "application/json",
+      "bytes": 621691,
+      "sha256": "8b04e6cef6200d5e235cc2b6ee17639105d21ad33b99802250742a33c09e52b7",
+      "parts": [
+        {
+          "path": "download-parts/page-data-8b04e6cef620-000.bin",
+          "bytes": 131072,
+          "sha256": "d8c515ef03c49792762531375b30d01a10b947b1ddf48d155bf37d95e896c431"
+        },
+        {
+          "path": "download-parts/page-data-8b04e6cef620-001.bin",
+          "bytes": 131072,
+          "sha256": "92aec5549a0eee34499679abbfa432b3549b45c64c9be42f8dd95c32956492a7"
+        },
+        {
+          "path": "download-parts/page-data-8b04e6cef620-002.bin",
+          "bytes": 131072,
+          "sha256": "387ea986e7274877c80acab5847f7cb1089e4946a541aaeaeb593446396e5061"
+        },
+        {
+          "path": "download-parts/page-data-8b04e6cef620-003.bin",
+          "bytes": 131072,
+          "sha256": "0fdb0be2cb88502eaf3bb0bb1a380a5673f879fbfa485898a605e3728e9e3018"
+        },
+        {
+          "path": "download-parts/page-data-8b04e6cef620-004.bin",
+          "bytes": 97403,
+          "sha256": "61df3efa0e62fef10167114ef4de6927236de46f3cf841c27f3df547231d6675"
+        }
+      ]
+    },
+    "basis-analysis": {
+      "filename": "analysis.json",
+      "title": "Complete peroxide basis and screening analysis",
+      "mime": "application/json",
+      "bytes": 901375,
+      "sha256": "787f267377d06fa501b715546f3d274d6d0905768fe7ae6c135ea07557f3e052",
+      "parts": [
+        {
+          "path": "download-parts/basis-analysis-787f267377d0-000.bin",
+          "bytes": 131072,
+          "sha256": "fed62ec3ddd9f5318ea6e5d319589f503e30e9af7f98a5da898ac509e2951484"
+        },
+        {
+          "path": "download-parts/basis-analysis-787f267377d0-001.bin",
+          "bytes": 131072,
+          "sha256": "0fc98afa2ada85ba3092a1915e25725d6dc8123cace7cca322ff482086d1ffd0"
+        },
+        {
+          "path": "download-parts/basis-analysis-787f267377d0-002.bin",
+          "bytes": 131072,
+          "sha256": "85c50046de372ce865ae809ed61e61ebc6e2de9fac081c5c243f0027485fa417"
+        },
+        {
+          "path": "download-parts/basis-analysis-787f267377d0-003.bin",
+          "bytes": 131072,
+          "sha256": "964bbbded2920937177a40329d66a1d08208c5b0b518297c8fd573df0f474385"
+        },
+        {
+          "path": "download-parts/basis-analysis-787f267377d0-004.bin",
+          "bytes": 131072,
+          "sha256": "5fde7a0bddc2dbf8f1f4d949ef2c828f64b523e1efcd78839d59713cb3037d76"
+        },
+        {
+          "path": "download-parts/basis-analysis-787f267377d0-005.bin",
+          "bytes": 131072,
+          "sha256": "20467dbd1655706ab333f21ea15a6c9344c9183d2ab82532e8b37442346e7f42"
+        },
+        {
+          "path": "download-parts/basis-analysis-787f267377d0-006.bin",
+          "bytes": 114943,
+          "sha256": "0be6ffc22c721e64c16088a6eb0a068c9b77c5309ea25c30809076e1a0c85567"
+        }
+      ]
+    },
+    "certificate-records": {
+      "filename": "study_results.json",
+      "title": "Original exact Hamiltonian proof records",
+      "mime": "application/json",
+      "bytes": 2890025,
+      "sha256": "1d8d293b2fe76bd47fd6a407a537ed9949e3aef8812f171f356406a4f2e7f921",
+      "parts": [
+        {
+          "path": "download-parts/certificate-records-1d8d293b2fe7-000.bin",
+          "bytes": 131072,
+          "sha256": "7ccf789ccd030a2df6ba629f811365930e5e558f5edfedb2f0b6a9275fa7769f"
+        },
+        {
+          "path": "download-parts/certificate-records-1d8d293b2fe7-001.bin",
+          "bytes": 131072,
+          "sha256": "1f847651acd92e60ccfd5056707468fe1146c21f48ac262e83d3ee3196fcea61"
+        },
+        {
+          "path": "download-parts/certificate-records-1d8d293b2fe7-002.bin",
+          "bytes": 131072,
+          "sha256": "d53bc2c4f92f5eb83bda36e23a765a3b1fb3eb7f7ff45b4867fd74a130bc79ef"
+        },
+        {
+          "path": "download-parts/certificate-records-1d8d293b2fe7-003.bin",
+          "bytes": 131072,
+          "sha256": "b6fd90015f79417406a7251498adba5a3053cb3159f90c93e2f6a80ffb5a5291"
+        },
+        {
+          "path": "download-parts/certificate-records-1d8d293b2fe7-004.bin",
+          "bytes": 131072,
+          "sha256": "f5cc155bd87f40fdfa82ebf14435ca9bfc44038f16abc6750ec1d801806dd4d8"
+        },
+        {
+          "path": "download-parts/certificate-records-1d8d293b2fe7-005.bin",
+          "bytes": 131072,
+          "sha256": "c64aba1713c4bf3787b3810529c3964509e061f2505a6b94cc57f4ac2b144034"
+        },
+        {
+          "path": "download-parts/certificate-records-1d8d293b2fe7-006.bin",
+          "bytes": 131072,
+          "sha256": "b6138f9dcceee74a0e160dbf8d9b0c9aadca547446970e82a1fd0a686b8531eb"
+        },
+        {
+          "path": "download-parts/certificate-records-1d8d293b2fe7-007.bin",
+          "bytes": 131072,
+          "sha256": "789a0cb0e48b84f9147e11daebf774e00e8098afb63a87873179221476c73e69"
+        },
+        {
+          "path": "download-parts/certificate-records-1d8d293b2fe7-008.bin",
+          "bytes": 131072,
+          "sha256": "b9e1ad8fd3d07d32f0f56e9a14b14de3487e0343f35d4ee3c6341428eae6a809"
+        },
+        {
+          "path": "download-parts/certificate-records-1d8d293b2fe7-009.bin",
+          "bytes": 131072,
+          "sha256": "fd86c9adf11ca021b6a5baf950a9bc2d5047bc2bfd72ee4a38a12ab9d6dd4123"
+        },
+        {
+          "path": "download-parts/certificate-records-1d8d293b2fe7-010.bin",
+          "bytes": 131072,
+          "sha256": "ae4748946f0b1d0bc8958ceafc92d642e0d0790021d7d105f141bedc59dadb8c"
+        },
+        {
+          "path": "download-parts/certificate-records-1d8d293b2fe7-011.bin",
+          "bytes": 131072,
+          "sha256": "f86a74a1cbe9e94dd97dec57869dfce9bde981518fc82993de519905b0ada6ba"
+        },
+        {
+          "path": "download-parts/certificate-records-1d8d293b2fe7-012.bin",
+          "bytes": 131072,
+          "sha256": "25798b5014821c82c43af503ddc78b16b7ec6749a7e0550c675eb0ae34b31158"
+        },
+        {
+          "path": "download-parts/certificate-records-1d8d293b2fe7-013.bin",
+          "bytes": 131072,
+          "sha256": "95875562b602c2a36b02c07f56c2fe88a692d726c65cf69ae4d3433eb1f402f4"
+        },
+        {
+          "path": "download-parts/certificate-records-1d8d293b2fe7-014.bin",
+          "bytes": 131072,
+          "sha256": "58061c062bee4fb5009dc28512fabe45b16e069cdb59e74e82e476a47837da0b"
+        },
+        {
+          "path": "download-parts/certificate-records-1d8d293b2fe7-015.bin",
+          "bytes": 131072,
+          "sha256": "c3a476acfe7449a7ff6687bd443907259f307175f7be112eaefd85c5c130f0f4"
+        },
+        {
+          "path": "download-parts/certificate-records-1d8d293b2fe7-016.bin",
+          "bytes": 131072,
+          "sha256": "ab9cc34342cfbc21587ccf6fe30b1b84e6f9e27d11b6a11c391c4f7cb6c7200a"
+        },
+        {
+          "path": "download-parts/certificate-records-1d8d293b2fe7-017.bin",
+          "bytes": 131072,
+          "sha256": "f5beeca2a303984538745da01971a5d526328149bef8ab88288fc7411f78d6d9"
+        },
+        {
+          "path": "download-parts/certificate-records-1d8d293b2fe7-018.bin",
+          "bytes": 131072,
+          "sha256": "63cfdf0d730d537d1c12da4696ddc554b5df8c3a7e0237b304f78b9b2a2de96c"
+        },
+        {
+          "path": "download-parts/certificate-records-1d8d293b2fe7-019.bin",
+          "bytes": 131072,
+          "sha256": "4b358c4462de249837b1bc28a6000e9ab2927f5cf3ae5dda303d237952686945"
+        },
+        {
+          "path": "download-parts/certificate-records-1d8d293b2fe7-020.bin",
+          "bytes": 131072,
+          "sha256": "6aa296fbf737f0f633b53570b09f2ade84a64f654fbb5efeb360ff7ad9ceac33"
+        },
+        {
+          "path": "download-parts/certificate-records-1d8d293b2fe7-021.bin",
+          "bytes": 131072,
+          "sha256": "8b3973386702599948d446b96561d55932cc0ee33cbe1505a9573b1b3ec2e6e3"
+        },
+        {
+          "path": "download-parts/certificate-records-1d8d293b2fe7-022.bin",
+          "bytes": 6441,
+          "sha256": "0bb04e5155e45bdc4898157de98217b04f8ebab6b6774a86517c5a8b3a7c5c5d"
+        }
+      ]
+    },
+    "integer-records": {
+      "filename": "study_results.json",
+      "title": "Exact integer-congruence proof records",
+      "mime": "application/json",
+      "bytes": 710941,
+      "sha256": "fd85735eecebe085061a374a33f76ffdce877a2e2c1ef3d280a048759a1bb224",
+      "parts": [
+        {
+          "path": "download-parts/integer-records-fd85735eeceb-000.bin",
+          "bytes": 131072,
+          "sha256": "6917da391b22528e91b4dc46e32c337398fd2fe1de1571f169f4e1bdd9f93880"
+        },
+        {
+          "path": "download-parts/integer-records-fd85735eeceb-001.bin",
+          "bytes": 131072,
+          "sha256": "e01ee268a6bf3e7acf5a5450f89e509ff7fc83ac498fbc9cd864f73ae6a51df1"
+        },
+        {
+          "path": "download-parts/integer-records-fd85735eeceb-002.bin",
+          "bytes": 131072,
+          "sha256": "8adeb97f6935a8e43102f082fedc5326f87b7ccfb06a416a6272dda5b665d052"
+        },
+        {
+          "path": "download-parts/integer-records-fd85735eeceb-003.bin",
+          "bytes": 131072,
+          "sha256": "da7de629c6c54a288b7bf0c52f37af4f35cf6e030b7808d8b12a2a31a6f44cec"
+        },
+        {
+          "path": "download-parts/integer-records-fd85735eeceb-004.bin",
+          "bytes": 131072,
+          "sha256": "7b6d72b4d353cbb5399bf73f9815b311869571f3bbca4c540bcb899eef021a71"
+        },
+        {
+          "path": "download-parts/integer-records-fd85735eeceb-005.bin",
+          "bytes": 55581,
+          "sha256": "c266b895e2ad04d85b258118ba1c2492e9a2eb3e5ace64c84b08174ff869fc73"
         }
       ]
     }

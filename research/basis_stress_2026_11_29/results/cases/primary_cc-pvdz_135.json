@@ -1,0 +1,263 @@
+{
+  "angle_degree": 135,
+  "basis": "cc-pvdz",
+  "case_id": "primary_cc-pvdz_135",
+  "completed": true,
+  "components": [
+    {
+      "name": "RHF",
+      "wall_seconds": 0.13667475600004764
+    },
+    {
+      "name": "CCSD",
+      "wall_seconds": 0.6767442340000116
+    },
+    {
+      "name": "triples",
+      "wall_seconds": 0.12127249800005302
+    },
+    {
+      "name": "PBE",
+      "wall_seconds": 4.947578967000027
+    },
+    {
+      "name": "PBE0",
+      "wall_seconds": 4.170991545999982
+    },
+    {
+      "name": "B3LYP",
+      "wall_seconds": 4.124342401000035
+    }
+  ],
+  "phase": "primary",
+  "records": [
+    {
+      "HOMO_LUMO_gap_hartree": 0.6516046741979759,
+      "angle_degree": 135,
+      "attempts": [
+        {
+          "converged": true,
+          "cycles": 12,
+          "energy_hartree": -150.78364917750977,
+          "guess": "minao",
+          "wall_seconds": 0.04168902099991101
+        },
+        {
+          "converged": true,
+          "cycles": 12,
+          "energy_hartree": -150.7836491775101,
+          "guess": "atom",
+          "wall_seconds": 0.041327858000045126
+        }
+      ],
+      "basis": "cc-pvdz",
+      "case_id": "primary_cc-pvdz_135",
+      "converged": true,
+      "electrons": 18,
+      "energy_hartree": -150.7836491775101,
+      "geometry_id": "H2O2_sto3g_phi135p00",
+      "grid_level": null,
+      "grid_points": null,
+      "log": "logs/primary_cc-pvdz_135.log",
+      "method": "RHF",
+      "nao": 38,
+      "nuclear_coordinates_sha256": "f2bcca9463e3285b8cb4080ad351e03effdb57c73eb2698c7a00af64e6bf8a82",
+      "phase": "primary",
+      "stability": {
+        "external": true,
+        "internal": true,
+        "internal_follow_attempts": 0,
+        "status": "checked"
+      },
+      "stability_wall_seconds": 0.05344718800006376,
+      "wall_seconds": 0.13667475600004764
+    },
+    {
+      "angle_degree": 135,
+      "attempts": [
+        {
+          "converged": true,
+          "correlation_energy_hartree": -0.40448194547019123,
+          "iterations": 14,
+          "wall_seconds": 0.6767428269999982
+        }
+      ],
+      "basis": "cc-pvdz",
+      "case_id": "primary_cc-pvdz_135",
+      "converged": true,
+      "correlation_energy_hartree": -0.40448194547019123,
+      "dependency_RHF_wall_seconds": 0.13667475600004764,
+      "diagnostics": {
+        "D1": 0.022410293205428256,
+        "T1": 0.008276066671858987,
+        "max_abs_t1": 0.015112312693374985,
+        "max_abs_t2": 0.04553938317664066,
+        "warning": false
+      },
+      "electrons": 18,
+      "energy_hartree": -151.1881311229803,
+      "geometry_id": "H2O2_sto3g_phi135p00",
+      "log": "logs/primary_cc-pvdz_135.log",
+      "method": "CCSD",
+      "nao": 38,
+      "nuclear_coordinates_sha256": "f2bcca9463e3285b8cb4080ad351e03effdb57c73eb2698c7a00af64e6bf8a82",
+      "phase": "primary",
+      "wall_seconds": 0.6767442340000116
+    },
+    {
+      "RHF_stability": {
+        "external": true,
+        "internal": true,
+        "internal_follow_attempts": 0,
+        "status": "checked"
+      },
+      "angle_degree": 135,
+      "basis": "cc-pvdz",
+      "case_id": "primary_cc-pvdz_135",
+      "converged": true,
+      "diagnostics": {
+        "D1": 0.022410293205428256,
+        "T1": 0.008276066671858987,
+        "max_abs_t1": 0.015112312693374985,
+        "max_abs_t2": 0.04553938317664066,
+        "warning": false
+      },
+      "electrons": 18,
+      "energy_hartree": -151.19735243084102,
+      "geometry_id": "H2O2_sto3g_phi135p00",
+      "log": "logs/primary_cc-pvdz_135.log",
+      "method": "CCSD(T)",
+      "nao": 38,
+      "nuclear_coordinates_sha256": "f2bcca9463e3285b8cb4080ad351e03effdb57c73eb2698c7a00af64e6bf8a82",
+      "phase": "primary",
+      "reference_workflow_wall_seconds": 0.9346914880001123,
+      "triples_correction_hartree": -0.009221307860710116,
+      "wall_scope": "triples step only; total reference workflow includes unique RHF and CCSD components",
+      "wall_seconds": 0.12127249800005302
+    },
+    {
+      "HOMO_LUMO_gap_hartree": 0.1761472885418227,
+      "angle_degree": 135,
+      "attempts": [
+        {
+          "converged": true,
+          "cycles": 11,
+          "energy_hartree": -151.3953915630513,
+          "guess": "minao",
+          "wall_seconds": 0.7439868179999394
+        },
+        {
+          "converged": true,
+          "cycles": 11,
+          "energy_hartree": -151.39539156305128,
+          "guess": "atom",
+          "wall_seconds": 0.722795180999924
+        }
+      ],
+      "basis": "cc-pvdz",
+      "case_id": "primary_cc-pvdz_135",
+      "converged": true,
+      "electrons": 18,
+      "energy_hartree": -151.3953915630513,
+      "geometry_id": "H2O2_sto3g_phi135p00",
+      "grid_level": 4,
+      "grid_points": 87936,
+      "log": "logs/primary_cc-pvdz_135.log",
+      "method": "PBE",
+      "nao": 38,
+      "nuclear_coordinates_sha256": "f2bcca9463e3285b8cb4080ad351e03effdb57c73eb2698c7a00af64e6bf8a82",
+      "phase": "primary",
+      "stability": {
+        "external": true,
+        "internal": true,
+        "internal_follow_attempts": 0,
+        "status": "checked"
+      },
+      "stability_wall_seconds": 3.480293311999958,
+      "wall_seconds": 4.947578967000027
+    },
+    {
+      "HOMO_LUMO_gap_hartree": 0.30659456641158567,
+      "angle_degree": 135,
+      "attempts": [
+        {
+          "converged": true,
+          "cycles": 11,
+          "energy_hartree": -151.39128705215617,
+          "guess": "minao",
+          "wall_seconds": 0.7265070569999352
+        },
+        {
+          "converged": true,
+          "cycles": 11,
+          "energy_hartree": -151.39128705215646,
+          "guess": "atom",
+          "wall_seconds": 0.7138198170000578
+        }
+      ],
+      "basis": "cc-pvdz",
+      "case_id": "primary_cc-pvdz_135",
+      "converged": true,
+      "electrons": 18,
+      "energy_hartree": -151.39128705215646,
+      "geometry_id": "H2O2_sto3g_phi135p00",
+      "grid_level": 4,
+      "grid_points": 87936,
+      "log": "logs/primary_cc-pvdz_135.log",
+      "method": "PBE0",
+      "nao": 38,
+      "nuclear_coordinates_sha256": "f2bcca9463e3285b8cb4080ad351e03effdb57c73eb2698c7a00af64e6bf8a82",
+      "phase": "primary",
+      "stability": {
+        "external": true,
+        "internal": true,
+        "internal_follow_attempts": 0,
+        "status": "checked"
+      },
+      "stability_wall_seconds": 2.730235632000017,
+      "wall_seconds": 4.170991545999982
+    },
+    {
+      "HOMO_LUMO_gap_hartree": 0.2790275232220414,
+      "angle_degree": 135,
+      "attempts": [
+        {
+          "converged": true,
+          "cycles": 11,
+          "energy_hartree": -151.5503608191087,
+          "guess": "minao",
+          "wall_seconds": 0.6833425289999013
+        },
+        {
+          "converged": true,
+          "cycles": 11,
+          "energy_hartree": -151.5503608191086,
+          "guess": "atom",
+          "wall_seconds": 0.6943075940000654
+        }
+      ],
+      "basis": "cc-pvdz",
+      "case_id": "primary_cc-pvdz_135",
+      "converged": true,
+      "electrons": 18,
+      "energy_hartree": -151.5503608191087,
+      "geometry_id": "H2O2_sto3g_phi135p00",
+      "grid_level": 4,
+      "grid_points": 87936,
+      "log": "logs/primary_cc-pvdz_135.log",
+      "method": "B3LYP",
+      "nao": 38,
+      "nuclear_coordinates_sha256": "f2bcca9463e3285b8cb4080ad351e03effdb57c73eb2698c7a00af64e6bf8a82",
+      "phase": "primary",
+      "stability": {
+        "external": true,
+        "internal": true,
+        "internal_follow_attempts": 0,
+        "status": "checked"
+      },
+      "stability_wall_seconds": 2.746374418000073,
+      "wall_seconds": 4.124342401000035
+    }
+  ],
+  "total_wall_seconds": 14.186605299999997
+}

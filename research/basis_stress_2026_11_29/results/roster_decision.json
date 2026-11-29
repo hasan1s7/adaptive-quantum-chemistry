@@ -1,0 +1,23 @@
+{
+  "TZ_angles_degree": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135,
+    150,
+    165,
+    180
+  ],
+  "decision_utc": "2026-11-29T18:09:28.203164+00:00",
+  "elapsed_before_TZ_seconds": 283.35321658099997,
+  "feasibility_case_wall_seconds": 85.190469957,
+  "max_feasibility_DFT_wall_seconds": 34.06416604899994,
+  "rule_uses": "Only elapsed execution times, never computed energies or screening outcomes",
+  "selected_branch": "full13"
+}

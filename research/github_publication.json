@@ -1,0 +1,19 @@
+{
+  "repository": "hasan1s7/adaptive-quantum-chemistry",
+  "branch": "research/blindspot-lab-2026-11-28",
+  "base_commit": "16bd708bacd656ce3b04a763818db46dfddffbc5",
+  "final_commit": "ab79921423cf7cf73455b0f240bac69c14c3d097",
+  "final_tree": "6585c476ce1575d13db31969dd87b50d456a24d6",
+  "files_added": 12,
+  "branch_head_verified": true,
+  "changes_outside_research_blindspot_lab": 0,
+  "archive_git_blob_hashes_verified": {
+    "results/dashboard_results.json.gz": "ae1b492db40ecdc7f4f06aaea3441485d3a25791",
+    "results_25meV_superseded/dashboard_results.json.gz": "848c7027a8c58e84aff7f987097ca3b4e23eeba5",
+    "README.md": "5b82323b2e7a73ba64a6529b04e755aa10332ea4",
+    "archive_manifest.json": "cf7949ed878d792cb5bf904dec2c12855ce1deb6"
+  },
+  "final_results_uncompressed_sha256": "2062065eb6e360ac007b78c75f410a5314ceadbed5604049bf86446669390192",
+  "superseded_results_uncompressed_sha256": "00b0b10ffc01ad41a8bfc367149f4c80335272f028532876e8fe85d5af28c6e9",
+  "uncertain_large_raw_file_write_reconciled": "404 before compressed commit; no raw JSON in final verified tree"
+}

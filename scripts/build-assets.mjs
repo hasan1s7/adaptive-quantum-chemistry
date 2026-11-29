@@ -26,6 +26,25 @@ function replaceOnce(bytes,before,after){
 }
 const app=emit('app.js');
 emit('styles.css');
+// Pin the new research interface and its records to one immutable release.
+// A cached script must never fetch a newer scientific record at a stable URL.
+if(fs.existsSync(path.join(dist,'decision-study.js'))){
+  if(!fs.existsSync(path.join(dist,'decision-study-data.json')))throw new Error('Research page build requires dist/decision-study-data.json.');
+  const source='decision-study-data.json',bytes=fs.readFileSync(path.join(dist,source));
+  const partSize=131072,parts=[];
+  for(let offset=0,index=0;offset<bytes.length;offset+=partSize,index++){
+    const part=bytes.subarray(offset,offset+partSize),sha=sha256(part);
+    const filename=`decision-study-data.part-${String(index).padStart(3,'0')}.${sha.slice(0,16)}.bin`;
+    fs.writeFileSync(path.join(dist,filename),part);
+    parts.push({path:filename,bytes:part.length,sha256:sha});
+  }
+  const descriptor={schema_version:1,format:'erkidu-scientific-records-chunks',filename:source,bytes:bytes.length,sha256:sha256(bytes),parts};
+  fs.writeFileSync(path.join(dist,'decision-study-data.manifest.json'),JSON.stringify(descriptor,null,2)+'\n');
+  const researchData=emit('decision-study-data.manifest.json');
+  archives[source]={request:researchData,bytes:bytes.length,sha256:descriptor.sha256,parts};
+  emit('decision-study.css');
+  emit('decision-study.js',bytes=>replaceOnce(bytes,"const DATA_URL = 'decision-study-data.json';",`const DATA_URL = '${researchData}';`));
+}
 emit('research-loader.js',bytes=>{
   let output=replaceOnce(bytes,"script.src = 'app.js';",`script.src = '${app}';`);
   for(const source of ['lab-data.json.gz','research-results.json.gz','electronic-study.json.gz']){

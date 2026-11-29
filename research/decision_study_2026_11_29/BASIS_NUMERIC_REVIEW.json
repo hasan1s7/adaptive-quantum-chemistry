@@ -1,0 +1,3320 @@
+{
+  "reviewed_utc": "2026-11-29T18:28:43.519887+00:00",
+  "methodology": "Independent Decimal arithmetic from per-case and archived energies, calculated before loading analyzer tables. No quantum calculations; no analyzer functions imported.",
+  "tolerance_for_display_numeric_comparisons_kcal_mol": 2e-08,
+  "rule_boundary_tolerance_kcal_mol": 1e-09,
+  "hartree_to_kcal_mol": 627.5094740628974,
+  "conversion_note": "Uses the frozen run's recorded SciPy-constant conversion. An initial nominal conversion of 627.5094740631 differed by 3.23e-13 relatively and changed no decision; the exact metadata mismatch was reconciled before final review.",
+  "artifact_sha256": {
+    "review_script": "940c06a2ad683d680c7af2e5cb586223fad98cd53fd7f9ef318e1cf9deba0be0",
+    "protocol": "15e63bd956e22189c1270db6510917bc29e4359655ce3c05e44d84e4db35914e",
+    "archived_parent": "3779bf115393f317370136b7faca8ef12a7a2b6979a0c8a50d94fafab19fe5cd",
+    "raw_results": "f9b9acd1b986b4e4705a29dc790c142d241c3902330744074a8d13c3ea95f3fc",
+    "analysis": "787f267377d06fa501b715546f3d274d6d0905768fe7ae6c135ea07557f3e052"
+  },
+  "new_primary_method_energy_entries": 195,
+  "geometry_basis_cases": 39,
+  "complete_rosters": {
+    "sto-3g": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75,
+      90,
+      105,
+      120,
+      135,
+      150,
+      165,
+      180
+    ],
+    "cc-pvdz": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75,
+      90,
+      105,
+      120,
+      135,
+      150,
+      165,
+      180
+    ],
+    "cc-pvtz": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75,
+      90,
+      105,
+      120,
+      135,
+      150,
+      165,
+      180
+    ]
+  },
+  "curve_summaries": [
+    {
+      "basis": "sto-3g",
+      "reference_method": "FCI",
+      "sampled_minimum_angles_deg": [
+        180
+      ],
+      "reference_0_minus_90_kcal_mol": 7.795556538414952,
+      "dft_0_minus_90_kcal_mol": {
+        "PBE": 8.555664350380201,
+        "PBE0": 8.41310446151847,
+        "B3LYP": 8.460096396447227
+      },
+      "envelope_low_kcal_mol": 8.41310446151847,
+      "envelope_high_kcal_mol": 8.555664350380201,
+      "envelope_width_kcal_mol": 0.142559888861731,
+      "envelope_miss_kcal_mol": 0.6175479231035189,
+      "skew_minus_trans_kcal_mol": 0.06075382679957697
+    },
+    {
+      "basis": "sto-3g",
+      "reference_method": "CCSD(T)",
+      "sampled_minimum_angles_deg": [
+        180
+      ],
+      "reference_0_minus_90_kcal_mol": 7.796384340278606,
+      "dft_0_minus_90_kcal_mol": {
+        "PBE": 8.555664350380201,
+        "PBE0": 8.41310446151847,
+        "B3LYP": 8.460096396447227
+      },
+      "envelope_low_kcal_mol": 8.41310446151847,
+      "envelope_high_kcal_mol": 8.555664350380201,
+      "envelope_width_kcal_mol": 0.142559888861731,
+      "envelope_miss_kcal_mol": 0.6167201212398654,
+      "skew_minus_trans_kcal_mol": 0.06348749311481865
+    },
+    {
+      "basis": "cc-pvdz",
+      "reference_method": "CCSD(T)",
+      "sampled_minimum_angles_deg": [
+        120
+      ],
+      "reference_0_minus_90_kcal_mol": 8.142651031369718,
+      "dft_0_minus_90_kcal_mol": {
+        "PBE": 8.164989374715276,
+        "PBE0": 8.182706670547912,
+        "B3LYP": 8.20737071089804
+      },
+      "envelope_low_kcal_mol": 8.164989374715276,
+      "envelope_high_kcal_mol": 8.20737071089804,
+      "envelope_width_kcal_mol": 0.04238133618276368,
+      "envelope_miss_kcal_mol": 0.022338343345557895,
+      "skew_minus_trans_kcal_mol": -0.9807372498380333
+    },
+    {
+      "basis": "cc-pvtz",
+      "reference_method": "CCSD(T)",
+      "sampled_minimum_angles_deg": [
+        120
+      ],
+      "reference_0_minus_90_kcal_mol": 7.877836616603195,
+      "dft_0_minus_90_kcal_mol": {
+        "PBE": 8.028751320449096,
+        "PBE0": 8.009740730100456,
+        "B3LYP": 8.086610795128342
+      },
+      "envelope_low_kcal_mol": 8.009740730100456,
+      "envelope_high_kcal_mol": 8.086610795128342,
+      "envelope_width_kcal_mol": 0.07687006502788687,
+      "envelope_miss_kcal_mol": 0.13190411349726053,
+      "skew_minus_trans_kcal_mol": -1.2144941921268315
+    }
+  ],
+  "sto_bridge_max_anchored_error_kcal_mol": 0.007379194052063166,
+  "policy_checks": [
+    {
+      "source_basis": "sto-3g",
+      "reference_basis": "sto-3g",
+      "reference_method": "FCI",
+      "comparison": "same_basis",
+      "delta_kcal_mol": 0.1,
+      "policy": "Union of three delta windows",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        135,
+        150,
+        165,
+        180
+      ],
+      "retained_angles_deg": [
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": null,
+      "comparable_current_run_cost": false,
+      "competitive_omission_evidence": []
+    },
+    {
+      "source_basis": "sto-3g",
+      "reference_basis": "sto-3g",
+      "reference_method": "FCI",
+      "comparison": "same_basis",
+      "delta_kcal_mol": 0.1,
+      "policy": "Unanimous dominance",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        135,
+        150,
+        165,
+        180
+      ],
+      "retained_angles_deg": [
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": {
+        "0": [
+          15,
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "15": [
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "30": [
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "45": [
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "60": [
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "75": [
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "90": [
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "105": [
+          120,
+          135,
+          150
+        ]
+      },
+      "comparable_current_run_cost": false,
+      "competitive_omission_evidence": []
+    },
+    {
+      "source_basis": "sto-3g",
+      "reference_basis": "sto-3g",
+      "reference_method": "FCI",
+      "comparison": "same_basis",
+      "delta_kcal_mol": 0.5,
+      "policy": "Union of three delta windows",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "retained_angles_deg": [
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": null,
+      "comparable_current_run_cost": false,
+      "competitive_omission_evidence": []
+    },
+    {
+      "source_basis": "sto-3g",
+      "reference_basis": "sto-3g",
+      "reference_method": "FCI",
+      "comparison": "same_basis",
+      "delta_kcal_mol": 0.5,
+      "policy": "Unanimous dominance",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "retained_angles_deg": [
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": {
+        "0": [
+          15,
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "15": [
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "30": [
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "45": [
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "60": [
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "75": [
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "90": [
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ]
+      },
+      "comparable_current_run_cost": false,
+      "competitive_omission_evidence": []
+    },
+    {
+      "source_basis": "sto-3g",
+      "reference_basis": "sto-3g",
+      "reference_method": "FCI",
+      "comparison": "same_basis",
+      "delta_kcal_mol": 1.0,
+      "policy": "Union of three delta windows",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "retained_angles_deg": [
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": null,
+      "comparable_current_run_cost": false,
+      "competitive_omission_evidence": []
+    },
+    {
+      "source_basis": "sto-3g",
+      "reference_basis": "sto-3g",
+      "reference_method": "FCI",
+      "comparison": "same_basis",
+      "delta_kcal_mol": 1.0,
+      "policy": "Unanimous dominance",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "retained_angles_deg": [
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": {
+        "0": [
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "15": [
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "30": [
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "45": [
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "60": [
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "75": [
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ]
+      },
+      "comparable_current_run_cost": false,
+      "competitive_omission_evidence": []
+    },
+    {
+      "source_basis": "sto-3g",
+      "reference_basis": "sto-3g",
+      "reference_method": "CCSD(T)",
+      "comparison": "same_basis",
+      "delta_kcal_mol": 0.1,
+      "policy": "Union of three delta windows",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        135,
+        150,
+        165,
+        180
+      ],
+      "retained_angles_deg": [
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": null,
+      "comparable_current_run_cost": false,
+      "competitive_omission_evidence": []
+    },
+    {
+      "source_basis": "sto-3g",
+      "reference_basis": "sto-3g",
+      "reference_method": "CCSD(T)",
+      "comparison": "same_basis",
+      "delta_kcal_mol": 0.1,
+      "policy": "Unanimous dominance",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        135,
+        150,
+        165,
+        180
+      ],
+      "retained_angles_deg": [
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": {
+        "0": [
+          15,
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "15": [
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "30": [
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "45": [
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "60": [
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "75": [
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "90": [
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "105": [
+          120,
+          135,
+          150
+        ]
+      },
+      "comparable_current_run_cost": false,
+      "competitive_omission_evidence": []
+    },
+    {
+      "source_basis": "sto-3g",
+      "reference_basis": "sto-3g",
+      "reference_method": "CCSD(T)",
+      "comparison": "same_basis",
+      "delta_kcal_mol": 0.5,
+      "policy": "Union of three delta windows",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "retained_angles_deg": [
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": null,
+      "comparable_current_run_cost": false,
+      "competitive_omission_evidence": []
+    },
+    {
+      "source_basis": "sto-3g",
+      "reference_basis": "sto-3g",
+      "reference_method": "CCSD(T)",
+      "comparison": "same_basis",
+      "delta_kcal_mol": 0.5,
+      "policy": "Unanimous dominance",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "retained_angles_deg": [
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": {
+        "0": [
+          15,
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "15": [
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "30": [
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "45": [
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "60": [
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "75": [
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "90": [
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ]
+      },
+      "comparable_current_run_cost": false,
+      "competitive_omission_evidence": []
+    },
+    {
+      "source_basis": "sto-3g",
+      "reference_basis": "sto-3g",
+      "reference_method": "CCSD(T)",
+      "comparison": "same_basis",
+      "delta_kcal_mol": 1.0,
+      "policy": "Union of three delta windows",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "retained_angles_deg": [
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": null,
+      "comparable_current_run_cost": false,
+      "competitive_omission_evidence": []
+    },
+    {
+      "source_basis": "sto-3g",
+      "reference_basis": "sto-3g",
+      "reference_method": "CCSD(T)",
+      "comparison": "same_basis",
+      "delta_kcal_mol": 1.0,
+      "policy": "Unanimous dominance",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "retained_angles_deg": [
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": {
+        "0": [
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "15": [
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "30": [
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "45": [
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "60": [
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "75": [
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ]
+      },
+      "comparable_current_run_cost": false,
+      "competitive_omission_evidence": []
+    },
+    {
+      "source_basis": "sto-3g",
+      "reference_basis": "cc-pvtz",
+      "reference_method": "CCSD(T)",
+      "comparison": "cross_basis",
+      "delta_kcal_mol": 0.1,
+      "policy": "Union of three delta windows",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        105,
+        120
+      ],
+      "retained_angles_deg": [
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "omitted_competitive_angles_deg": [
+        105
+      ],
+      "complete_set_retained": false,
+      "domination_witnesses": null,
+      "comparable_current_run_cost": false,
+      "competitive_omission_evidence": [
+        {
+          "angle_deg": 105,
+          "reference_excess_above_minimum_kcal_mol": 0.00848918695130304,
+          "source_own_minimum_gaps_kcal_mol": {
+            "PBE": 0.1949780687258587,
+            "PBE0": 0.3654350267479993,
+            "B3LYP": 0.3406428618272121
+          },
+          "common_dominating_angle_deg": 120,
+          "source_energy_advantages_over_witness_kcal_mol": {
+            "PBE": 0.19047959912695336,
+            "PBE0": 0.2690455741585364,
+            "B3LYP": 0.25965250248049
+          }
+        }
+      ]
+    },
+    {
+      "source_basis": "sto-3g",
+      "reference_basis": "cc-pvtz",
+      "reference_method": "CCSD(T)",
+      "comparison": "cross_basis",
+      "delta_kcal_mol": 0.1,
+      "policy": "Unanimous dominance",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        105,
+        120
+      ],
+      "retained_angles_deg": [
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "omitted_competitive_angles_deg": [
+        105
+      ],
+      "complete_set_retained": false,
+      "domination_witnesses": {
+        "0": [
+          15,
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "15": [
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "30": [
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "45": [
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "60": [
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "75": [
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "90": [
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "105": [
+          120,
+          135,
+          150
+        ]
+      },
+      "comparable_current_run_cost": false,
+      "competitive_omission_evidence": [
+        {
+          "angle_deg": 105,
+          "reference_excess_above_minimum_kcal_mol": 0.00848918695130304,
+          "source_own_minimum_gaps_kcal_mol": {
+            "PBE": 0.1949780687258587,
+            "PBE0": 0.3654350267479993,
+            "B3LYP": 0.3406428618272121
+          },
+          "common_dominating_angle_deg": 120,
+          "source_energy_advantages_over_witness_kcal_mol": {
+            "PBE": 0.19047959912695336,
+            "PBE0": 0.2690455741585364,
+            "B3LYP": 0.25965250248049
+          }
+        }
+      ]
+    },
+    {
+      "source_basis": "sto-3g",
+      "reference_basis": "cc-pvtz",
+      "reference_method": "CCSD(T)",
+      "comparison": "cross_basis",
+      "delta_kcal_mol": 0.5,
+      "policy": "Union of three delta windows",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        90,
+        105,
+        120,
+        135
+      ],
+      "retained_angles_deg": [
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "omitted_competitive_angles_deg": [
+        90
+      ],
+      "complete_set_retained": false,
+      "domination_witnesses": null,
+      "comparable_current_run_cost": false,
+      "competitive_omission_evidence": [
+        {
+          "angle_deg": 90,
+          "reference_excess_above_minimum_kcal_mol": 0.4598586080185724,
+          "source_own_minimum_gaps_kcal_mol": {
+            "PBE": 0.7104716473122547,
+            "PBE0": 0.9384106886435059,
+            "B3LYP": 0.9056698802596764
+          },
+          "common_dominating_angle_deg": 105,
+          "source_energy_advantages_over_witness_kcal_mol": {
+            "PBE": 0.515493578586396,
+            "PBE0": 0.5729756618955065,
+            "B3LYP": 0.5650270184324644
+          }
+        }
+      ]
+    },
+    {
+      "source_basis": "sto-3g",
+      "reference_basis": "cc-pvtz",
+      "reference_method": "CCSD(T)",
+      "comparison": "cross_basis",
+      "delta_kcal_mol": 0.5,
+      "policy": "Unanimous dominance",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        90,
+        105,
+        120,
+        135
+      ],
+      "retained_angles_deg": [
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "omitted_competitive_angles_deg": [
+        90
+      ],
+      "complete_set_retained": false,
+      "domination_witnesses": {
+        "0": [
+          15,
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "15": [
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "30": [
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "45": [
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "60": [
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "75": [
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "90": [
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ]
+      },
+      "comparable_current_run_cost": false,
+      "competitive_omission_evidence": [
+        {
+          "angle_deg": 90,
+          "reference_excess_above_minimum_kcal_mol": 0.4598586080185724,
+          "source_own_minimum_gaps_kcal_mol": {
+            "PBE": 0.7104716473122547,
+            "PBE0": 0.9384106886435059,
+            "B3LYP": 0.9056698802596764
+          },
+          "common_dominating_angle_deg": 105,
+          "source_energy_advantages_over_witness_kcal_mol": {
+            "PBE": 0.515493578586396,
+            "PBE0": 0.5729756618955065,
+            "B3LYP": 0.5650270184324644
+          }
+        }
+      ]
+    },
+    {
+      "source_basis": "sto-3g",
+      "reference_basis": "cc-pvtz",
+      "reference_method": "CCSD(T)",
+      "comparison": "cross_basis",
+      "delta_kcal_mol": 1.0,
+      "policy": "Union of three delta windows",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        90,
+        105,
+        120,
+        135,
+        150
+      ],
+      "retained_angles_deg": [
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": null,
+      "comparable_current_run_cost": false,
+      "competitive_omission_evidence": []
+    },
+    {
+      "source_basis": "sto-3g",
+      "reference_basis": "cc-pvtz",
+      "reference_method": "CCSD(T)",
+      "comparison": "cross_basis",
+      "delta_kcal_mol": 1.0,
+      "policy": "Unanimous dominance",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        90,
+        105,
+        120,
+        135,
+        150
+      ],
+      "retained_angles_deg": [
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": {
+        "0": [
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "15": [
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "30": [
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "45": [
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "60": [
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "75": [
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ]
+      },
+      "comparable_current_run_cost": false,
+      "competitive_omission_evidence": []
+    },
+    {
+      "source_basis": "cc-pvdz",
+      "reference_basis": "cc-pvdz",
+      "reference_method": "CCSD(T)",
+      "comparison": "same_basis",
+      "delta_kcal_mol": 0.1,
+      "policy": "Union of three delta windows",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        105,
+        120
+      ],
+      "retained_angles_deg": [
+        105,
+        120
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": null,
+      "comparable_current_run_cost": true,
+      "approximation_wall_seconds": 182.53335221499992,
+      "retained_reference_workflow_seconds": 1.9192538909999257,
+      "full_reference_baseline_seconds": 12.749796165999896,
+      "competitive_omission_evidence": [],
+      "observed_policy_overhead_seconds": 6.2629999320051866e-06,
+      "reconciled_total_component_replay_seconds": 184.45261236899978,
+      "reconciled_ratio_to_full_reference": 14.467102843642534
+    },
+    {
+      "source_basis": "cc-pvdz",
+      "reference_basis": "cc-pvdz",
+      "reference_method": "CCSD(T)",
+      "comparison": "same_basis",
+      "delta_kcal_mol": 0.1,
+      "policy": "Unanimous dominance",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        105,
+        120
+      ],
+      "retained_angles_deg": [
+        105,
+        120
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": {
+        "0": [
+          15,
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "15": [
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "30": [
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "45": [
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "60": [
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "75": [
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "90": [
+          105,
+          120,
+          135
+        ],
+        "135": [
+          120
+        ],
+        "150": [
+          105,
+          120,
+          135
+        ],
+        "165": [
+          105,
+          120,
+          135,
+          150
+        ],
+        "180": [
+          90,
+          105,
+          120,
+          135,
+          150
+        ]
+      },
+      "comparable_current_run_cost": true,
+      "approximation_wall_seconds": 182.53335221499992,
+      "retained_reference_workflow_seconds": 1.9192538909999257,
+      "full_reference_baseline_seconds": 12.749796165999896,
+      "competitive_omission_evidence": [],
+      "observed_policy_overhead_seconds": 6.067200001780293e-05,
+      "reconciled_total_component_replay_seconds": 184.45266677799987,
+      "reconciled_ratio_to_full_reference": 14.467107111083314
+    },
+    {
+      "source_basis": "cc-pvdz",
+      "reference_basis": "cc-pvdz",
+      "reference_method": "CCSD(T)",
+      "comparison": "same_basis",
+      "delta_kcal_mol": 0.5,
+      "policy": "Union of three delta windows",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        105,
+        120,
+        135
+      ],
+      "retained_angles_deg": [
+        105,
+        120,
+        135,
+        150
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": null,
+      "comparable_current_run_cost": true,
+      "approximation_wall_seconds": 182.53335221499992,
+      "retained_reference_workflow_seconds": 3.856286705999878,
+      "full_reference_baseline_seconds": 12.749796165999896,
+      "competitive_omission_evidence": [],
+      "observed_policy_overhead_seconds": 6.432999953176477e-06,
+      "reconciled_total_component_replay_seconds": 186.38964535399975,
+      "reconciled_ratio_to_full_reference": 14.619029428176136
+    },
+    {
+      "source_basis": "cc-pvdz",
+      "reference_basis": "cc-pvdz",
+      "reference_method": "CCSD(T)",
+      "comparison": "same_basis",
+      "delta_kcal_mol": 0.5,
+      "policy": "Unanimous dominance",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        105,
+        120,
+        135
+      ],
+      "retained_angles_deg": [
+        105,
+        120,
+        135,
+        150
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": {
+        "0": [
+          15,
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "15": [
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "30": [
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "45": [
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "60": [
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "75": [
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "90": [
+          105,
+          120
+        ],
+        "165": [
+          105,
+          120,
+          135
+        ],
+        "180": [
+          105,
+          120,
+          135
+        ]
+      },
+      "comparable_current_run_cost": true,
+      "approximation_wall_seconds": 182.53335221499992,
+      "retained_reference_workflow_seconds": 3.856286705999878,
+      "full_reference_baseline_seconds": 12.749796165999896,
+      "competitive_omission_evidence": [],
+      "observed_policy_overhead_seconds": 3.9856999819676275e-05,
+      "reconciled_total_component_replay_seconds": 186.38967877799962,
+      "reconciled_ratio_to_full_reference": 14.619032049708231
+    },
+    {
+      "source_basis": "cc-pvdz",
+      "reference_basis": "cc-pvdz",
+      "reference_method": "CCSD(T)",
+      "comparison": "same_basis",
+      "delta_kcal_mol": 1.0,
+      "policy": "Union of three delta windows",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "retained_angles_deg": [
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": null,
+      "comparable_current_run_cost": true,
+      "approximation_wall_seconds": 182.53335221499992,
+      "retained_reference_workflow_seconds": 6.750899161999882,
+      "full_reference_baseline_seconds": 12.749796165999896,
+      "competitive_omission_evidence": [],
+      "observed_policy_overhead_seconds": 7.652000022062566e-06,
+      "reconciled_total_component_replay_seconds": 189.28425902899983,
+      "reconciled_ratio_to_full_reference": 14.846061581264134
+    },
+    {
+      "source_basis": "cc-pvdz",
+      "reference_basis": "cc-pvdz",
+      "reference_method": "CCSD(T)",
+      "comparison": "same_basis",
+      "delta_kcal_mol": 1.0,
+      "policy": "Unanimous dominance",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "retained_angles_deg": [
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": {
+        "0": [
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "15": [
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "30": [
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "45": [
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "60": [
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "75": [
+          90,
+          105,
+          120,
+          135,
+          150
+        ]
+      },
+      "comparable_current_run_cost": true,
+      "approximation_wall_seconds": 182.53335221499992,
+      "retained_reference_workflow_seconds": 6.750899161999882,
+      "full_reference_baseline_seconds": 12.749796165999896,
+      "competitive_omission_evidence": [],
+      "observed_policy_overhead_seconds": 4.6407999889197526e-05,
+      "reconciled_total_component_replay_seconds": 189.2842977849997,
+      "reconciled_ratio_to_full_reference": 14.846064620998995
+    },
+    {
+      "source_basis": "cc-pvdz",
+      "reference_basis": "cc-pvtz",
+      "reference_method": "CCSD(T)",
+      "comparison": "cross_basis",
+      "delta_kcal_mol": 0.1,
+      "policy": "Union of three delta windows",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        105,
+        120
+      ],
+      "retained_angles_deg": [
+        105,
+        120
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": null,
+      "comparable_current_run_cost": true,
+      "approximation_wall_seconds": 182.53335221499992,
+      "retained_reference_workflow_seconds": 20.467399824999802,
+      "full_reference_baseline_seconds": 131.85188598300033,
+      "competitive_omission_evidence": [],
+      "observed_policy_overhead_seconds": 6.471000006058603e-06,
+      "reconciled_total_component_replay_seconds": 203.00075851099973,
+      "reconciled_ratio_to_full_reference": 1.5396120957812665
+    },
+    {
+      "source_basis": "cc-pvdz",
+      "reference_basis": "cc-pvtz",
+      "reference_method": "CCSD(T)",
+      "comparison": "cross_basis",
+      "delta_kcal_mol": 0.1,
+      "policy": "Unanimous dominance",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        105,
+        120
+      ],
+      "retained_angles_deg": [
+        105,
+        120
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": {
+        "0": [
+          15,
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "15": [
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "30": [
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "45": [
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "60": [
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "75": [
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "90": [
+          105,
+          120,
+          135
+        ],
+        "135": [
+          120
+        ],
+        "150": [
+          105,
+          120,
+          135
+        ],
+        "165": [
+          105,
+          120,
+          135,
+          150
+        ],
+        "180": [
+          90,
+          105,
+          120,
+          135,
+          150
+        ]
+      },
+      "comparable_current_run_cost": true,
+      "approximation_wall_seconds": 182.53335221499992,
+      "retained_reference_workflow_seconds": 20.467399824999802,
+      "full_reference_baseline_seconds": 131.85188598300033,
+      "competitive_omission_evidence": [],
+      "observed_policy_overhead_seconds": 3.856099988297501e-05,
+      "reconciled_total_component_replay_seconds": 203.0007906009996,
+      "reconciled_ratio_to_full_reference": 1.539612339160416
+    },
+    {
+      "source_basis": "cc-pvdz",
+      "reference_basis": "cc-pvtz",
+      "reference_method": "CCSD(T)",
+      "comparison": "cross_basis",
+      "delta_kcal_mol": 0.5,
+      "policy": "Union of three delta windows",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        90,
+        105,
+        120,
+        135
+      ],
+      "retained_angles_deg": [
+        105,
+        120,
+        135,
+        150
+      ],
+      "omitted_competitive_angles_deg": [
+        90
+      ],
+      "complete_set_retained": false,
+      "domination_witnesses": null,
+      "comparable_current_run_cost": true,
+      "approximation_wall_seconds": 182.53335221499992,
+      "retained_reference_workflow_seconds": 41.30436032900025,
+      "full_reference_baseline_seconds": 131.85188598300033,
+      "competitive_omission_evidence": [
+        {
+          "angle_deg": 90,
+          "reference_excess_above_minimum_kcal_mol": 0.4598586080185724,
+          "source_own_minimum_gaps_kcal_mol": {
+            "PBE": 0.5913392596614067,
+            "PBE0": 0.6709501411047616,
+            "B3LYP": 0.7000916806849116
+          },
+          "common_dominating_angle_deg": 105,
+          "source_energy_advantages_over_witness_kcal_mol": {
+            "PBE": 0.5276296465536969,
+            "PBE0": 0.5635649550363313,
+            "B3LYP": 0.5738296222885233
+          }
+        }
+      ],
+      "observed_policy_overhead_seconds": 6.296999799815239e-06,
+      "reconciled_total_component_replay_seconds": 223.83771884099997,
+      "reconciled_ratio_to_full_reference": 1.6976451809711648
+    },
+    {
+      "source_basis": "cc-pvdz",
+      "reference_basis": "cc-pvtz",
+      "reference_method": "CCSD(T)",
+      "comparison": "cross_basis",
+      "delta_kcal_mol": 0.5,
+      "policy": "Unanimous dominance",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        90,
+        105,
+        120,
+        135
+      ],
+      "retained_angles_deg": [
+        105,
+        120,
+        135,
+        150
+      ],
+      "omitted_competitive_angles_deg": [
+        90
+      ],
+      "complete_set_retained": false,
+      "domination_witnesses": {
+        "0": [
+          15,
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "15": [
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "30": [
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "45": [
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "60": [
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "75": [
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "90": [
+          105,
+          120
+        ],
+        "165": [
+          105,
+          120,
+          135
+        ],
+        "180": [
+          105,
+          120,
+          135
+        ]
+      },
+      "comparable_current_run_cost": true,
+      "approximation_wall_seconds": 182.53335221499992,
+      "retained_reference_workflow_seconds": 41.30436032900025,
+      "full_reference_baseline_seconds": 131.85188598300033,
+      "competitive_omission_evidence": [
+        {
+          "angle_deg": 90,
+          "reference_excess_above_minimum_kcal_mol": 0.4598586080185724,
+          "source_own_minimum_gaps_kcal_mol": {
+            "PBE": 0.5913392596614067,
+            "PBE0": 0.6709501411047616,
+            "B3LYP": 0.7000916806849116
+          },
+          "common_dominating_angle_deg": 105,
+          "source_energy_advantages_over_witness_kcal_mol": {
+            "PBE": 0.5276296465536969,
+            "PBE0": 0.5635649550363313,
+            "B3LYP": 0.5738296222885233
+          }
+        }
+      ],
+      "observed_policy_overhead_seconds": 4.0002999867283506e-05,
+      "reconciled_total_component_replay_seconds": 223.83775254700004,
+      "reconciled_ratio_to_full_reference": 1.6976454366064924
+    },
+    {
+      "source_basis": "cc-pvdz",
+      "reference_basis": "cc-pvtz",
+      "reference_method": "CCSD(T)",
+      "comparison": "cross_basis",
+      "delta_kcal_mol": 1.0,
+      "policy": "Union of three delta windows",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        90,
+        105,
+        120,
+        135,
+        150
+      ],
+      "retained_angles_deg": [
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": null,
+      "comparable_current_run_cost": true,
+      "approximation_wall_seconds": 182.53335221499992,
+      "retained_reference_workflow_seconds": 70.63746927100055,
+      "full_reference_baseline_seconds": 131.85188598300033,
+      "competitive_omission_evidence": [],
+      "observed_policy_overhead_seconds": 6.377000090651563e-06,
+      "reconciled_total_component_replay_seconds": 253.17082786300057,
+      "reconciled_ratio_to_full_reference": 1.920115332257302
+    },
+    {
+      "source_basis": "cc-pvdz",
+      "reference_basis": "cc-pvtz",
+      "reference_method": "CCSD(T)",
+      "comparison": "cross_basis",
+      "delta_kcal_mol": 1.0,
+      "policy": "Unanimous dominance",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        90,
+        105,
+        120,
+        135,
+        150
+      ],
+      "retained_angles_deg": [
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": {
+        "0": [
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "15": [
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "30": [
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "45": [
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "60": [
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "75": [
+          90,
+          105,
+          120,
+          135,
+          150
+        ]
+      },
+      "comparable_current_run_cost": true,
+      "approximation_wall_seconds": 182.53335221499992,
+      "retained_reference_workflow_seconds": 70.63746927100055,
+      "full_reference_baseline_seconds": 131.85188598300033,
+      "competitive_omission_evidence": [],
+      "observed_policy_overhead_seconds": 4.672299996855145e-05,
+      "reconciled_total_component_replay_seconds": 253.17086820900045,
+      "reconciled_ratio_to_full_reference": 1.9201156382521656
+    },
+    {
+      "source_basis": "cc-pvtz",
+      "reference_basis": "cc-pvtz",
+      "reference_method": "CCSD(T)",
+      "comparison": "same_basis",
+      "delta_kcal_mol": 0.1,
+      "policy": "Union of three delta windows",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        105,
+        120
+      ],
+      "retained_angles_deg": [
+        105,
+        120
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": null,
+      "comparable_current_run_cost": true,
+      "approximation_wall_seconds": 902.894751003999,
+      "retained_reference_workflow_seconds": 20.467399824999802,
+      "full_reference_baseline_seconds": 131.85188598300033,
+      "competitive_omission_evidence": [],
+      "observed_policy_overhead_seconds": 6.330999894998968e-06,
+      "reconciled_total_component_replay_seconds": 923.3621571599987,
+      "reconciled_ratio_to_full_reference": 7.003025783636101
+    },
+    {
+      "source_basis": "cc-pvtz",
+      "reference_basis": "cc-pvtz",
+      "reference_method": "CCSD(T)",
+      "comparison": "same_basis",
+      "delta_kcal_mol": 0.1,
+      "policy": "Unanimous dominance",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        105,
+        120
+      ],
+      "retained_angles_deg": [
+        105,
+        120
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": {
+        "0": [
+          15,
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "15": [
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "30": [
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "45": [
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "60": [
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "75": [
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "90": [
+          105,
+          120,
+          135
+        ],
+        "135": [
+          105,
+          120
+        ],
+        "150": [
+          105,
+          120,
+          135
+        ],
+        "165": [
+          90,
+          105,
+          120,
+          135,
+          150
+        ],
+        "180": [
+          90,
+          105,
+          120,
+          135,
+          150,
+          165
+        ]
+      },
+      "comparable_current_run_cost": true,
+      "approximation_wall_seconds": 902.894751003999,
+      "retained_reference_workflow_seconds": 20.467399824999802,
+      "full_reference_baseline_seconds": 131.85188598300033,
+      "competitive_omission_evidence": [],
+      "observed_policy_overhead_seconds": 3.73370000943396e-05,
+      "reconciled_total_component_replay_seconds": 923.3621881659989,
+      "reconciled_ratio_to_full_reference": 7.003026018793906
+    },
+    {
+      "source_basis": "cc-pvtz",
+      "reference_basis": "cc-pvtz",
+      "reference_method": "CCSD(T)",
+      "comparison": "same_basis",
+      "delta_kcal_mol": 0.5,
+      "policy": "Union of three delta windows",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        90,
+        105,
+        120,
+        135
+      ],
+      "retained_angles_deg": [
+        90,
+        105,
+        120,
+        135
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": null,
+      "comparable_current_run_cost": true,
+      "approximation_wall_seconds": 902.894751003999,
+      "retained_reference_workflow_seconds": 41.79201117000025,
+      "full_reference_baseline_seconds": 131.85188598300033,
+      "competitive_omission_evidence": [],
+      "observed_policy_overhead_seconds": 7.118999974409235e-06,
+      "reconciled_total_component_replay_seconds": 944.6867692929992,
+      "reconciled_ratio_to_full_reference": 7.164757350644175
+    },
+    {
+      "source_basis": "cc-pvtz",
+      "reference_basis": "cc-pvtz",
+      "reference_method": "CCSD(T)",
+      "comparison": "same_basis",
+      "delta_kcal_mol": 0.5,
+      "policy": "Unanimous dominance",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        90,
+        105,
+        120,
+        135
+      ],
+      "retained_angles_deg": [
+        90,
+        105,
+        120,
+        135
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": {
+        "0": [
+          15,
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "15": [
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "30": [
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "45": [
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "60": [
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "75": [
+          90,
+          105,
+          120,
+          135,
+          150
+        ],
+        "150": [
+          105,
+          120
+        ],
+        "165": [
+          105,
+          120,
+          135
+        ],
+        "180": [
+          105,
+          120,
+          135
+        ]
+      },
+      "comparable_current_run_cost": true,
+      "approximation_wall_seconds": 902.894751003999,
+      "retained_reference_workflow_seconds": 41.79201117000025,
+      "full_reference_baseline_seconds": 131.85188598300033,
+      "competitive_omission_evidence": [],
+      "observed_policy_overhead_seconds": 7.059800009301398e-05,
+      "reconciled_total_component_replay_seconds": 944.6868327719993,
+      "reconciled_ratio_to_full_reference": 7.164757832085905
+    },
+    {
+      "source_basis": "cc-pvtz",
+      "reference_basis": "cc-pvtz",
+      "reference_method": "CCSD(T)",
+      "comparison": "same_basis",
+      "delta_kcal_mol": 1.0,
+      "policy": "Union of three delta windows",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        90,
+        105,
+        120,
+        135,
+        150
+      ],
+      "retained_angles_deg": [
+        90,
+        105,
+        120,
+        135,
+        150,
+        165
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": null,
+      "comparable_current_run_cost": true,
+      "approximation_wall_seconds": 902.894751003999,
+      "retained_reference_workflow_seconds": 62.74038168400057,
+      "full_reference_baseline_seconds": 131.85188598300033,
+      "competitive_omission_evidence": [],
+      "observed_policy_overhead_seconds": 7.252999921547598e-06,
+      "reconciled_total_component_replay_seconds": 965.6351399409995,
+      "reconciled_ratio_to_full_reference": 7.323635401510289
+    },
+    {
+      "source_basis": "cc-pvtz",
+      "reference_basis": "cc-pvtz",
+      "reference_method": "CCSD(T)",
+      "comparison": "same_basis",
+      "delta_kcal_mol": 1.0,
+      "policy": "Unanimous dominance",
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180
+      ],
+      "competitive_angles_deg": [
+        90,
+        105,
+        120,
+        135,
+        150
+      ],
+      "retained_angles_deg": [
+        90,
+        105,
+        120,
+        135,
+        150,
+        165
+      ],
+      "omitted_competitive_angles_deg": [],
+      "complete_set_retained": true,
+      "domination_witnesses": {
+        "0": [
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "15": [
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "30": [
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "45": [
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "60": [
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ],
+        "75": [
+          90,
+          105,
+          120,
+          135
+        ],
+        "180": [
+          120
+        ]
+      },
+      "comparable_current_run_cost": true,
+      "approximation_wall_seconds": 902.894751003999,
+      "retained_reference_workflow_seconds": 62.74038168400057,
+      "full_reference_baseline_seconds": 131.85188598300033,
+      "competitive_omission_evidence": [],
+      "observed_policy_overhead_seconds": 4.803199999514618e-05,
+      "reconciled_total_component_replay_seconds": 965.6351807199995,
+      "reconciled_ratio_to_full_reference": 7.323635710789142
+    }
+  ],
+  "component_costs": {
+    "sto-3g": {
+      "cases": 13,
+      "three_DFT_seconds": 0,
+      "full_reference_workflow_seconds": 2.6897670270003573,
+      "total_case_wall_seconds": 2.7358620989999736,
+      "wall_outside_named_components_seconds": 0.04609507199961624,
+      "DFT_to_reference_ratio": null
+    },
+    "cc-pvdz": {
+      "cases": 13,
+      "three_DFT_seconds": 182.53335221499992,
+      "full_reference_workflow_seconds": 12.749796165999896,
+      "total_case_wall_seconds": 195.39817055899982,
+      "wall_outside_named_components_seconds": 0.11502217800000485,
+      "DFT_to_reference_ratio": 14.316570228923721
+    },
+    "cc-pvtz": {
+      "cases": 13,
+      "three_DFT_seconds": 902.894751003999,
+      "full_reference_workflow_seconds": 131.85188598300033,
+      "total_case_wall_seconds": 1034.9451244079999,
+      "wall_outside_named_components_seconds": 0.1984874210004429,
+      "DFT_to_reference_ratio": 6.847795496231349
+    }
+  },
+  "phase_wall_seconds": {
+    "primary": 1233.0791570659997,
+    "feasibility": 85.190469957,
+    "grid5_sensitivity": 70.77937424299967
+  },
+  "total_run_wall_seconds": 1389.153044758,
+  "recorded_method_components_seconds": 1388.6063462059992,
+  "total_wall_outside_recorded_components_seconds": 0.5466985520008911,
+  "comparison_count": 687,
+  "mismatches": [],
+  "passed": true,
+  "scope": "One exposed molecule at fixed geometries. CCSD(T) is an approximate comparator. Costs include the named unique method components and stability/attempt work; molecular creation, T1/D1 calculation, file writing and other outside-component time are not a complete adaptive execution. Archived STO-3G costs are not mixed with the current host."
+}

@@ -1,0 +1,15 @@
+{
+  "environment": {
+    "cpu_count": 9,
+    "libxc": "7.1.2",
+    "numpy": "2.3.5",
+    "pyscf": "2.15.1",
+    "python": "3.12.14",
+    "scipy": "1.17.0",
+    "threads": 4
+  },
+  "protocol_sha256": "15e63bd956e22189c1270db6510917bc29e4359655ce3c05e44d84e4db35914e",
+  "runner_sha256": "c2c4430f6575de78713e86008ca816811bbb441c61729117c7d447b96ca070df",
+  "scope": "Includes feasibility, all successful/failed primary and sensitivity calculations; installation and postprocessing excluded.",
+  "started_utc": "2026-11-29T18:04:44.849775+00:00"
+}

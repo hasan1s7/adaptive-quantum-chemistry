@@ -1,0 +1,166 @@
+{
+  "metadata": {
+    "finished_utc": "2026-11-29T18:06:07.933639+00:00",
+    "numpy": "2.3.5",
+    "pyscf": "2.15.1",
+    "python": "3.12.14",
+    "threads": 2,
+    "total_experiment_elapsed_seconds": 70.89419081999995
+  },
+  "policies": [
+    {
+      "accounting": {
+        "composed_full_fci_seconds": 1.328142162000404,
+        "composed_pipeline_seconds": 20.46319622500016,
+        "incremental_dense_eigensolve_all_seconds": 0.002656252000065251,
+        "observed_policy_and_verification_seconds": 18.74749504099998,
+        "pipeline_to_full_fci_ratio": 15.407383946142609,
+        "reference_calls_avoided": 6,
+        "retained_reference_seconds": 0.011592540000037843,
+        "screening_matrix_setup_seconds": 0.3981321600000456,
+        "shared_rhf_and_integrals_seconds": 1.305976484000098,
+        "timing_scope": "Component-sum comparison from recorded single executions, not a paired repeated timing trial; molecular/integral setup included, certificate reconstruction included; installation, file serialization and this retrospective audit excluded."
+      },
+      "all_reference_competitive_retained": true,
+      "delta_hartree": 0.001,
+      "excluded_count": 6,
+      "mode": "paired_incumbent",
+      "retained_geometry_ids": [
+        "H4_sto3g_a0p80",
+        "H4_sto3g_a0p90",
+        "H4_sto3g_a1p80",
+        "H4_sto3g_a2p00"
+      ]
+    },
+    {
+      "accounting": {
+        "composed_full_fci_seconds": 1.328142162000404,
+        "composed_pipeline_seconds": 6.652992617000336,
+        "incremental_dense_eigensolve_all_seconds": 0.002656252000065251,
+        "observed_policy_and_verification_seconds": 4.935693608000065,
+        "pipeline_to_full_fci_ratio": 5.009247358716343,
+        "reference_calls_avoided": 5,
+        "retained_reference_seconds": 0.013190365000127713,
+        "screening_matrix_setup_seconds": 0.3981321600000456,
+        "shared_rhf_and_integrals_seconds": 1.305976484000098,
+        "timing_scope": "Component-sum comparison from recorded single executions, not a paired repeated timing trial; molecular/integral setup included, certificate reconstruction included; installation, file serialization and this retrospective audit excluded."
+      },
+      "all_reference_competitive_retained": true,
+      "delta_hartree": 0.0,
+      "excluded_count": 5,
+      "mode": "rhf_incumbent",
+      "retained_geometry_ids": [
+        "H4_sto3g_a0p80",
+        "H4_sto3g_a0p90",
+        "H4_sto3g_a1p60",
+        "H4_sto3g_a1p80",
+        "H4_sto3g_a2p00"
+      ]
+    },
+    {
+      "accounting": {
+        "composed_full_fci_seconds": 1.328142162000404,
+        "composed_pipeline_seconds": 6.196290060000251,
+        "incremental_dense_eigensolve_all_seconds": 0.002656252000065251,
+        "observed_policy_and_verification_seconds": 4.47899105099998,
+        "pipeline_to_full_fci_ratio": 4.665381641576383,
+        "reference_calls_avoided": 5,
+        "retained_reference_seconds": 0.013190365000127713,
+        "screening_matrix_setup_seconds": 0.3981321600000456,
+        "shared_rhf_and_integrals_seconds": 1.305976484000098,
+        "timing_scope": "Component-sum comparison from recorded single executions, not a paired repeated timing trial; molecular/integral setup included, certificate reconstruction included; installation, file serialization and this retrospective audit excluded."
+      },
+      "all_reference_competitive_retained": true,
+      "delta_hartree": 0.001,
+      "excluded_count": 5,
+      "mode": "rhf_incumbent",
+      "retained_geometry_ids": [
+        "H4_sto3g_a0p80",
+        "H4_sto3g_a0p90",
+        "H4_sto3g_a1p60",
+        "H4_sto3g_a1p80",
+        "H4_sto3g_a2p00"
+      ]
+    },
+    {
+      "accounting": {
+        "composed_full_fci_seconds": 1.328142162000404,
+        "composed_pipeline_seconds": 6.415558592000252,
+        "incremental_dense_eigensolve_all_seconds": 0.002656252000065251,
+        "observed_policy_and_verification_seconds": 4.698259582999981,
+        "pipeline_to_full_fci_ratio": 4.830475814680373,
+        "reference_calls_avoided": 5,
+        "retained_reference_seconds": 0.013190365000127713,
+        "screening_matrix_setup_seconds": 0.3981321600000456,
+        "shared_rhf_and_integrals_seconds": 1.305976484000098,
+        "timing_scope": "Component-sum comparison from recorded single executions, not a paired repeated timing trial; molecular/integral setup included, certificate reconstruction included; installation, file serialization and this retrospective audit excluded."
+      },
+      "all_reference_competitive_retained": true,
+      "delta_hartree": 0.005,
+      "excluded_count": 5,
+      "mode": "rhf_incumbent",
+      "retained_geometry_ids": [
+        "H4_sto3g_a0p80",
+        "H4_sto3g_a0p90",
+        "H4_sto3g_a1p60",
+        "H4_sto3g_a1p80",
+        "H4_sto3g_a2p00"
+      ]
+    },
+    {
+      "accounting": {
+        "composed_full_fci_seconds": 1.328142162000404,
+        "composed_pipeline_seconds": 20.934189468000113,
+        "incremental_dense_eigensolve_all_seconds": 0.002656252000065251,
+        "observed_policy_and_verification_seconds": 19.220617875000016,
+        "pipeline_to_full_fci_ratio": 15.762009570172614,
+        "reference_calls_avoided": 7,
+        "retained_reference_seconds": 0.009462948999953369,
+        "screening_matrix_setup_seconds": 0.3981321600000456,
+        "shared_rhf_and_integrals_seconds": 1.305976484000098,
+        "timing_scope": "Component-sum comparison from recorded single executions, not a paired repeated timing trial; molecular/integral setup included, certificate reconstruction included; installation, file serialization and this retrospective audit excluded."
+      },
+      "all_reference_competitive_retained": true,
+      "delta_hartree": 0.0,
+      "excluded_count": 7,
+      "mode": "paired_incumbent",
+      "retained_geometry_ids": [
+        "H4_sto3g_a0p80",
+        "H4_sto3g_a1p80",
+        "H4_sto3g_a2p00"
+      ]
+    },
+    {
+      "accounting": {
+        "composed_full_fci_seconds": 1.328142162000404,
+        "composed_pipeline_seconds": 18.65510891000031,
+        "incremental_dense_eigensolve_all_seconds": 0.002656252000065251,
+        "observed_policy_and_verification_seconds": 16.937809901000037,
+        "pipeline_to_full_fci_ratio": 14.046018147562306,
+        "reference_calls_avoided": 5,
+        "retained_reference_seconds": 0.013190365000127713,
+        "screening_matrix_setup_seconds": 0.3981321600000456,
+        "shared_rhf_and_integrals_seconds": 1.305976484000098,
+        "timing_scope": "Component-sum comparison from recorded single executions, not a paired repeated timing trial; molecular/integral setup included, certificate reconstruction included; installation, file serialization and this retrospective audit excluded."
+      },
+      "all_reference_competitive_retained": true,
+      "delta_hartree": 0.005,
+      "excluded_count": 5,
+      "mode": "paired_incumbent",
+      "retained_geometry_ids": [
+        "H4_sto3g_a0p80",
+        "H4_sto3g_a0p90",
+        "H4_sto3g_a1p60",
+        "H4_sto3g_a1p80",
+        "H4_sto3g_a2p00"
+      ]
+    }
+  ],
+  "verification": {
+    "all_competitive_retained": true,
+    "all_fci_converged": true,
+    "max_abs_dense_ground_spin_square": 8.201103837643563e-29,
+    "max_abs_dense_reference_difference": 6.661338147750939e-15,
+    "max_fci_residual": 4.2965274465767295e-15
+  }
+}

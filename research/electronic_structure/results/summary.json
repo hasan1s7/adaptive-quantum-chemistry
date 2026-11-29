@@ -1,0 +1,270 @@
+{
+  "envelope_summary": [
+    {
+      "covered_points": 0,
+      "interpretation": "Descriptive inclusion within min/max of three fixed anchored RKS curves; not a confidence or prediction interval.",
+      "max_envelope_miss_kcal_mol": 69.92388651647823,
+      "method_statistics": {
+        "B3LYP": {
+          "max_absolute_relative_error_kcal_mol": 87.53463908236078,
+          "mean_absolute_relative_error_kcal_mol": 26.452063565032617,
+          "n": 9
+        },
+        "PBE": {
+          "max_absolute_relative_error_kcal_mol": 69.92388651647823,
+          "mean_absolute_relative_error_kcal_mol": 19.561623143208276,
+          "n": 9
+        },
+        "PBE0": {
+          "max_absolute_relative_error_kcal_mol": 94.8237881140504,
+          "mean_absolute_relative_error_kcal_mol": 29.262163384449863,
+          "n": 9
+        },
+        "RHF": {
+          "max_absolute_relative_error_kcal_mol": 161.3069995100836,
+          "mean_absolute_relative_error_kcal_mol": 54.43405477500336,
+          "n": 9
+        }
+      },
+      "n_nonanchor_complete_points": 9,
+      "panel_id": "H2_sto3g",
+      "uncovered_points": 9
+    },
+    {
+      "covered_points": 3,
+      "interpretation": "Descriptive inclusion within min/max of three fixed anchored RKS curves; not a confidence or prediction interval.",
+      "max_envelope_miss_kcal_mol": 36.95270265142523,
+      "method_statistics": {
+        "B3LYP": {
+          "max_absolute_relative_error_kcal_mol": 47.88396093426871,
+          "mean_absolute_relative_error_kcal_mol": 12.168415645026291,
+          "n": 9
+        },
+        "PBE": {
+          "max_absolute_relative_error_kcal_mol": 36.952702651425234,
+          "mean_absolute_relative_error_kcal_mol": 9.20270241286769,
+          "n": 9
+        },
+        "PBE0": {
+          "max_absolute_relative_error_kcal_mol": 52.765758665535856,
+          "mean_absolute_relative_error_kcal_mol": 13.647532380040753,
+          "n": 9
+        },
+        "RHF": {
+          "max_absolute_relative_error_kcal_mol": 86.86511864195583,
+          "mean_absolute_relative_error_kcal_mol": 25.486839196983983,
+          "n": 9
+        }
+      },
+      "n_nonanchor_complete_points": 9,
+      "panel_id": "H2_ccpvdz",
+      "uncovered_points": 6
+    },
+    {
+      "covered_points": 0,
+      "interpretation": "Descriptive inclusion within min/max of three fixed anchored RKS curves; not a confidence or prediction interval.",
+      "max_envelope_miss_kcal_mol": 43.584797152676785,
+      "method_statistics": {
+        "B3LYP": {
+          "max_absolute_relative_error_kcal_mol": 51.14411001377782,
+          "mean_absolute_relative_error_kcal_mol": 20.34473319590322,
+          "n": 9
+        },
+        "PBE": {
+          "max_absolute_relative_error_kcal_mol": 43.58479715267678,
+          "mean_absolute_relative_error_kcal_mol": 14.944747663058356,
+          "n": 9
+        },
+        "PBE0": {
+          "max_absolute_relative_error_kcal_mol": 54.02714317613063,
+          "mean_absolute_relative_error_kcal_mol": 22.587101253698297,
+          "n": 9
+        },
+        "RHF": {
+          "max_absolute_relative_error_kcal_mol": 80.44721142491584,
+          "mean_absolute_relative_error_kcal_mol": 40.18156011124924,
+          "n": 9
+        }
+      },
+      "n_nonanchor_complete_points": 9,
+      "panel_id": "H4_sto3g",
+      "uncovered_points": 9
+    },
+    {
+      "covered_points": 0,
+      "interpretation": "Descriptive inclusion within min/max of three fixed anchored RKS curves; not a confidence or prediction interval.",
+      "max_envelope_miss_kcal_mol": null,
+      "method_statistics": {
+        "B3LYP": {
+          "max_absolute_relative_error_kcal_mol": null,
+          "mean_absolute_relative_error_kcal_mol": null,
+          "n": 0
+        },
+        "PBE": {
+          "max_absolute_relative_error_kcal_mol": null,
+          "mean_absolute_relative_error_kcal_mol": null,
+          "n": 0
+        },
+        "PBE0": {
+          "max_absolute_relative_error_kcal_mol": null,
+          "mean_absolute_relative_error_kcal_mol": null,
+          "n": 0
+        },
+        "RHF": {
+          "max_absolute_relative_error_kcal_mol": null,
+          "mean_absolute_relative_error_kcal_mol": null,
+          "n": 0
+        }
+      },
+      "n_nonanchor_complete_points": 0,
+      "panel_id": "H2O2_sto3g",
+      "uncovered_points": 0
+    }
+  ],
+  "metadata": {
+    "code_sha256": "8405913c07ef67568ed0c178d4e6adc995900e409fe2a634bf2f6c86d55f0874",
+    "evidence_kind": "Executed local electronic-structure calculations; descriptive development study",
+    "libxc_version": "7.1.2",
+    "limitations": [
+      "FCI solves the chosen finite-basis nonrelativistic clamped-nuclei Hamiltonian to the recorded numerical tolerance; it is not experimental truth or a complete-basis result.",
+      "STO-3G is a minimal basis; chemical-accuracy, MLIP-validation and industrial-performance claims are unsupported.",
+      "All DFT calculations use a restricted closed-shell ansatz. External instabilities are recorded; unrestricted alternatives were not substituted.",
+      "The DFT envelope is descriptive, not statistically calibrated uncertainty. Anchor points are excluded from envelope inclusion counts.",
+      "Wall times reflect this small local workload and include reported workflow components; they do not establish a general computational-cost hierarchy.",
+      "Geometries are fixed unrelaxed scans; no equilibrium, barrier or thermochemical accuracy outside the defined scans is claimed."
+    ],
+    "numpy_version": "2.3.5",
+    "protocol_sha256": "e75038d7752f37aa44910dccfe1fd8835585d19a4ff0ff533bc380a1fb02b163",
+    "pyscf_version": "2.15.1",
+    "python_version": "3.12.14",
+    "scipy_version": "1.17.0",
+    "threads": 2,
+    "units": {
+      "HARTREE_TO_EV": 27.211386245981,
+      "HARTREE_TO_KCAL_MOL": 627.5094740628974,
+      "absolute_energy": "Hartree",
+      "geometry": "Angstrom",
+      "relative_energy": "kcal/mol of molecules"
+    }
+  },
+  "timing_summary": [
+    {
+      "calculations": 43,
+      "converged": 43,
+      "median_wall_seconds": 0.029880381999873862,
+      "method": "RHF",
+      "total_combined_rhf_fci_wall_seconds": null,
+      "total_solver_seconds": 1.4051994009996633,
+      "total_wall_seconds": 1.8324076979993151
+    },
+    {
+      "calculations": 43,
+      "converged": 43,
+      "median_wall_seconds": 0.5235778060000484,
+      "method": "PBE",
+      "total_combined_rhf_fci_wall_seconds": null,
+      "total_solver_seconds": 24.300132514998495,
+      "total_wall_seconds": 44.808647429000075
+    },
+    {
+      "calculations": 43,
+      "converged": 43,
+      "median_wall_seconds": 0.521221321999974,
+      "method": "PBE0",
+      "total_combined_rhf_fci_wall_seconds": null,
+      "total_solver_seconds": 20.224033413000825,
+      "total_wall_seconds": 39.65013714700012
+    },
+    {
+      "calculations": 43,
+      "converged": 43,
+      "median_wall_seconds": 0.5119575609999174,
+      "method": "B3LYP",
+      "total_combined_rhf_fci_wall_seconds": null,
+      "total_solver_seconds": 19.257014694999725,
+      "total_wall_seconds": 37.69992156400076
+    },
+    {
+      "calculations": 43,
+      "converged": 30,
+      "median_wall_seconds": 0.011098282000148174,
+      "method": "FCI",
+      "total_combined_rhf_fci_wall_seconds": 7.263049091998937,
+      "total_solver_seconds": 5.06294374799927,
+      "total_wall_seconds": 5.430641393999622
+    }
+  ],
+  "verification": {
+    "all_primary_converged": false,
+    "external_unstable_primary_records": [
+      "H2_sto3g_R1p30:RHF",
+      "H2_sto3g_R1p60:RHF",
+      "H2_sto3g_R1p60:PBE",
+      "H2_sto3g_R1p60:PBE0",
+      "H2_sto3g_R1p60:B3LYP",
+      "H2_sto3g_R2p00:RHF",
+      "H2_sto3g_R2p00:PBE",
+      "H2_sto3g_R2p00:PBE0",
+      "H2_sto3g_R2p00:B3LYP",
+      "H2_sto3g_R2p50:RHF",
+      "H2_sto3g_R2p50:PBE",
+      "H2_sto3g_R2p50:PBE0",
+      "H2_sto3g_R2p50:B3LYP",
+      "H2_sto3g_R3p00:RHF",
+      "H2_sto3g_R3p00:PBE",
+      "H2_sto3g_R3p00:PBE0",
+      "H2_sto3g_R3p00:B3LYP",
+      "H2_ccpvdz_R1p30:RHF",
+      "H2_ccpvdz_R1p60:RHF",
+      "H2_ccpvdz_R1p60:PBE0",
+      "H2_ccpvdz_R1p60:B3LYP",
+      "H2_ccpvdz_R2p00:RHF",
+      "H2_ccpvdz_R2p00:PBE",
+      "H2_ccpvdz_R2p00:PBE0",
+      "H2_ccpvdz_R2p00:B3LYP",
+      "H2_ccpvdz_R2p50:RHF",
+      "H2_ccpvdz_R2p50:PBE",
+      "H2_ccpvdz_R2p50:PBE0",
+      "H2_ccpvdz_R2p50:B3LYP",
+      "H2_ccpvdz_R3p00:RHF",
+      "H2_ccpvdz_R3p00:PBE",
+      "H2_ccpvdz_R3p00:PBE0",
+      "H2_ccpvdz_R3p00:B3LYP",
+      "H4_sto3g_a0p90:RHF",
+      "H4_sto3g_a1p00:RHF",
+      "H4_sto3g_a1p00:PBE",
+      "H4_sto3g_a1p00:PBE0",
+      "H4_sto3g_a1p00:B3LYP",
+      "H4_sto3g_a1p10:RHF",
+      "H4_sto3g_a1p10:PBE",
+      "H4_sto3g_a1p10:PBE0",
+      "H4_sto3g_a1p10:B3LYP",
+      "H4_sto3g_a1p20:RHF",
+      "H4_sto3g_a1p20:PBE",
+      "H4_sto3g_a1p20:PBE0",
+      "H4_sto3g_a1p20:B3LYP",
+      "H4_sto3g_a1p30:RHF",
+      "H4_sto3g_a1p30:PBE",
+      "H4_sto3g_a1p30:PBE0",
+      "H4_sto3g_a1p30:B3LYP",
+      "H4_sto3g_a1p40:RHF",
+      "H4_sto3g_a1p40:PBE",
+      "H4_sto3g_a1p40:PBE0",
+      "H4_sto3g_a1p40:B3LYP",
+      "H4_sto3g_a1p60:RHF",
+      "H4_sto3g_a1p60:B3LYP",
+      "H4_sto3g_a1p80:RHF",
+      "H4_sto3g_a2p00:RHF"
+    ],
+    "fci_below_or_equal_rhf": true,
+    "fci_rhf_comparisons": 30,
+    "grid_checks": 18,
+    "internal_unstable_primary_records": [],
+    "max_abs_fci_spin_square": 8.881784197001252e-16,
+    "max_fci_residual_norm": 4.6878683116235715e-14,
+    "max_grid4_grid5_energy_difference_hartree": 1.460365954830678e-07,
+    "max_natural_occupation_electron_sum_error": 1.7763568394002505e-15,
+    "primary_geometries": 43,
+    "primary_method_records": 215
+  }
+}

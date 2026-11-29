@@ -1,0 +1,144 @@
+{
+  "angle_degree": 0,
+  "basis": "cc-pvtz",
+  "case_id": "grid5_sensitivity_cc-pvtz_000",
+  "completed": true,
+  "components": [
+    {
+      "name": "PBE",
+      "wall_seconds": 5.442194104999999
+    },
+    {
+      "name": "PBE0",
+      "wall_seconds": 5.591673705999938
+    },
+    {
+      "name": "B3LYP",
+      "wall_seconds": 5.413854902999901
+    }
+  ],
+  "phase": "grid5_sensitivity",
+  "records": [
+    {
+      "HOMO_LUMO_gap_hartree": 0.16434145516479334,
+      "angle_degree": 0,
+      "attempts": [
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -151.44349262660734,
+          "guess": "minao",
+          "wall_seconds": 2.7624828660000276
+        },
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -151.4434926266079,
+          "guess": "atom",
+          "wall_seconds": 2.679335366000032
+        }
+      ],
+      "basis": "cc-pvtz",
+      "case_id": "grid5_sensitivity_cc-pvtz_000",
+      "converged": true,
+      "electrons": 18,
+      "energy_hartree": -151.4434926266079,
+      "geometry_id": "H2O2_sto3g_phi0p00",
+      "grid_level": 5,
+      "grid_points": 133040,
+      "log": "logs/grid5_sensitivity_cc-pvtz_000.log",
+      "method": "PBE",
+      "nao": 88,
+      "nuclear_coordinates_sha256": "9f2d916bef392568bbe0ed376fa37f9026eb47658bb42c0f8d7fceb31854dfeb",
+      "phase": "grid5_sensitivity",
+      "stability": {
+        "external": null,
+        "internal": null,
+        "status": "not checked"
+      },
+      "stability_wall_seconds": 0.0,
+      "wall_seconds": 5.442194104999999
+    },
+    {
+      "HOMO_LUMO_gap_hartree": 0.2828288903162336,
+      "angle_degree": 0,
+      "attempts": [
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -151.43466375730418,
+          "guess": "minao",
+          "wall_seconds": 2.7382786589998886
+        },
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -151.43466375730446,
+          "guess": "atom",
+          "wall_seconds": 2.8528500840000106
+        }
+      ],
+      "basis": "cc-pvtz",
+      "case_id": "grid5_sensitivity_cc-pvtz_000",
+      "converged": true,
+      "electrons": 18,
+      "energy_hartree": -151.43466375730446,
+      "geometry_id": "H2O2_sto3g_phi0p00",
+      "grid_level": 5,
+      "grid_points": 133040,
+      "log": "logs/grid5_sensitivity_cc-pvtz_000.log",
+      "method": "PBE0",
+      "nao": 88,
+      "nuclear_coordinates_sha256": "9f2d916bef392568bbe0ed376fa37f9026eb47658bb42c0f8d7fceb31854dfeb",
+      "phase": "grid5_sensitivity",
+      "stability": {
+        "external": null,
+        "internal": null,
+        "status": "not checked"
+      },
+      "stability_wall_seconds": 0.0,
+      "wall_seconds": 5.591673705999938
+    },
+    {
+      "HOMO_LUMO_gap_hartree": 0.2559349033726676,
+      "angle_degree": 0,
+      "attempts": [
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -151.59780204387096,
+          "guess": "minao",
+          "wall_seconds": 2.754560787999935
+        },
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -151.59780204387096,
+          "guess": "atom",
+          "wall_seconds": 2.65882664999981
+        }
+      ],
+      "basis": "cc-pvtz",
+      "case_id": "grid5_sensitivity_cc-pvtz_000",
+      "converged": true,
+      "electrons": 18,
+      "energy_hartree": -151.59780204387096,
+      "geometry_id": "H2O2_sto3g_phi0p00",
+      "grid_level": 5,
+      "grid_points": 133040,
+      "log": "logs/grid5_sensitivity_cc-pvtz_000.log",
+      "method": "B3LYP",
+      "nao": 88,
+      "nuclear_coordinates_sha256": "9f2d916bef392568bbe0ed376fa37f9026eb47658bb42c0f8d7fceb31854dfeb",
+      "phase": "grid5_sensitivity",
+      "stability": {
+        "external": null,
+        "internal": null,
+        "status": "not checked"
+      },
+      "stability_wall_seconds": 0.0,
+      "wall_seconds": 5.413854902999901
+    }
+  ],
+  "total_wall_seconds": 16.455148710000003
+}

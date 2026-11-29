@@ -1,0 +1,8 @@
+{
+  "tests": 7,
+  "failures": 0,
+  "errors": 0,
+  "independent_symmetric_eigensolver_comparisons": 48,
+  "residual_only_false_ground_certificate_rejected": true,
+  "limitations": "Tests check the exact finite-matrix implementation; no physical-error or scaling claim."
+}

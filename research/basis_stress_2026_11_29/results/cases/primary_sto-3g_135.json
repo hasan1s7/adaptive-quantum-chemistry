@@ -1,0 +1,128 @@
+{
+  "angle_degree": 135,
+  "basis": "sto-3g",
+  "case_id": "primary_sto-3g_135",
+  "completed": true,
+  "components": [
+    {
+      "name": "RHF",
+      "wall_seconds": 0.06718106400001034
+    },
+    {
+      "name": "CCSD",
+      "wall_seconds": 0.11932005100004517
+    },
+    {
+      "name": "triples",
+      "wall_seconds": 0.005293111000014505
+    }
+  ],
+  "phase": "primary",
+  "records": [
+    {
+      "HOMO_LUMO_gap_hartree": 0.8169136473295453,
+      "angle_degree": 135,
+      "attempts": [
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -148.75961863816255,
+          "guess": "minao",
+          "wall_seconds": 0.022778413999958502
+        },
+        {
+          "converged": true,
+          "cycles": 10,
+          "energy_hartree": -148.75961863816272,
+          "guess": "atom",
+          "wall_seconds": 0.021804095000106827
+        }
+      ],
+      "basis": "sto-3g",
+      "case_id": "primary_sto-3g_135",
+      "converged": true,
+      "electrons": 18,
+      "energy_hartree": -148.75961863816272,
+      "geometry_id": "H2O2_sto3g_phi135p00",
+      "grid_level": null,
+      "grid_points": null,
+      "log": "logs/primary_sto-3g_135.log",
+      "method": "RHF",
+      "nao": 12,
+      "nuclear_coordinates_sha256": "f2bcca9463e3285b8cb4080ad351e03effdb57c73eb2698c7a00af64e6bf8a82",
+      "phase": "primary",
+      "stability": {
+        "external": true,
+        "internal": true,
+        "internal_follow_attempts": 0,
+        "status": "checked"
+      },
+      "stability_wall_seconds": 0.022386564000044018,
+      "wall_seconds": 0.06718106400001034
+    },
+    {
+      "angle_degree": 135,
+      "attempts": [
+        {
+          "converged": true,
+          "correlation_energy_hartree": -0.10821200070872,
+          "iterations": 16,
+          "wall_seconds": 0.11931934400001865
+        }
+      ],
+      "basis": "sto-3g",
+      "case_id": "primary_sto-3g_135",
+      "converged": true,
+      "correlation_energy_hartree": -0.10821200070872,
+      "dependency_RHF_wall_seconds": 0.06718106400001034,
+      "diagnostics": {
+        "D1": 0.022718995248390238,
+        "T1": 0.006337047673540891,
+        "max_abs_t1": 0.018528219373988547,
+        "max_abs_t2": 0.08360059648733542,
+        "warning": false
+      },
+      "electrons": 18,
+      "energy_hartree": -148.86783063887145,
+      "geometry_id": "H2O2_sto3g_phi135p00",
+      "log": "logs/primary_sto-3g_135.log",
+      "method": "CCSD",
+      "nao": 12,
+      "nuclear_coordinates_sha256": "f2bcca9463e3285b8cb4080ad351e03effdb57c73eb2698c7a00af64e6bf8a82",
+      "phase": "primary",
+      "wall_seconds": 0.11932005100004517
+    },
+    {
+      "RHF_stability": {
+        "external": true,
+        "internal": true,
+        "internal_follow_attempts": 0,
+        "status": "checked"
+      },
+      "angle_degree": 135,
+      "basis": "sto-3g",
+      "case_id": "primary_sto-3g_135",
+      "converged": true,
+      "diagnostics": {
+        "D1": 0.022718995248390238,
+        "T1": 0.006337047673540891,
+        "max_abs_t1": 0.018528219373988547,
+        "max_abs_t2": 0.08360059648733542,
+        "warning": false
+      },
+      "electrons": 18,
+      "energy_hartree": -148.86830944853338,
+      "geometry_id": "H2O2_sto3g_phi135p00",
+      "log": "logs/primary_sto-3g_135.log",
+      "method": "CCSD(T)",
+      "nao": 12,
+      "nuclear_coordinates_sha256": "f2bcca9463e3285b8cb4080ad351e03effdb57c73eb2698c7a00af64e6bf8a82",
+      "phase": "primary",
+      "reference_workflow_wall_seconds": 0.19179422600007,
+      "triples_correction_hartree": -0.0004788096619256278,
+      "wall_scope": "triples step only; total reference workflow includes unique RHF and CCSD components",
+      "wall_seconds": 0.005293111000014505
+    }
+  ],
+  "total_wall_seconds": 0.19472301300004347
+}

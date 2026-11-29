@@ -1,0 +1,136 @@
+{
+  "review_date": "2026-11-29",
+  "source_scope": "Primary research papers and official implementation documentation",
+  "sources": [
+    {
+      "id": "cremer1978",
+      "title": "Theoretical determination of molecular structure and conformation. I. The role of basis set and correlation effects in calculations on hydrogen peroxide",
+      "authors": [
+        "D. Cremer"
+      ],
+      "year": 1978,
+      "journal": "Journal of Chemical Physics",
+      "volume": "69",
+      "first_page": "4440",
+      "doi": "10.1063/1.436434",
+      "primary_url": "https://pubs.aip.org/aip/jcp/article-abstract/69/10/4440/532415/Theoretical-determination-of-molecular-structure?redirectedFrom=fulltext",
+      "full_text_url": "https://s3.smu.edu/dedman/catco/publications/pdf/JACS_69_4440_1978.pdf",
+      "retrieval_refs": [
+        "turn170367165search8",
+        "turn734043803view2",
+        "turn637242552view2"
+      ],
+      "supports": "Basis, polarization, correlation and geometry relaxation affect peroxide torsional shape; Table IV has MP2/STO-3G trans minimum, unlike polarized bases.",
+      "caution": "Table I RHF/STO-3G has a shallow skew minimum. Do not conflate the two methods or claim the paper reproduces our rigid FCI scan."
+    },
+    {
+      "id": "malyszek_koput2013",
+      "title": "Accurate ab initio potential energy surface and vibration-rotation energy levels of hydrogen peroxide",
+      "authors": [
+        "Paweł Małyszek",
+        "Jacek Koput"
+      ],
+      "year": 2013,
+      "online_date": "2012-10-10",
+      "journal": "Journal of Computational Chemistry",
+      "volume": "34",
+      "pages": "337-345",
+      "doi": "10.1002/jcc.23137",
+      "primary_url": "https://onlinelibrary.wiley.com/doi/10.1002/jcc.23137",
+      "retrieval_refs": [
+        "turn734043803view3"
+      ],
+      "supports": "Peroxide PES studied with coupled-cluster methods and bases up to septuple-zeta, including core, relativistic and higher-order correlation corrections.",
+      "caution": "Publisher abstract and supporting-information links inspected. No claim that its fitted surface was evaluated at our geometries."
+    },
+    {
+      "id": "wellendorff2012",
+      "title": "Density functionals for surface science: Exchange-correlation model development with Bayesian error estimation",
+      "authors": [
+        "Jess Wellendorff",
+        "Keld T. Lundgaard",
+        "Andreas Møgelhøj",
+        "Vivien Petzold",
+        "David D. Landis",
+        "Jens K. Nørskov",
+        "Thomas Bligaard",
+        "Karsten W. Jacobsen"
+      ],
+      "year": 2012,
+      "journal": "Physical Review B",
+      "volume": "85",
+      "article": "235149",
+      "doi": "10.1103/PhysRevB.85.235149",
+      "primary_url": "https://journals.aps.org/prb/abstract/10.1103/PhysRevB.85.235149",
+      "full_text_url": "https://backend.orbit.dtu.dk/ws/files/51454880/Jess_Wellendorff.pdf",
+      "retrieval_refs": [
+        "turn825900230search0",
+        "turn170367165view0",
+        "turn637242552view1"
+      ],
+      "supports": "BEEF discussion explicitly describes underestimated error for a reaction where many functionals predict nearly identical energies; hybrids can depart from the common trend.",
+      "caution": "The PDF is a thesis containing the published article. Relevant embedded-article passage is on zero-based PDF page177, not a standalone17-page paper. BEEF's trained ensemble differs from our ad hoc three-functional range."
+    },
+    {
+      "id": "pyscf_cc",
+      "title": "Coupled-cluster theory",
+      "organization": "PySCF",
+      "primary_url": "https://pyscf.org/user/cc.html",
+      "retrieval_refs": [
+        "turn734043803view0"
+      ],
+      "supports": "CCSD(T) API, all-electron default, frozen-orbital and density-fitting options, CC nonvariational character."
+    },
+    {
+      "id": "pyscf_ccsd_source",
+      "title": "pyscf.cc.ccsd source",
+      "organization": "PySCF",
+      "primary_url": "https://pyscf.org/_modules/pyscf/cc/ccsd.html",
+      "retrieval_refs": [
+        "turn734043803view1",
+        "turn637242552view3"
+      ],
+      "supports": "Convergence logic and T1/D1 diagnostic APIs; T1 normalizes singles-amplitude norm by correlated-electron count."
+    },
+    {
+      "id": "lee_taylor1989",
+      "title": "A diagnostic for determining the quality of single-reference electron correlation methods",
+      "authors": [
+        "Timothy J. Lee",
+        "Peter R. Taylor"
+      ],
+      "year": 1989,
+      "journal": "International Journal of Quantum Chemistry",
+      "volume": "36",
+      "issue": "S23",
+      "pages": "199-207",
+      "doi": "10.1002/qua.560360824",
+      "primary_url": "https://onlinelibrary.wiley.com/doi/10.1002/qua.560360824",
+      "retrieval_refs": [
+        "turn637242552view0",
+        "turn170367165search2"
+      ],
+      "supports": "Original T1 diagnostic literature.",
+      "caution": "Operational thresholds in our recommendation are warning rules, not rigorous energy-error guarantees."
+    },
+    {
+      "id": "janssen_nielsen1998",
+      "title": "New diagnostics for coupled-cluster and Møller–Plesset perturbation theory",
+      "authors": [
+        "Curtis L. Janssen",
+        "Ida M. B. Nielsen"
+      ],
+      "year": 1998,
+      "journal": "Chemical Physics Letters",
+      "volume": "290",
+      "pages": "423-430",
+      "doi": "10.1016/S0009-2614(98)00504-1",
+      "primary_url": "https://www.sciencedirect.com/science/article/pii/S0009261498005041",
+      "retrieval_refs": [
+        "turn637242552search0"
+      ],
+      "supports": "D1 diagnostics for CCSD and MP2 and evaluation on small-molecule structures and frequencies.",
+      "caution": "Diagnostic correlations do not certify every relative energy."
+    }
+  ]
+}

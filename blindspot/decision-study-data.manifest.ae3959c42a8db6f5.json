@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "format": "erkidu-scientific-records-chunks",
+  "filename": "decision-study-data.json",
+  "bytes": 621691,
+  "sha256": "8b04e6cef6200d5e235cc2b6ee17639105d21ad33b99802250742a33c09e52b7",
+  "parts": [
+    {
+      "path": "decision-study-data.part-000.d8c515ef03c49792.bin",
+      "bytes": 131072,
+      "sha256": "d8c515ef03c49792762531375b30d01a10b947b1ddf48d155bf37d95e896c431"
+    },
+    {
+      "path": "decision-study-data.part-001.92aec5549a0eee34.bin",
+      "bytes": 131072,
+      "sha256": "92aec5549a0eee34499679abbfa432b3549b45c64c9be42f8dd95c32956492a7"
+    },
+    {
+      "path": "decision-study-data.part-002.387ea986e7274877.bin",
+      "bytes": 131072,
+      "sha256": "387ea986e7274877c80acab5847f7cb1089e4946a541aaeaeb593446396e5061"
+    },
+    {
+      "path": "decision-study-data.part-003.0fdb0be2cb88502e.bin",
+      "bytes": 131072,
+      "sha256": "0fdb0be2cb88502eaf3bb0bb1a380a5673f879fbfa485898a605e3728e9e3018"
+    },
+    {
+      "path": "decision-study-data.part-004.61df3efa0e62fef1.bin",
+      "bytes": 97403,
+      "sha256": "61df3efa0e62fef10167114ef4de6927236de46f3cf841c27f3df547231d6675"
+    }
+  ]
+}

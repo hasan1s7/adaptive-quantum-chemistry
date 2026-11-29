@@ -1,0 +1,19 @@
+{
+  "retry_protocol_sha256": "1b068bc7e9d9c39faa82bdbd8224e604e38fba63e7228e6c1d052637491c0616",
+  "selected_geometry_ids": [
+    "H2O2_sto3g_phi0p00",
+    "H2O2_sto3g_phi15p00",
+    "H2O2_sto3g_phi30p00",
+    "H2O2_sto3g_phi45p00",
+    "H2O2_sto3g_phi60p00",
+    "H2O2_sto3g_phi75p00",
+    "H2O2_sto3g_phi90p00",
+    "H2O2_sto3g_phi105p00",
+    "H2O2_sto3g_phi120p00",
+    "H2O2_sto3g_phi135p00",
+    "H2O2_sto3g_phi150p00",
+    "H2O2_sto3g_phi165p00",
+    "H2O2_sto3g_phi180p00"
+  ],
+  "utc": "2026-11-29T03:45:50.371145+00:00"
+}

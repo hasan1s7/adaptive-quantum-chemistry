@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "checked_utc": "2026-11-29T18:27:54.451900+00:00",
+  "checks": [
+    {
+      "name": "Frozen runner/protocol and original physical input match their seals",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Scientific protocol predates the instrumented calculation run",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "No failed or partial primary cases hidden",
+      "passed": true,
+      "details": {
+        "primary_cases": 39,
+        "primary_records": 195
+      }
+    },
+    {
+      "name": "AO dimensions are consistent with declared H2O2 bases",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "All bases use the frozen common nuclear coordinates",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "CCSD and triples energies reproduce from their recorded components",
+      "passed": true,
+      "details": {
+        "max_identity_error_hartree": 0.0
+      }
+    },
+    {
+      "name": "No double counting in unique within-case timing components",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Whole-run time includes all measured case times",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Anchor-relative energies and own-minimum gaps remain distinct and reconstruct correctly",
+      "passed": true,
+      "details": {
+        "curve_points": 52
+      }
+    },
+    {
+      "name": "All reported retention endpoints and cost decompositions reproduce from raw references",
+      "passed": true,
+      "details": {
+        "policy_rows": 216
+      }
+    }
+  ],
+  "passed": 10,
+  "scientific_scope": "Record consistency and prescribed endpoint verification, not independent chemical validation, certified CCSD(T) accuracy or statistical calibration."
+}

@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-29",
+  "target": "http://127.0.0.1:4173/",
+  "browser": "Chromium, managed browser session",
+  "checks": [
+    {
+      "name": "Desktop document does not overflow viewport",
+      "viewport_width": 1363,
+      "document_width": 1348,
+      "passed": true
+    },
+    {
+      "name": "STO-3G to TZ unanimous screen at 0.5 kcal/mol",
+      "retained": 6,
+      "competitive_retained": 3,
+      "competitive_total": 4,
+      "omitted_angles": [
+        90
+      ],
+      "passed": true
+    },
+    {
+      "name": "Switch source to cc-pVTZ at 0.5 kcal/mol",
+      "competitive_retained": 4,
+      "competitive_total": 4,
+      "passed": true
+    },
+    {
+      "name": "Selected angle 105 and energy/error mode toggle",
+      "passed": true
+    },
+    {
+      "name": "Integer-congruence proof candidate 1.0 A",
+      "positive_exact_margins": 36,
+      "reconstruction": "passed",
+      "passed": true
+    },
+    {
+      "name": "Integer candidate 2.0 A retained and composed cost ratio 1.459 displayed",
+      "passed": true
+    },
+    {
+      "name": "Filter cc-pVTZ CCSD(T), then download actual CSV",
+      "rows": 13,
+      "bytes": 4549,
+      "sha256": "200a8b9a09077eaf63d5ba360af3a1c02c05fefcd6cccbee5729bf138aef352e",
+      "passed": true
+    },
+    {
+      "name": "No application errors in inspected browser logs",
+      "passed": true
+    }
+  ],
+  "screenshot": "qa/decision-study-desktop.jpg",
+  "limitations": [
+    "No mobile viewport acceptance claimed.",
+    "This is local preview interaction QA; production transport is checked separately after publication."
+  ]
+}
