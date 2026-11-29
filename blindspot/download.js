@@ -14,7 +14,7 @@
     $('download-meta').textContent=`${asset.filename} · ${(asset.bytes/1000000).toFixed(2)} MB`;
     $('download-status').textContent='Preparing and checking the file…';
     const parts=await Promise.all(asset.parts.map(async part=>{
-      const r=await fetch(part.path);if(!r.ok)throw new Error('A file component could not be loaded.');
+      const r=await fetch(part.path,{cache:'no-cache'});if(!r.ok)throw new Error('A file component could not be loaded.');
       const bytes=new Uint8Array(await r.arrayBuffer());
       if(bytes.byteLength!==part.bytes||await digest(bytes)!==part.sha256)throw new Error('A file component failed its integrity check. Please retry.');
       return bytes;

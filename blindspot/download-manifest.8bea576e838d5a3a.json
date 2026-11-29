@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "assets": {
+    "paper": {
+      "filename": "relative-energy-reliability.pdf",
+      "title": "Methods and results paper",
+      "mime": "application/pdf",
+      "bytes": 719827,
+      "sha256": "45eecdfe8b2022dafe822e830faeb9544f7d788a63ee600e4e58fc7523583467",
+      "parts": [
+        {
+          "path": "download-parts/paper-00.bin?sha256=00512b6cc43e82837d94b3f17fe59e55cf287ca1abf27dd4a269ef9f8792af18",
+          "bytes": 196608,
+          "sha256": "00512b6cc43e82837d94b3f17fe59e55cf287ca1abf27dd4a269ef9f8792af18"
+        },
+        {
+          "path": "download-parts/paper-01.bin?sha256=e43ecfeda01ce288488bf5a955fc7c366280b45db861733c82e77c00506d2263",
+          "bytes": 196608,
+          "sha256": "e43ecfeda01ce288488bf5a955fc7c366280b45db861733c82e77c00506d2263"
+        },
+        {
+          "path": "download-parts/paper-02.bin?sha256=f1680e293ca2dd49e9c4aacf0d2b0c7a1177745a372e807c1b1f61362f3213a3",
+          "bytes": 196608,
+          "sha256": "f1680e293ca2dd49e9c4aacf0d2b0c7a1177745a372e807c1b1f61362f3213a3"
+        },
+        {
+          "path": "download-parts/paper-03.bin?sha256=404aa3750c0b9287ec8bc71ca297a396b2c2c6f5af1b772b1bf73b8017ef61f4",
+          "bytes": 130003,
+          "sha256": "404aa3750c0b9287ec8bc71ca297a396b2c2c6f5af1b772b1bf73b8017ef61f4"
+        }
+      ]
+    },
+    "reproduction": {
+      "filename": "reproducibility.zip",
+      "title": "Complete reproduction package",
+      "mime": "application/zip",
+      "bytes": 1464276,
+      "sha256": "3b885c39e2c14e75f9af75d440c84d589e2d40dc84dd3cbc0420a8fa3db73beb",
+      "parts": [
+        {
+          "path": "download-parts/reproduction-00.bin?sha256=52753b2fba6e6de3e5f8ccb1e33db45c4237e5116a13ed0544d6b07d52d53d3f",
+          "bytes": 196608,
+          "sha256": "52753b2fba6e6de3e5f8ccb1e33db45c4237e5116a13ed0544d6b07d52d53d3f"
+        },
+        {
+          "path": "download-parts/reproduction-01.bin?sha256=7a56e0659ea98376702c19727900d2535334b66d818b32cc686ab073973ce3fc",
+          "bytes": 196608,
+          "sha256": "7a56e0659ea98376702c19727900d2535334b66d818b32cc686ab073973ce3fc"
+        },
+        {
+          "path": "download-parts/reproduction-02.bin?sha256=0325cde19b59dded19318724d264e00da4208041c21c9d274b697976661dff2b",
+          "bytes": 196608,
+          "sha256": "0325cde19b59dded19318724d264e00da4208041c21c9d274b697976661dff2b"
+        },
+        {
+          "path": "download-parts/reproduction-03.bin?sha256=e7b87504681d6446ee94da4e090f5335d71ca74f5f2895f1ac2814b3c770e7f4",
+          "bytes": 196608,
+          "sha256": "e7b87504681d6446ee94da4e090f5335d71ca74f5f2895f1ac2814b3c770e7f4"
+        },
+        {
+          "path": "download-parts/reproduction-04.bin?sha256=30daec587b78720c0313f367cbb56cd6477baead1f5515279c25845787e00e2a",
+          "bytes": 196608,
+          "sha256": "30daec587b78720c0313f367cbb56cd6477baead1f5515279c25845787e00e2a"
+        },
+        {
+          "path": "download-parts/reproduction-05.bin?sha256=8e9877b04766c6f9dfb72e528e578c99a174eb9fb02adb46e42ba36c652c4634",
+          "bytes": 196608,
+          "sha256": "8e9877b04766c6f9dfb72e528e578c99a174eb9fb02adb46e42ba36c652c4634"
+        },
+        {
+          "path": "download-parts/reproduction-06.bin?sha256=658fb8d10848d8afe0c7d1a7241b4a59aa6da8a4681c567654a0427db4ce6162",
+          "bytes": 196608,
+          "sha256": "658fb8d10848d8afe0c7d1a7241b4a59aa6da8a4681c567654a0427db4ce6162"
+        },
+        {
+          "path": "download-parts/reproduction-07.bin?sha256=f217d8a0239470ed11ffc7e8794221fc9f4b3fc27465da9299a1b8613d7baad2",
+          "bytes": 88020,
+          "sha256": "f217d8a0239470ed11ffc7e8794221fc9f4b3fc27465da9299a1b8613d7baad2"
+        }
+      ]
+    }
+  }
+}

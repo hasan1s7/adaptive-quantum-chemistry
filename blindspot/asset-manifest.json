@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "hash_algorithm": "sha256",
+  "filename_hash_characters": 16,
+  "assets": {
+    "app.js": {
+      "file": "app.2bccb9ee18c26048.js",
+      "bytes": 39609,
+      "sha256": "2bccb9ee18c26048b2f4debd986f40ed3bfece8dc081175799670bf6b9a86d2e",
+      "source_sha256": "2bccb9ee18c26048b2f4debd986f40ed3bfece8dc081175799670bf6b9a86d2e"
+    },
+    "styles.css": {
+      "file": "styles.c39289580c3ec041.css",
+      "bytes": 18739,
+      "sha256": "c39289580c3ec041a9ad888f74cd20dcc92f0fa13c14ebac6237d05f41734a80",
+      "source_sha256": "c39289580c3ec041a9ad888f74cd20dcc92f0fa13c14ebac6237d05f41734a80"
+    },
+    "research-loader.js": {
+      "file": "research-loader.d2658cd21ff77a23.js",
+      "bytes": 5697,
+      "sha256": "d2658cd21ff77a23ec2f0d4e33b68867feabd8c5257ff107cdd0aee59f557c8f",
+      "source_sha256": "a752840b96c7d9b1aab871d41ed4aebc8f2e6c609de686f45ab9e01fe416cbdf"
+    },
+    "download-manifest.json": {
+      "file": "download-manifest.8bea576e838d5a3a.json",
+      "bytes": 3730,
+      "sha256": "8bea576e838d5a3adbf691540956947c61a469b1c2efdd1d72549e63c9710c7f",
+      "source_sha256": "607d5bfe049180ee56172c53c79cde3250b35b0ba6db84a2f650a181cfbc7519"
+    },
+    "download.js": {
+      "file": "download.2d34b3a0cc5dd5a3.js",
+      "bytes": 2286,
+      "sha256": "2d34b3a0cc5dd5a34ac34eab38e97c92c4d0edfc46220e809c610f3e9915f1a0",
+      "source_sha256": "031c4596c366f3e62a39bbbd8b76a305051dcfb3feb64e5ca539d9afb08c7007"
+    }
+  },
+  "archives": {
+    "lab-data.json.gz": {
+      "request": "lab-data.json.gz?sha256=73964b1f8ec5d1c39d7777e1c87f6d3f2d5164dbf4edaccf712de16723e066fd",
+      "bytes": 13702,
+      "sha256": "73964b1f8ec5d1c39d7777e1c87f6d3f2d5164dbf4edaccf712de16723e066fd"
+    },
+    "research-results.json.gz": {
+      "request": "research-results.json.gz?sha256=9400c8fde1a3ed290f025b4b9d9aaf8caa0fb016fc4dbee51887ca687f9cf482",
+      "bytes": 77045,
+      "sha256": "9400c8fde1a3ed290f025b4b9d9aaf8caa0fb016fc4dbee51887ca687f9cf482"
+    },
+    "electronic-study.json.gz": {
+      "request": "electronic-study.json.gz?sha256=80d95279dda9d83b5120aac386ef2f4e6e449d6514547010daaf43689e214ad4",
+      "bytes": 83616,
+      "sha256": "80d95279dda9d83b5120aac386ef2f4e6e449d6514547010daaf43689e214ad4"
+    }
+  },
+  "pages": {
+    "download.html": {
+      "sha256": "be9d384f0c0728e2d1b62b1951d44abb9ddbba4a065d532f8ee538e8daf439cd"
+    },
+    "index.html": {
+      "sha256": "eb8891d6afeac98c2261cb23791805d7aa700a626a9f0fb9d12f40984d34dc94"
+    },
+    "relative-energy-reliability.html": {
+      "sha256": "f1f7bdcbb57c5bdd84765281e9470408ecef00fdbd7978330e9d3eff5ad0b8e0"
+    },
+    "research-report.html": {
+      "sha256": "34fb5d02f2d5a0c2ef427ad135fd6337042a0dcb577c6fc60330f4fc2f70b485"
+    }
+  }
+}

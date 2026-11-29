@@ -21,6 +21,7 @@
     try {
       const response = await fetch(new URL(path, document.baseURI), {
         credentials: 'same-origin',
+        cache: 'no-cache',
         signal: controller.signal
       });
       if (!response.ok) throw new Error(`Data request failed (${response.status}).`);
